@@ -233,6 +233,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
                   src={img.url}
                   alt={`Product photo ${idx + 1}`}
                   fill
+                  unoptimized={img.url.startsWith("data:")}
                   className="object-cover"
                 />
 

@@ -68,45 +68,55 @@ export async function compressImage(
  * 3. Fallback preview Data URL
  */
 export async function uploadProductImage(file: File): Promise<string> {
-  const compressedBlob = await compressImage(file);
+  const compressedBlob = await compressImage(file, 1200, 1600, 0.8);
   const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
   const fileName = `${Date.now()}_${cleanName.replace(/\.[^/.]+$/, "")}.webp`;
 
-  // 1. Try Cloudinary via server-side /api/upload
+  // 1. Try server-side /api/upload (Cloudinary or Catbox permanent hosting)
   try {
     const formData = new FormData();
     formData.append("file", compressedBlob, fileName);
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+
     const response = await fetch("/api/upload", {
       method: "POST",
       body: formData,
+      signal: controller.signal,
     });
+    clearTimeout(timer);
 
     if (response.ok) {
       const data = await response.json();
-      if (data.url && !data.warning) {
+      if (data.url) {
         return data.url;
       }
     }
   } catch (err) {
-    console.warn("Cloudinary upload skipped or failed, trying Firebase Storage:", err);
+    console.warn("Server upload skipped or failed, trying fallback:", err);
   }
 
-  // 2. Try Firebase Storage if initialized
+  // 2. Try Firebase Storage with a strict 3-second timeout so it never hangs
   if (storage) {
     try {
       const storageRef = ref(storage, `products/${fileName}`);
-      const snapshot = await uploadBytes(storageRef, compressedBlob, {
+      const uploadPromise = uploadBytes(storageRef, compressedBlob, {
         contentType: "image/webp",
-      });
-      const downloadUrl = await getDownloadURL(snapshot.ref);
-      return downloadUrl;
+      }).then((snapshot) => getDownloadURL(snapshot.ref));
+
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Firebase Storage timed out")), 3000)
+      );
+
+      const downloadUrl = await Promise.race([uploadPromise, timeoutPromise]);
+      if (downloadUrl) return downloadUrl;
     } catch (firebaseErr: any) {
-      console.warn("Firebase Storage upload skipped or failed:", firebaseErr?.message);
+      console.warn("Firebase Storage skipped or timed out:", firebaseErr?.message);
     }
   }
 
-  // 3. Fallback to Data URL for instant local demo/preview
+  // 3. Fallback to client-side compressed Data URL for instant display
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onloadend = () => resolve(reader.result as string);

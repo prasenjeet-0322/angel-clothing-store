@@ -131,6 +131,7 @@ export function ProductDetailView({
                     src={img.url}
                     alt={`${product.name} photo ${idx + 1}`}
                     fill
+                    unoptimized={img.url.startsWith("data:")}
                     className="object-cover"
                   />
                 </button>
@@ -145,6 +146,7 @@ export function ProductDetailView({
               alt={product.name}
               fill
               priority
+              unoptimized={images[activeImageIndex].url.startsWith("data:")}
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover"
             />
