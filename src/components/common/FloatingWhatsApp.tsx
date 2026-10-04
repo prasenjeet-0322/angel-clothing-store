@@ -20,7 +20,7 @@ export function FloatingWhatsApp({
   )}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-center">
+    <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center">
       {/* Tooltip on hover */}
       <div
         className={`hidden sm:block mr-3 px-3 py-1.5 rounded-full bg-white border border-stone-200 shadow-md text-xs font-medium text-stone-700 transition-all duration-300 pointer-events-none ${
