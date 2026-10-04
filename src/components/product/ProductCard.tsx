@@ -92,12 +92,10 @@ export function ProductCard({
             </h3>
           </Link>
 
-          {/* Sizes or colors summary if available */}
-          {product.sizes && product.sizes.length > 0 && (
-            <p className="text-[11px] text-stone-400 mt-1 line-clamp-1 font-mono">
-              Sizes: {product.sizes.join(", ")}
-            </p>
-          )}
+          {/* Caption */}
+          <p className="text-[11px] text-stone-500 mt-1 line-clamp-1 font-light">
+            {product.description || "Good quality / pure cotton / all sizes available"}
+          </p>
         </div>
 
         <div className="flex items-center justify-between pt-2 border-t border-stone-100">

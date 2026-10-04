@@ -10,7 +10,7 @@ import {
   ArrowRight,
   Star,
   Loader2,
-  Sparkles,
+  Check,
 } from "lucide-react";
 import { Product, ProductImageItem, ProductFormData } from "@/types/database";
 import { uploadProductImage } from "@/lib/storage";
@@ -21,17 +21,8 @@ interface ProductFormProps {
   isEdit?: boolean;
 }
 
-const COMMON_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Free Size"];
-const SUGGESTED_COLORS = [
-  "Crimson Red",
-  "Rani Pink",
-  "Royal Emerald",
-  "Deep Wine",
-  "Champagne Gold",
-  "Ivory",
-  "Midnight Navy",
-  "Mustard Yellow",
-];
+const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
+const DEFAULT_PRICE = "550";
 
 export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   const router = useRouter();
@@ -40,35 +31,16 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
 
-  // Form State
-  const [name, setName] = useState(initialData?.name || "");
-  const [slug, setSlug] = useState(initialData?.slug || "");
-  const [slugEditedManually, setSlugEditedManually] = useState(isEdit);
-  const [price, setPrice] = useState<string>(initialData?.price ? String(initialData.price) : "");
-  const [compareAtPrice, setCompareAtPrice] = useState<string>(
-    initialData?.compare_at_price ? String(initialData.compare_at_price) : ""
-  );
-  const [description, setDescription] = useState(initialData?.description || "");
-  const [sizes, setSizes] = useState<string[]>(initialData?.sizes || ["Free Size"]);
-  const [customSizeInput, setCustomSizeInput] = useState("");
-  const [colors, setColors] = useState<string[]>(initialData?.colors || []);
-  const [colorInput, setColorInput] = useState("");
-  const [inStock, setInStock] = useState(initialData ? initialData.in_stock : true);
-  const [isFeatured, setIsFeatured] = useState(initialData ? initialData.is_featured : false);
-  const [isActive, setIsActive] = useState(initialData ? initialData.is_active : true);
+  // Minimal Form State
   const [images, setImages] = useState<ProductImageItem[]>(initialData?.images || []);
-
-  // Auto-generate slug when name changes
-  const handleNameChange = (val: string) => {
-    setName(val);
-    if (!slugEditedManually) {
-      const generated = val
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)+/g, "");
-      setSlug(generated);
-    }
-  };
+  const [price, setPrice] = useState<string>(
+    initialData?.price ? String(initialData.price) : DEFAULT_PRICE
+  );
+  const [caption, setCaption] = useState<string>(
+    initialData?.description || DEFAULT_CAPTION
+  );
+  const [title, setTitle] = useState<string>(initialData?.name || "");
+  const [inStock, setInStock] = useState(initialData ? initialData.in_stock : true);
 
   // Image Upload handler
   const handleImageFiles = async (files: FileList | null) => {
@@ -83,14 +55,13 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
         uploadedItems.push({
           url: uploadedUrl,
           order: images.length + i,
-          alt: `${name || "Product"} photo`,
+          alt: "Pure cotton clothing photo",
         });
       }
 
       setImages((prev) => [...prev, ...uploadedItems]);
       toastSuccess(`Added ${uploadedItems.length} photo(s)`);
     } catch (err: any) {
-      console.error("Upload failed:", err);
       toastError(err.message || "Failed to upload image");
     } finally {
       setIsUploadingImage(false);
@@ -117,68 +88,41 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
     setImages(reordered);
   };
 
-  // Size toggling
-  const toggleSize = (sz: string) => {
-    if (sizes.includes(sz)) {
-      setSizes(sizes.filter((item) => item !== sz));
-    } else {
-      setSizes([...sizes, sz]);
-    }
-  };
-
-  const addCustomSize = () => {
-    const trimmed = customSizeInput.trim();
-    if (trimmed && !sizes.includes(trimmed)) {
-      setSizes([...sizes, trimmed]);
-      setCustomSizeInput("");
-    }
-  };
-
-  // Color management
-  const addColor = (c: string) => {
-    const trimmed = c.trim();
-    if (trimmed && !colors.includes(trimmed)) {
-      setColors([...colors, trimmed]);
-      setColorInput("");
-    }
-  };
-
-  const removeColor = (c: string) => {
-    setColors(colors.filter((item) => item !== c));
-  };
-
   // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!name.trim()) {
-      toastError("Please enter a title for the product.");
-      return;
-    }
-    if (!price || isNaN(Number(price))) {
-      toastError("Please enter a valid price.");
-      return;
-    }
     if (images.length === 0) {
       toastError("Please upload at least one photo.");
+      return;
+    }
+
+    if (!price || isNaN(Number(price))) {
+      toastError("Please enter a valid price.");
       return;
     }
 
     setIsSubmitting(true);
 
     try {
+      const fallbackTitle = title.trim() || `Pure Cotton Collection #${Date.now().toString().slice(-4)}`;
+      const generatedSlug = fallbackTitle
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)+/g, "") + `-${Date.now().toString().slice(-4)}`;
+
       const payload: ProductFormData = {
-        name: name.trim(),
-        slug: slug.trim() || name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name: fallbackTitle,
+        slug: initialData?.slug || generatedSlug,
         price: Number(price),
-        compare_at_price: compareAtPrice ? Number(compareAtPrice) : null,
-        description: description.trim() || undefined,
+        compare_at_price: null,
+        description: caption.trim() || DEFAULT_CAPTION,
         category_id: null,
-        sizes,
-        colors,
+        sizes: ["All sizes available"],
+        colors: ["Colors discussed on WhatsApp"],
         in_stock: inStock,
-        is_featured: isFeatured,
-        is_active: isActive,
+        is_featured: true,
+        is_active: true,
         images,
       };
 
@@ -198,405 +142,275 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
         throw new Error(errorData.error || "Failed to save product");
       }
 
-      toastSuccess(isEdit ? "Product updated successfully!" : "Product published successfully!");
+      toastSuccess(isEdit ? "Product updated!" : "Product uploaded successfully!");
       router.push("/admin");
       router.refresh();
     } catch (err: any) {
-      console.error("Save error:", err);
-      toastError(err.message || "An error occurred while saving product");
+      toastError(err.message || "An error occurred while saving");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 pb-16">
+    <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-6 pb-16">
       {/* Top action header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+      <div className="flex items-center justify-between gap-4 pb-4 border-b border-stone-200">
         <div>
           <button
             type="button"
             onClick={() => router.push("/admin")}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-stone-900 transition mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-stone-900 transition mb-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Products</span>
           </button>
           <h2 className="text-2xl font-serif text-stone-900">
-            {isEdit ? `Edit: ${initialData?.name}` : "Upload New Product"}
+            {isEdit ? "Edit Product" : "Upload New Product"}
           </h2>
         </div>
 
-        <div className="flex items-center gap-3">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="px-6 py-2.5 text-sm font-medium text-white bg-[#8B5A2B] hover:bg-[#724822] rounded-xl transition shadow-sm disabled:opacity-50 flex items-center gap-2"
+        >
+          {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+          <span>{isSubmitting ? "Uploading..." : isEdit ? "Update" : "Upload & Publish"}</span>
+        </button>
+      </div>
+
+      {/* 1. Photos Upload (Main Focus) */}
+      <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-base font-semibold text-stone-900">
+              1. Upload Photos <span className="text-rose-500">*</span>
+            </h3>
+            <p className="text-xs text-stone-500 mt-0.5">
+              Select or drop cloth photos from your phone or computer.
+            </p>
+          </div>
+          <span className="text-xs font-semibold px-2.5 py-1 bg-stone-100 rounded-full text-stone-600">
+            {images.length} photos
+          </span>
+        </div>
+
+        {/* Dropzone */}
+        <label className="border-2 border-dashed border-stone-300 hover:border-[#8B5A2B] rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer bg-stone-50/60 hover:bg-stone-50 transition group">
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            onChange={(e) => handleImageFiles(e.target.files)}
+            className="hidden"
+            disabled={isUploadingImage}
+          />
+          <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-stone-200 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+            {isUploadingImage ? (
+              <Loader2 className="w-6 h-6 text-[#8B5A2B] animate-spin" />
+            ) : (
+              <Upload className="w-6 h-6 text-stone-500 group-hover:text-[#8B5A2B] transition" />
+            )}
+          </div>
+          <p className="text-sm font-medium text-stone-800">
+            {isUploadingImage ? "Compressing & uploading photos..." : "Tap or Drag & Drop Photos Here"}
+          </p>
+          <p className="text-xs text-stone-400 mt-1">
+            Auto-compressed client-side for fast loading
+          </p>
+        </label>
+
+        {/* Uploaded Images Grid with Reorder */}
+        {images.length > 0 && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2">
+            {images.map((img, idx) => (
+              <div
+                key={img.url + idx}
+                className="relative group rounded-xl overflow-hidden border border-stone-200 bg-stone-100 aspect-[3/4] flex flex-col shadow-sm"
+              >
+                <Image
+                  src={img.url}
+                  alt={`Product photo ${idx + 1}`}
+                  fill
+                  className="object-cover"
+                />
+
+                {/* Primary Cover Badge */}
+                {idx === 0 && (
+                  <span className="absolute top-2 left-2 z-10 bg-[#8B5A2B] text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md shadow flex items-center gap-1">
+                    <Star className="w-3 h-3 fill-current" /> Cover
+                  </span>
+                )}
+
+                {/* Remove button */}
+                <button
+                  type="button"
+                  onClick={() => removeImage(idx)}
+                  className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-stone-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-rose-600 transition"
+                  title="Remove photo"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+
+                {/* Reorder Buttons */}
+                <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-stone-900/80 to-transparent flex items-center justify-between opacity-0 group-hover:opacity-100 transition z-10">
+                  <button
+                    type="button"
+                    onClick={() => moveImage(idx, "left")}
+                    disabled={idx === 0}
+                    className="p-1 rounded bg-stone-800/80 text-white hover:bg-stone-700 disabled:opacity-30 disabled:pointer-events-none transition"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="text-[10px] text-stone-200 font-mono">#{idx + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() => moveImage(idx, "right")}
+                    disabled={idx === images.length - 1}
+                    className="p-1 rounded bg-stone-800/80 text-white hover:bg-stone-700 disabled:opacity-30 disabled:pointer-events-none transition"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* 2. Price & Caption */}
+      <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-5">
+        <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+          <div>
+            <h3 className="text-base font-semibold text-stone-900">
+              2. Price &amp; Caption
+            </h3>
+            <p className="text-xs text-stone-500 mt-0.5">
+              Default flat ₹550 price and pure cotton caption pre-filled.
+            </p>
+          </div>
+          <span className="text-xs font-semibold px-2.5 py-1 bg-[#8B5A2B]/10 text-[#8B5A2B] rounded-full">
+            ₹{price || "550"} Flat Price
+          </span>
+        </div>
+
+        {/* Price Input */}
+        <div>
+          <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+            Price (₹) <span className="text-rose-500">*</span>
+          </label>
+          <div className="relative max-w-xs">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 font-semibold">
+              ₹
+            </span>
+            <input
+              type="number"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              placeholder="550"
+              required
+              className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
+            />
+          </div>
+          <p className="text-xs text-stone-400 mt-1">
+            All items are standard ₹550 unless specified otherwise.
+          </p>
+        </div>
+
+        {/* Caption */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider">
+              Caption <span className="text-rose-500">*</span>
+            </label>
+            <button
+              type="button"
+              onClick={() => setCaption(DEFAULT_CAPTION)}
+              className="text-[11px] text-[#8B5A2B] hover:underline font-medium"
+            >
+              Reset to default
+            </button>
+          </div>
+          <textarea
+            value={caption}
+            onChange={(e) => setCaption(e.target.value)}
+            rows={2}
+            placeholder="Good quality / pure cotton / all sizes available"
+            required
+            className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition leading-relaxed"
+          />
+          <p className="text-xs text-stone-400 mt-1">
+            &quot;Good quality / pure cotton / all sizes available&quot;
+          </p>
+        </div>
+
+        {/* WhatsApp discussion note */}
+        <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-2.5 text-xs text-emerald-900">
+          <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <div>
+            <span className="font-semibold">WhatsApp-First Ordering: </span>
+            <span>
+              All size options, measurements, and color preferences are discussed directly with the customer on WhatsApp.
+            </span>
+          </div>
+        </div>
+
+        {/* Optional Title (Accordion / Collapsible or secondary) */}
+        <div className="pt-2 border-t border-stone-100">
+          <label className="block text-xs font-medium text-stone-600 mb-1">
+            Item Name / Label <span className="text-stone-400 font-normal">(Optional - auto-named if blank)</span>
+          </label>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="e.g. Pure Cotton Dress #01"
+            className="w-full px-3.5 py-2 bg-stone-50/50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
+          />
+        </div>
+
+        {/* In Stock Toggle */}
+        <div className="flex items-center justify-between pt-3 border-t border-stone-100">
+          <div>
+            <label className="text-sm font-medium text-stone-900">Stock Availability</label>
+            <p className="text-xs text-stone-500">
+              {inStock ? "Available to order" : "Mark as Sold Out"}
+            </p>
+          </div>
           <button
             type="button"
-            onClick={() => router.push("/admin")}
-            className="px-4 py-2 text-sm font-medium text-stone-600 bg-white border border-stone-200 rounded-xl hover:bg-stone-50 transition"
+            onClick={() => setInStock(!inStock)}
+            className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${
+              inStock ? "bg-emerald-600" : "bg-stone-300"
+            }`}
           >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="px-6 py-2 text-sm font-medium text-white bg-[#8B5A2B] hover:bg-[#724822] rounded-xl transition shadow-sm disabled:opacity-50 flex items-center gap-2"
-          >
-            {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-            <span>{isSubmitting ? "Saving..." : isEdit ? "Update Product" : "Publish to Store"}</span>
+            <div
+              className={`w-4 h-4 rounded-full bg-white transition-transform ${
+                inStock ? "translate-x-6" : "translate-x-0"
+              }`}
+            />
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Photos First, then Product Details */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Photos Upload Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-base font-semibold text-stone-900">Product Photos</h3>
-                <p className="text-xs text-stone-500 mt-0.5">
-                  Upload one or more photos. The first photo is your primary cover image.
-                </p>
-              </div>
-              <span className="text-xs font-semibold px-2.5 py-1 bg-stone-100 rounded-full text-stone-600">
-                {images.length} uploaded
-              </span>
-            </div>
-
-            {/* Dropzone */}
-            <label className="border-2 border-dashed border-stone-300 hover:border-[#8B5A2B] rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer bg-stone-50/60 hover:bg-stone-50 transition group">
-              <input
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={(e) => handleImageFiles(e.target.files)}
-                className="hidden"
-                disabled={isUploadingImage}
-              />
-              <div className="w-12 h-12 rounded-full bg-white shadow-sm border border-stone-200 flex items-center justify-center mb-3 group-hover:scale-105 transition">
-                {isUploadingImage ? (
-                  <Loader2 className="w-6 h-6 text-[#8B5A2B] animate-spin" />
-                ) : (
-                  <Upload className="w-6 h-6 text-stone-500 group-hover:text-[#8B5A2B] transition" />
-                )}
-              </div>
-              <p className="text-sm font-medium text-stone-700">
-                {isUploadingImage ? "Compressing & uploading photos..." : "Click or drag & drop photos here"}
-              </p>
-              <p className="text-xs text-stone-400 mt-1">
-                Select multiple pictures from your phone or computer
-              </p>
-            </label>
-
-            {/* Images Grid with Reorder */}
-            {images.length > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2">
-                {images.map((img, idx) => (
-                  <div
-                    key={img.url + idx}
-                    className="relative group rounded-xl overflow-hidden border border-stone-200 bg-stone-100 aspect-[3/4] flex flex-col shadow-sm"
-                  >
-                    <Image
-                      src={img.url}
-                      alt={img.alt || `Product image ${idx + 1}`}
-                      fill
-                      className="object-cover"
-                    />
-
-                    {/* Primary Badge */}
-                    {idx === 0 && (
-                      <span className="absolute top-2 left-2 z-10 bg-[#8B5A2B] text-white text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md shadow flex items-center gap-1">
-                        <Star className="w-3 h-3 fill-current" /> Cover
-                      </span>
-                    )}
-
-                    {/* Delete button */}
-                    <button
-                      type="button"
-                      onClick={() => removeImage(idx)}
-                      className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-stone-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-rose-600 transition"
-                      title="Remove photo"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-
-                    {/* Reorder Buttons Overlay */}
-                    <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-stone-900/80 via-stone-900/40 to-transparent flex items-center justify-between opacity-0 group-hover:opacity-100 transition z-10">
-                      <button
-                        type="button"
-                        onClick={() => moveImage(idx, "left")}
-                        disabled={idx === 0}
-                        className="p-1 rounded bg-stone-800/80 text-white hover:bg-stone-700 disabled:opacity-30 disabled:pointer-events-none transition"
-                        title="Move left"
-                      >
-                        <ArrowLeft className="w-3.5 h-3.5" />
-                      </button>
-                      <span className="text-[10px] text-stone-200 font-mono">#{idx + 1}</span>
-                      <button
-                        type="button"
-                        onClick={() => moveImage(idx, "right")}
-                        disabled={idx === images.length - 1}
-                        className="p-1 rounded bg-stone-800/80 text-white hover:bg-stone-700 disabled:opacity-30 disabled:pointer-events-none transition"
-                        title="Move right"
-                      >
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Product Details Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <h3 className="text-base font-semibold text-stone-900">Product Details</h3>
-
-            <div>
-              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                Product Title / Name <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => handleNameChange(e.target.value)}
-                placeholder="e.g. Pure Silk Banarasi Saree"
-                required
-                className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Price (₹) <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm font-semibold">
-                    ₹
-                  </span>
-                  <input
-                    type="number"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                    placeholder="4500"
-                    required
-                    min="0"
-                    step="0.01"
-                    className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Original Price (₹) <span className="text-stone-400 font-normal">(Optional cut price)</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm font-semibold">
-                    ₹
-                  </span>
-                  <input
-                    type="number"
-                    value={compareAtPrice}
-                    onChange={(e) => setCompareAtPrice(e.target.value)}
-                    placeholder="5999"
-                    min="0"
-                    step="0.01"
-                    className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                Description & Fabric Notes (Optional)
-              </label>
-              <textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                rows={3}
-                placeholder="Fabric type, work details, blouse piece details, care instructions..."
-                className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Right 1 Col: Status, Sizes & Colors */}
-        <div className="space-y-6">
-          {/* Status Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <h3 className="text-base font-semibold text-stone-900">Availability & Status</h3>
-
-            {/* In Stock Toggle */}
-            <div className="flex items-center justify-between">
-              <div>
-                <label className="text-sm font-medium text-stone-900">Stock Availability</label>
-                <p className="text-xs text-stone-500">
-                  {inStock ? "Available to order" : "Shows 'Sold Out' badge"}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setInStock(!inStock)}
-                className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${
-                  inStock ? "bg-emerald-600" : "bg-stone-300"
-                }`}
-              >
-                <div
-                  className={`w-4 h-4 rounded-full bg-white transition-transform ${
-                    inStock ? "translate-x-6" : "translate-x-0"
-                  }`}
-                />
-              </button>
-            </div>
-
-            {/* Featured Product Toggle */}
-            <div className="flex items-center justify-between pt-3 border-t border-stone-100">
-              <div>
-                <label className="text-sm font-medium text-stone-900">Featured Product</label>
-                <p className="text-xs text-stone-500">Showcase on Homepage</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsFeatured(!isFeatured)}
-                className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${
-                  isFeatured ? "bg-[#8B5A2B]" : "bg-stone-300"
-                }`}
-              >
-                <div
-                  className={`w-4 h-4 rounded-full bg-white transition-transform ${
-                    isFeatured ? "translate-x-6" : "translate-x-0"
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-
-          {/* Sizes Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-3">
-            <div>
-              <h3 className="text-base font-semibold text-stone-900">Available Sizes</h3>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Click to select available sizes (or leave blank if free size).
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {COMMON_SIZES.map((sz) => {
-                const selected = sizes.includes(sz);
-                return (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => toggleSize(sz)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition ${
-                      selected
-                        ? "bg-[#8B5A2B] text-white border-[#8B5A2B]"
-                        : "bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400"
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex gap-2 pt-1">
-              <input
-                type="text"
-                value={customSizeInput}
-                onChange={(e) => setCustomSizeInput(e.target.value)}
-                placeholder="Add other size (e.g. 38, 40)"
-                className="flex-1 px-3 py-2 bg-stone-50/50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-[#8B5A2B]"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addCustomSize();
-                  }
-                }}
-              />
-              <button
-                type="button"
-                onClick={addCustomSize}
-                className="px-3 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-medium transition"
-              >
-                Add
-              </button>
-            </div>
-          </div>
-
-          {/* Colors Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-3">
-            <div>
-              <h3 className="text-base font-semibold text-stone-900">Colors (Optional)</h3>
-              <p className="text-xs text-stone-500 mt-0.5">
-                Add color variations if applicable.
-              </p>
-            </div>
-
-            {/* Selected Color Chips */}
-            <div className="flex flex-wrap gap-1.5 min-h-[28px]">
-              {colors.map((c) => (
-                <span
-                  key={c}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-stone-100 border border-stone-200 text-stone-800 rounded-full text-xs font-medium"
-                >
-                  <span>{c}</span>
-                  <button
-                    type="button"
-                    onClick={() => removeColor(c)}
-                    className="text-stone-400 hover:text-rose-600"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </span>
-              ))}
-              {colors.length === 0 && (
-                <span className="text-xs text-stone-400 italic">No colors specified</span>
-              )}
-            </div>
-
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={colorInput}
-                onChange={(e) => setColorInput(e.target.value)}
-                placeholder="Type color & click Add"
-                className="flex-1 px-3 py-2 bg-stone-50/50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-[#8B5A2B]"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addColor(colorInput);
-                  }
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => addColor(colorInput)}
-                className="px-3 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-medium transition"
-              >
-                Add
-              </button>
-            </div>
-
-            {/* Quick Suggestions */}
-            <div className="flex flex-wrap gap-1 pt-1">
-              {SUGGESTED_COLORS.map((sc) => (
-                <button
-                  key={sc}
-                  type="button"
-                  onClick={() => addColor(sc)}
-                  className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 hover:bg-stone-200 text-stone-600 transition"
-                >
-                  + {sc}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+      {/* Submit Button */}
+      <div className="flex justify-end gap-3 pt-2">
+        <button
+          type="button"
+          onClick={() => router.push("/admin")}
+          className="px-5 py-2.5 text-sm font-medium text-stone-600 bg-white border border-stone-200 rounded-xl hover:bg-stone-50 transition"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="px-8 py-2.5 text-sm font-semibold text-white bg-[#8B5A2B] hover:bg-[#724822] rounded-xl transition shadow-md disabled:opacity-50 flex items-center gap-2"
+        >
+          {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+          <span>{isSubmitting ? "Uploading..." : isEdit ? "Update Product" : `Upload & Publish (₹${price || "550"})`}</span>
+        </button>
       </div>
     </form>
   );

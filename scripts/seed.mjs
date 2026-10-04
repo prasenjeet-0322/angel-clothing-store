@@ -44,76 +44,39 @@ if (!getApps().length) {
 
 const db = getFirestore();
 
-const categories = [
-  {
-    id: "heritage-sarees",
-    name: "Heritage Sarees",
-    slug: "heritage-sarees",
-    image_url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800&auto=format&fit=crop",
-    display_order: 1,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: "bridal-lehengas",
-    name: "Bridal Lehengas",
-    slug: "bridal-lehengas",
-    image_url: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=800&auto=format&fit=crop",
-    display_order: 2,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: "designer-anarkalis-suits",
-    name: "Designer Anarkalis & Suits",
-    slug: "designer-anarkalis-suits",
-    image_url: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=800&auto=format&fit=crop",
-    display_order: 3,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-  {
-    id: "indo-western-couture",
-    name: "Indo-Western Couture",
-    slug: "indo-western-couture",
-    image_url: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=800&auto=format&fit=crop",
-    display_order: 4,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  },
-];
-
 const siteSettings = {
   id: "default",
   store_name: "Sanvi Clothing Store",
   whatsapp_number: "917240302469",
-  hero_heading: "Timeless Elegance, Handcrafted For You",
+  hero_heading: "Pure Cotton Collections at ₹550",
   hero_subheading:
-    "Discover our curated collection of luxury ethnic wear, handcrafted sarees, and bridal couture designed with modern sophistication.",
+    "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
   hero_image_url:
     "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1600&auto=format&fit=crop",
   accent_color: "#8B5A2B",
   about_text:
-    "Sanvi Clothing Store brings you an exclusive curation of artisanal fashion, blending heritage handloom weaves with contemporary silhouettes for memorable celebrations.",
+    "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
   instagram_url: "https://instagram.com/sanviclothing",
   address: "Plot 42, Heritage Avenue, Jubilee Hills, Hyderabad",
   updated_at: new Date().toISOString(),
 };
 
+const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
+const FLAT_PRICE = 550;
+
 const products = [
   {
-    id: "kanjivaram-pure-silk-zari-saree",
-    name: "Kanjivaram Pure Silk Zari Saree",
-    slug: "kanjivaram-pure-silk-zari-saree",
-    price: 24500,
-    compare_at_price: 28900,
-    description:
-      "Handwoven in pure mulberry silk with authentic gold zari floral jaal and a rich contrast pallu. Comes with an unstitched matching blouse piece with detailed border work.",
-    category_id: "heritage-sarees",
-    category_name: "Heritage Sarees",
-    category_slug: "heritage-sarees",
-    sizes: ["Free Size"],
-    colors: ["Crimson Red", "Royal Emerald", "Mustard Gold"],
+    id: "pure-cotton-floral-suit-set-1",
+    name: "Pure Cotton Floral Suit Set",
+    slug: "pure-cotton-floral-suit-set-1",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: true,
     is_active: true,
@@ -123,28 +86,27 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Kanjivaram Saree front drape",
+        alt: "Pure cotton suit set front view",
       },
       {
         url: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
         order: 1,
-        alt: "Kanjivaram Saree zari detail",
+        alt: "Pure cotton fabric detail",
       },
     ],
   },
   {
-    id: "noor-velvet-hand-embroidered-lehenga",
-    name: "Noor Velvet Hand-Embroidered Lehenga",
-    slug: "noor-velvet-hand-embroidered-lehenga",
-    price: 48000,
-    compare_at_price: 55000,
-    description:
-      "Exquisite deep maroon micro-velvet bridal lehenga adorned with zardozi, tilla, and sequin hand-embroidery. Accompanied by a sheer organza dupatta and sculpted sweetheart blouse.",
-    category_id: "bridal-lehengas",
-    category_name: "Bridal Lehengas",
-    category_slug: "bridal-lehengas",
-    sizes: ["S", "M", "L", "Custom"],
-    colors: ["Deep Wine", "Midnight Navy"],
+    id: "pure-cotton-daily-wear-kurti-2",
+    name: "Pure Cotton Daily Wear Kurti",
+    slug: "pure-cotton-daily-wear-kurti-2",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: true,
     is_active: true,
@@ -154,28 +116,27 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Velvet Lehenga bridal portrait",
+        alt: "Pure cotton daily kurti",
       },
       {
         url: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1200&auto=format&fit=crop",
         order: 1,
-        alt: "Hand embroidery zardozi detail",
+        alt: "Pure cotton stitch detail",
       },
     ],
   },
   {
-    id: "gulbagh-organza-embroidered-saree",
-    name: "Gulbagh Organza Embroidered Saree",
-    slug: "gulbagh-organza-embroidered-saree",
-    price: 14200,
-    compare_at_price: 17500,
-    description:
-      "Delicate pastel blush organza saree featuring hand-painted floral motifs embellished with fine gota patti and pearl scalloped borders. Ethereal and weightless for festive soirees.",
-    category_id: "heritage-sarees",
-    category_name: "Heritage Sarees",
-    category_slug: "heritage-sarees",
-    sizes: ["Free Size"],
-    colors: ["Blush Pink", "Mint Sage", "Lavender Mist"],
+    id: "pure-cotton-anarkali-suit-set-3",
+    name: "Pure Cotton Anarkali Suit Set",
+    slug: "pure-cotton-anarkali-suit-set-3",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: true,
     is_active: true,
@@ -185,28 +146,27 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Organza pastel saree model",
+        alt: "Pure cotton flared anarkali suit",
       },
       {
         url: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=1200&auto=format&fit=crop",
         order: 1,
-        alt: "Pearl border and floral print close-up",
+        alt: "Pure cotton border close-up",
       },
     ],
   },
   {
-    id: "mehrunissa-raw-silk-anarkali-set",
-    name: "Mehrunissa Raw Silk Anarkali Set",
-    slug: "mehrunissa-raw-silk-anarkali-set",
-    price: 19800,
-    compare_at_price: 22500,
-    description:
-      "Floor-length emerald raw silk anarkali with intricate marodi thread work on the yoke, paired with churidar pants and a banarasi tissue dupatta with kiran edging.",
-    category_id: "designer-anarkalis-suits",
-    category_name: "Designer Anarkalis & Suits",
-    category_slug: "designer-anarkalis-suits",
-    sizes: ["XS", "S", "M", "L", "XL"],
-    colors: ["Emerald Green", "Cobalt Blue"],
+    id: "pure-cotton-block-print-kurti-4",
+    name: "Pure Cotton Block Print Kurti",
+    slug: "pure-cotton-block-print-kurti-4",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: true,
     is_active: true,
@@ -216,23 +176,22 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Emerald green anarkali silhouette",
+        alt: "Pure cotton green silhouette",
       },
     ],
   },
   {
-    id: "zohra-chanderi-silk-angrakha-kurti-set",
-    name: "Zohra Chanderi Silk Angrakha Kurti Set",
-    slug: "zohra-chanderi-silk-angrakha-kurti-set",
-    price: 11500,
-    compare_at_price: 13800,
-    description:
-      "Classic Angrakha cut tailored in handspun ivory Chanderi silk with delicate thread embroidery, tassel ties, straight silk pants, and an ombre printed dupatta.",
-    category_id: "designer-anarkalis-suits",
-    category_name: "Designer Anarkalis & Suits",
-    category_slug: "designer-anarkalis-suits",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Ivory Gold", "Powder Blue"],
+    id: "pure-cotton-embroidered-suit-5",
+    name: "Pure Cotton Embroidered Suit Set",
+    slug: "pure-cotton-embroidered-suit-5",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: false,
     is_active: true,
@@ -242,23 +201,22 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Ivory angrakha suit full length",
+        alt: "Ivory pure cotton kurti",
       },
     ],
   },
   {
-    id: "aria-draped-cape-and-sharara-set",
-    name: "Aria Draped Cape & Sharara Set",
-    slug: "aria-draped-cape-and-sharara-set",
-    price: 22900,
-    compare_at_price: 26000,
-    description:
-      "Modern cocktail wear silhouette featuring a pre-draped georgette cape jacket with cutdana work, over a structured bustier and flared palazzo sharara.",
-    category_id: "indo-western-couture",
-    category_name: "Indo-Western Couture",
-    category_slug: "indo-western-couture",
-    sizes: ["S", "M", "L"],
-    colors: ["Champagne Gold", "Rose Gold", "Charcoal Slate"],
+    id: "pure-cotton-casual-kurta-set-6",
+    name: "Pure Cotton Casual Kurta Set",
+    slug: "pure-cotton-casual-kurta-set-6",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: true,
     is_active: true,
@@ -268,29 +226,28 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Contemporary draped cape ensemble",
+        alt: "Pure cotton casual set",
       },
       {
         url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop",
         order: 1,
-        alt: "Bustier and embellishment detail",
+        alt: "Pure cotton weave detail",
       },
     ],
   },
   {
-    id: "rani-banarasi-georgette-saree",
-    name: "Rani Banarasi Georgette Saree",
-    slug: "rani-banarasi-georgette-saree",
-    price: 16900,
-    compare_at_price: 19900,
-    description:
-      "Vibrant magenta Banarasi khaddi georgette saree with intricate gold and antique silver zari booti. Soft, fluid drape ideal for destination weddings and receptions.",
-    category_id: "heritage-sarees",
-    category_name: "Heritage Sarees",
-    category_slug: "heritage-sarees",
-    sizes: ["Free Size"],
-    colors: ["Rani Pink", "Turquoise Teal"],
-    in_stock: false, // Demonstrates SOLD OUT state
+    id: "pure-cotton-straight-fit-kurti-7",
+    name: "Pure Cotton Straight Fit Kurti",
+    slug: "pure-cotton-straight-fit-kurti-7",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: false, // demonstrates Sold Out
     is_featured: false,
     is_active: true,
     created_at: new Date().toISOString(),
@@ -299,23 +256,22 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1610030469668-9653db3c64c7?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Rani pink Banarasi georgette saree",
+        alt: "Pure cotton pink kurti",
       },
     ],
   },
   {
-    id: "miraya-contemporary-pre-stitched-saree-gown",
-    name: "Miraya Contemporary Pre-Stitched Saree Gown",
-    slug: "miraya-contemporary-pre-stitched-saree-gown",
-    price: 27500,
-    compare_at_price: 32000,
-    description:
-      "Effortless luxury in a ready-to-wear pre-pleated satin georgette saree gown with an asymmetric embroidered corset bodice and floor-grazing pallu trail.",
-    category_id: "indo-western-couture",
-    category_name: "Indo-Western Couture",
-    category_slug: "indo-western-couture",
-    sizes: ["XS", "S", "M", "L"],
-    colors: ["Olive Taupe", "Burgundy Wine"],
+    id: "pure-cotton-designer-kurti-set-8",
+    name: "Pure Cotton Designer Kurti Set",
+    slug: "pure-cotton-designer-kurti-set-8",
+    price: FLAT_PRICE,
+    compare_at_price: null,
+    description: DEFAULT_CAPTION,
+    category_id: null,
+    category_name: null,
+    category_slug: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
     in_stock: true,
     is_featured: true,
     is_active: true,
@@ -325,12 +281,12 @@ const products = [
       {
         url: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop",
         order: 0,
-        alt: "Couture saree gown front view",
+        alt: "Pure cotton designer set",
       },
       {
         url: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop",
         order: 1,
-        alt: "Corset bodice back detail",
+        alt: "Pure cotton back detail",
       },
     ],
   },
@@ -344,22 +300,22 @@ async function seed() {
   await db.collection("site_settings").doc("default").set(siteSettings, { merge: true });
   console.log("   ✓ site_settings/default created\n");
 
-  // 2. Seed Categories
-  console.log("📁 Seeding categories collection...");
-  for (const cat of categories) {
-    await db.collection("categories").doc(cat.id).set(cat, { merge: true });
-    console.log(`   ✓ Category: ${cat.name} (${cat.id})`);
+  // 2. Clear old high-priced products if present
+  console.log("🧹 Purging old products...");
+  const oldProductsSnap = await db.collection("products").get();
+  for (const doc of oldProductsSnap.docs) {
+    await doc.ref.delete();
   }
-  console.log("");
+  console.log(`   ✓ Removed ${oldProductsSnap.size} old product docs.\n`);
 
-  // 3. Seed Products
-  console.log("👗 Seeding products collection (with images array)...");
+  // 3. Seed New ₹550 Pure Cotton Products
+  console.log("👗 Seeding products collection (All ₹550, pure cotton)...");
   for (const prod of products) {
-    await db.collection("products").doc(prod.id).set(prod, { merge: true });
-    console.log(`   ✓ Product: ${prod.name} [₹${prod.price}] (Images: ${prod.images.length})`);
+    await db.collection("products").doc(prod.id).set(prod);
+    console.log(`   ✓ Product: ${prod.name} [₹${prod.price}] - "${prod.description}"`);
   }
 
-  console.log("\n🎉 Seeding complete! All collections populated successfully in Firestore.");
+  console.log("\n🎉 Seeding complete! All products updated to ₹550 and caption set to 'Good quality / pure cotton / all sizes available'.");
   process.exit(0);
 }
 

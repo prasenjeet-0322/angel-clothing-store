@@ -6,15 +6,13 @@ import Link from "next/link";
 import {
   MessageCircle,
   Share2,
-  Check,
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
   Truck,
   Sparkles,
   Scissors,
-  AlertCircle,
-  ArrowLeft,
+  CheckCircle2,
 } from "lucide-react";
 import { Product, SiteSettings } from "@/types/database";
 import { useToast } from "@/components/ui/toast";
@@ -30,13 +28,10 @@ export function ProductDetailView({
   settings,
   relatedProducts,
 }: ProductDetailViewProps) {
-  const { error: toastError, success: toastSuccess } = useToast();
+  const { success: toastSuccess } = useToast();
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState<string>("");
-  const [selectedColor, setSelectedColor] = useState<string>("");
   const [quantity, setQuantity] = useState(1);
-  const [hasAttemptedOrder, setHasAttemptedOrder] = useState(false);
   const [productPageUrl, setProductPageUrl] = useState("");
 
   const images =
@@ -50,63 +45,26 @@ export function ProductDetailView({
           },
         ];
 
-  const hasSizes = product.sizes && product.sizes.length > 0;
-  const hasColors = product.colors && product.colors.length > 0;
-
-  // Auto-select if only 1 option
   useEffect(() => {
-    if (hasSizes && product.sizes.length === 1) {
-      setSelectedSize(product.sizes[0]);
-    }
-    if (hasColors && product.colors.length === 1) {
-      setSelectedColor(product.colors[0]);
-    }
     if (typeof window !== "undefined") {
       setProductPageUrl(window.location.href);
     }
-  }, [hasSizes, hasColors, product.sizes, product.colors]);
+  }, []);
 
-  const hasDiscount =
-    product.compare_at_price && product.compare_at_price > product.price;
-
-  const discountPercent = hasDiscount
-    ? Math.round(
-        ((product.compare_at_price! - product.price) / product.compare_at_price!) *
-          100
-      )
-    : 0;
+  const price = product.price || 550;
+  const totalPrice = (price * quantity).toLocaleString("en-IN");
+  const caption =
+    product.description || "Good quality / pure cotton / all sizes available";
 
   // WhatsApp Order Handler
   const handleWhatsAppOrder = () => {
-    setHasAttemptedOrder(true);
-
-    if (hasSizes && !selectedSize) {
-      toastError("Please choose a size before placing your order.");
-      return;
-    }
-
-    if (hasColors && !selectedColor) {
-      toastError("Please choose a color option before placing your order.");
-      return;
-    }
-
     const cleanNumber = settings.whatsapp_number.replace(/[^0-9]/g, "");
-    const totalPrice = (product.price * quantity).toLocaleString("en-IN");
+    const pageUrl =
+      productPageUrl ||
+      `https://sanvi-clothing-store.vercel.app/product/${product.slug}`;
 
-    // Exact message template required:
-    // Hi [STORE NAME], I'd like to order:
-    // Product: {name}
-    // Size: {size}
-    // Color: {color}
-    // Qty: {qty}
-    // Price: ₹{price}
-    // Link: {product page URL}
-
-    const sizeText = hasSizes ? selectedSize : "Standard / Free Size";
-    const colorText = hasColors ? selectedColor : "As shown in photo";
-    const pageUrl = productPageUrl || `https://sanvi-clothing-store.vercel.app/product/${product.slug}`;
-
-    const message = `Hi ${settings.store_name}, I'd like to order:\nProduct: ${product.name}\nSize: ${sizeText}\nColor: ${colorText}\nQty: ${quantity}\nPrice: ₹${totalPrice}\nLink: ${pageUrl}`;
+    // Clean, direct WhatsApp order message
+    const message = `Hi ${settings.store_name}, I'd like to order:\nProduct: ${product.name}\nPrice: ₹${totalPrice} (Qty: ${quantity})\nDetails: ${caption}\nLink: ${pageUrl}\n\nPlease share available colors & sizes to proceed.`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodedMessage}`;
@@ -114,22 +72,22 @@ export function ProductDetailView({
     window.open(whatsappUrl, "_blank");
   };
 
-  // Copy or Share link
+  // Share Link
   const handleShare = async () => {
     const url = window.location.href;
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${product.name} | ${settings.store_name}`,
-          text: `Check out ${product.name} at ${settings.store_name}`,
+          title: `${product.name} | ₹${price}`,
+          text: `${caption} - Order at ${settings.store_name}`,
           url,
         });
       } catch {
-        // User cancelled share
+        // cancelled
       }
     } else {
       navigator.clipboard.writeText(url);
-      toastSuccess("Product link copied to clipboard!");
+      toastSuccess("Link copied to clipboard!");
     }
   };
 
@@ -170,7 +128,7 @@ export function ProductDetailView({
                 >
                   <Image
                     src={img.url}
-                    alt={img.alt || `${product.name} thumbnail ${idx + 1}`}
+                    alt={`${product.name} photo ${idx + 1}`}
                     fill
                     className="object-cover"
                   />
@@ -183,23 +141,22 @@ export function ProductDetailView({
           <div className="relative flex-1 aspect-[3/4] rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 shadow-sm group">
             <Image
               src={images[activeImageIndex].url}
-              alt={images[activeImageIndex].alt || product.name}
+              alt={product.name}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover"
             />
 
-            {/* Badges */}
-            <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
-              {!product.in_stock && (
+            {/* In-Stock or Sold-out Badge */}
+            <div className="absolute top-4 left-4 z-10">
+              {!product.in_stock ? (
                 <span className="px-3 py-1 rounded-full bg-stone-950/90 text-white text-xs font-semibold tracking-wider uppercase backdrop-blur-sm shadow-md">
                   Sold Out
                 </span>
-              )}
-              {hasDiscount && product.in_stock && (
-                <span className="px-3 py-1 rounded-full bg-[#8B5A2B] text-white text-xs font-semibold tracking-wider uppercase shadow-md">
-                  {discountPercent}% OFF
+              ) : (
+                <span className="px-3 py-1 rounded-full bg-[#128C7E] text-white text-xs font-semibold tracking-wider uppercase shadow-md flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> In Stock
                 </span>
               )}
             </div>
@@ -253,7 +210,7 @@ export function ProductDetailView({
           </div>
         </div>
 
-        {/* Right Column: Product Details & WhatsApp Order (5 Cols) */}
+        {/* Right Column: Details & WhatsApp Action (5 Cols) */}
         <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
           <div className="space-y-6">
             {/* Title & Share */}
@@ -266,123 +223,38 @@ export function ProductDetailView({
                   type="button"
                   onClick={handleShare}
                   className="p-2.5 rounded-full border border-stone-200 text-stone-500 hover:text-stone-900 hover:bg-stone-50 transition shrink-0"
-                  title="Share product"
+                  title="Share link"
                 >
                   <Share2 className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Price */}
+              {/* Fixed Flat Price (₹550) */}
               <div className="mt-4 flex items-baseline gap-3">
-                <span className="font-serif text-3xl font-semibold text-stone-900">
-                  ₹{(product.price * quantity).toLocaleString("en-IN")}
+                <span className="font-serif text-4xl font-semibold text-[#8B5A2B]">
+                  ₹{totalPrice}
                 </span>
-                {hasDiscount && (
-                  <span className="text-base text-stone-400 line-through">
-                    ₹{(product.compare_at_price! * quantity).toLocaleString("en-IN")}
-                  </span>
-                )}
                 {quantity > 1 && (
                   <span className="text-xs text-stone-400 font-mono">
-                    (₹{product.price.toLocaleString("en-IN")} each)
+                    (₹{price} per piece)
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Description */}
-            {product.description && (
-              <div className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light space-y-2 border-y border-stone-200/60 py-4">
-                <p>{product.description}</p>
+            {/* Quality Caption Banner */}
+            <div className="bg-[#FAF9F6] border border-[#8B5A2B]/20 rounded-2xl p-4 space-y-2">
+              <div className="flex items-center gap-2 text-[#8B5A2B] font-semibold text-xs uppercase tracking-wider">
+                <Sparkles className="w-4 h-4" />
+                <span>Product Highlights</span>
               </div>
-            )}
-
-            {/* Size Selector */}
-            {hasSizes && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs uppercase tracking-widest font-semibold text-stone-900">
-                    Select Size <span className="text-rose-500">*</span>
-                  </label>
-                  {selectedSize && (
-                    <span className="text-xs text-[#8B5A2B] font-medium font-mono">
-                      Selected: {selectedSize}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-2.5">
-                  {product.sizes.map((sz) => {
-                    const isSelected = selectedSize === sz;
-                    return (
-                      <button
-                        key={sz}
-                        type="button"
-                        onClick={() => setSelectedSize(sz)}
-                        className={`px-4 py-2 rounded-xl text-xs font-medium border transition-all ${
-                          isSelected
-                            ? "bg-[#8B5A2B] text-white border-[#8B5A2B] shadow-sm scale-105"
-                            : "bg-white text-stone-800 border-stone-200 hover:border-stone-400"
-                        }`}
-                      >
-                        {sz}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {hasAttemptedOrder && !selectedSize && (
-                  <p className="text-xs text-rose-600 flex items-center gap-1 mt-1 animate-in fade-in">
-                    <AlertCircle className="w-3.5 h-3.5" />
-                    <span>Please select a size to proceed with WhatsApp ordering</span>
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* Color Selector */}
-            {hasColors && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs uppercase tracking-widest font-semibold text-stone-900">
-                    Select Color <span className="text-rose-500">*</span>
-                  </label>
-                  {selectedColor && (
-                    <span className="text-xs text-[#8B5A2B] font-medium">
-                      Selected: {selectedColor}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-2.5">
-                  {product.colors.map((color) => {
-                    const isSelected = selectedColor === color;
-                    return (
-                      <button
-                        key={color}
-                        type="button"
-                        onClick={() => setSelectedColor(color)}
-                        className={`px-4 py-2 rounded-xl text-xs font-medium border transition-all flex items-center gap-1.5 ${
-                          isSelected
-                            ? "bg-stone-900 text-white border-stone-900 shadow-sm"
-                            : "bg-white text-stone-700 border-stone-200 hover:border-stone-400"
-                        }`}
-                      >
-                        {isSelected && <Check className="w-3 h-3 text-[#C5A059]" />}
-                        <span>{color}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {hasAttemptedOrder && !selectedColor && (
-                  <p className="text-xs text-rose-600 flex items-center gap-1 mt-1 animate-in fade-in">
-                    <AlertCircle className="w-3.5 h-3.5" />
-                    <span>Please pick a color option</span>
-                  </p>
-                )}
-              </div>
-            )}
+              <p className="text-base text-stone-900 font-medium font-serif leading-snug">
+                {caption}
+              </p>
+              <p className="text-xs text-stone-500">
+                All sizes, measurements, and color variations are confirmed directly on WhatsApp before dispatch.
+              </p>
+            </div>
 
             {/* Quantity Selector */}
             <div className="space-y-2">
@@ -395,17 +267,17 @@ export function ProductDetailView({
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-stone-600 hover:bg-stone-100 disabled:opacity-30 disabled:pointer-events-none transition"
+                    className="w-9 h-9 rounded-lg flex items-center justify-center text-stone-600 hover:bg-stone-100 disabled:opacity-30 disabled:pointer-events-none transition text-base font-semibold"
                   >
                     -
                   </button>
-                  <span className="w-10 text-center font-mono text-sm font-semibold text-stone-900">
+                  <span className="w-12 text-center font-mono text-base font-semibold text-stone-900">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-stone-600 hover:bg-stone-100 transition"
+                    className="w-9 h-9 rounded-lg flex items-center justify-center text-stone-600 hover:bg-stone-100 transition text-base font-semibold"
                   >
                     +
                   </button>
@@ -415,15 +287,15 @@ export function ProductDetailView({
             </div>
 
             {/* Primary Order Action Button */}
-            <div className="pt-2 space-y-2">
+            <div className="pt-2 space-y-2.5">
               {product.in_stock ? (
                 <button
                   type="button"
                   onClick={handleWhatsAppOrder}
-                  className="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-sm tracking-wide shadow-lg shadow-[#25D366]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-base tracking-wide shadow-lg shadow-[#25D366]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <MessageCircle className="w-5 h-5 fill-current" />
-                  <span>Order on WhatsApp</span>
+                  <span>Order on WhatsApp (₹{totalPrice})</span>
                 </button>
               ) : (
                 <button
@@ -435,37 +307,37 @@ export function ProductDetailView({
                 </button>
               )}
 
-              <p className="text-[11px] text-center text-stone-400">
-                Tapping opens WhatsApp with your pre-filled order message ready to send.
+              <p className="text-[11px] text-center text-stone-500">
+                Tapping opens WhatsApp with the cloth photo link ready to send to our store.
               </p>
             </div>
           </div>
 
           {/* Boutique Service Perks */}
-          <div className="bg-white border border-stone-200/70 rounded-2xl p-5 space-y-3 mt-6">
+          <div className="bg-white border border-stone-200/70 rounded-2xl p-5 space-y-3 mt-6 shadow-xs">
             <div className="flex items-center gap-3 text-xs text-stone-700">
               <ShieldCheck className="w-4 h-4 text-[#8B5A2B] shrink-0" />
-              <span>100% Genuine Handcrafted Fabric Guarantee</span>
+              <span>Pure Cotton &amp; Premium Fabric Guarantee</span>
             </div>
             <div className="flex items-center gap-3 text-xs text-stone-700">
               <Scissors className="w-4 h-4 text-[#8B5A2B] shrink-0" />
-              <span>Custom blouse stitching &amp; sizing available on request</span>
+              <span>All sizes available • Custom fitting confirmed on WhatsApp</span>
             </div>
             <div className="flex items-center gap-3 text-xs text-stone-700">
               <Truck className="w-4 h-4 text-[#8B5A2B] shrink-0" />
-              <span>Insured express shipping across India</span>
+              <span>Pan-India Courier &amp; Home Delivery</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Related Products Carousel */}
+      {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="mt-24 pt-12 border-t border-stone-200">
+        <section className="mt-20 pt-12 border-t border-stone-200">
           <div className="flex items-center justify-between mb-8">
             <div>
               <span className="text-[10px] uppercase tracking-[0.3em] text-[#8B5A2B] font-bold block mb-1">
-                More Creations
+                More Designs
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl text-stone-900">
                 You May Also Like
@@ -475,11 +347,11 @@ export function ProductDetailView({
               href="/shop"
               className="text-xs uppercase tracking-widest font-semibold text-stone-700 hover:text-[#8B5A2B] transition"
             >
-              View Full Collection →
+              View All (₹550) →
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {relatedProducts.slice(0, 4).map((rel) => {
               const relImage =
                 rel.images && rel.images.length > 0
@@ -504,8 +376,11 @@ export function ProductDetailView({
                     <h4 className="font-serif text-base text-stone-900 group-hover:text-[#8B5A2B] transition truncate">
                       {rel.name}
                     </h4>
-                    <p className="font-serif font-semibold text-stone-900 mt-1">
-                      ₹{rel.price.toLocaleString("en-IN")}
+                    <p className="font-serif font-semibold text-[#8B5A2B] mt-1">
+                      ₹{rel.price || 550}
+                    </p>
+                    <p className="text-[10px] text-stone-400 mt-0.5 line-clamp-1">
+                      {rel.description || "Good quality / pure cotton / all sizes available"}
                     </p>
                   </div>
                 </Link>
