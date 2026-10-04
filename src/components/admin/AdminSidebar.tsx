@@ -6,14 +6,11 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Package,
   PlusCircle,
-  FolderTree,
   Settings,
   ExternalLink,
   LogOut,
   Sparkles,
 } from "lucide-react";
-import { auth } from "@/lib/firebase/client";
-import { signOut } from "firebase/auth";
 
 interface AdminSidebarProps {
   onCloseMobile?: () => void;
@@ -25,9 +22,6 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
 
   const handleLogout = async () => {
     try {
-      if (auth) {
-        await signOut(auth);
-      }
       await fetch("/api/auth/logout", { method: "POST" });
       router.push("/admin/login");
       router.refresh();
@@ -47,12 +41,6 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
       name: "Add Product",
       href: "/admin/products/new",
       icon: PlusCircle,
-      exact: false,
-    },
-    {
-      name: "Categories",
-      href: "/admin/categories",
-      icon: FolderTree,
       exact: false,
     },
     {
@@ -81,7 +69,7 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
             Admin
           </span>
         </div>
-        <p className="text-xs text-stone-400 mt-1">Catalog Management System</p>
+        <p className="text-xs text-stone-400 mt-1">Catalog Management</p>
       </div>
 
       {/* Nav Links */}

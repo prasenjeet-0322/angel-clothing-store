@@ -6,7 +6,6 @@ import Image from "next/image";
 import {
   Plus,
   Search,
-  Filter,
   Eye,
   EyeOff,
   Edit2,
@@ -18,7 +17,7 @@ import {
   Star,
   RefreshCw,
 } from "lucide-react";
-import { Product, Category } from "@/types/database";
+import { Product } from "@/types/database";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
@@ -26,12 +25,8 @@ export default function AdminProductsDashboard() {
   const { success: toastSuccess, error: toastError } = useToast();
 
   const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
-  // Filters & Search
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
 
   // Delete modal state
   const [productToDelete, setProductToDelete] = useState<Product | null>(null);
@@ -41,21 +36,13 @@ export default function AdminProductsDashboard() {
   const fetchData = async () => {
     setIsLoading(true);
     try {
-      const [prodRes, catRes] = await Promise.all([
-        fetch("/api/admin/products"),
-        fetch("/api/admin/categories"),
-      ]);
-
+      const prodRes = await fetch("/api/admin/products");
       if (prodRes.ok) {
         const prodData = await prodRes.json();
         setProducts(prodData);
       }
-      if (catRes.ok) {
-        const catData = await catRes.json();
-        setCategories(catData);
-      }
     } catch (err: any) {
-      toastError(err.message || "Failed to load dashboard data");
+      toastError(err.message || "Failed to load dashboard products");
     } finally {
       setIsLoading(false);
     }
@@ -68,7 +55,6 @@ export default function AdminProductsDashboard() {
   // Quick Toggle Stock
   const handleToggleStock = async (product: Product) => {
     const newStatus = !product.in_stock;
-    // Optimistic UI update
     setProducts((prev) =>
       prev.map((p) => (p.id === product.id ? { ...p, in_stock: newStatus } : p))
     );
@@ -84,7 +70,6 @@ export default function AdminProductsDashboard() {
         `${product.name} marked as ${newStatus ? "In Stock" : "Sold Out"}`
       );
     } catch (err: any) {
-      // Revert on error
       setProducts((prev) =>
         prev.map((p) => (p.id === product.id ? { ...p, in_stock: !newStatus } : p))
       );
@@ -92,10 +77,9 @@ export default function AdminProductsDashboard() {
     }
   };
 
-  // Quick Toggle Visibility (Hide / Show)
+  // Quick Toggle Visibility
   const handleToggleActive = async (product: Product) => {
     const newStatus = !product.is_active;
-    // Optimistic UI update
     setProducts((prev) =>
       prev.map((p) => (p.id === product.id ? { ...p, is_active: newStatus } : p))
     );
@@ -108,10 +92,9 @@ export default function AdminProductsDashboard() {
       });
       if (!res.ok) throw new Error("Failed to update visibility");
       toastSuccess(
-        `${product.name} is now ${newStatus ? "Visible" : "Hidden from customers"}`
+        `${product.name} is now ${newStatus ? "Visible" : "Hidden from catalog"}`
       );
     } catch (err: any) {
-      // Revert
       setProducts((prev) =>
         prev.map((p) => (p.id === product.id ? { ...p, is_active: !newStatus } : p))
       );
@@ -142,28 +125,24 @@ export default function AdminProductsDashboard() {
 
   // Filtered Products
   const filteredProducts = products.filter((p) => {
-    const matchesSearch =
-      !searchQuery ||
+    if (!searchQuery) return true;
+    return (
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.slug.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCat =
-      selectedCategory === "all" || p.category_id === selectedCategory;
-    return matchesSearch && matchesCat;
+      p.slug.toLowerCase().includes(searchQuery.toLowerCase())
+    );
   });
 
-  // Metric counts
   const totalCount = products.length;
   const inStockCount = products.filter((p) => p.in_stock).length;
   const featuredCount = products.filter((p) => p.is_featured).length;
-  const hiddenCount = products.filter((p) => !p.is_active).length;
 
   return (
     <div className="space-y-6">
-      {/* Top Banner / Metrics */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {/* Metrics */}
+      <div className="grid grid-cols-3 gap-4">
         <div className="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm">
           <p className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
-            Total Products
+            Total Uploads
           </p>
           <p className="text-2xl font-serif text-stone-900 mt-1 font-semibold">
             {totalCount}
@@ -179,70 +158,44 @@ export default function AdminProductsDashboard() {
         </div>
         <div className="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm">
           <p className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
-            Featured
+            Featured on Home
           </p>
           <p className="text-2xl font-serif text-[#8B5A2B] mt-1 font-semibold">
             {featuredCount}
           </p>
         </div>
-        <div className="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm">
-          <p className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
-            Hidden / Draft
-          </p>
-          <p className="text-2xl font-serif text-stone-500 mt-1 font-semibold">
-            {hiddenCount}
-          </p>
-        </div>
       </div>
 
-      {/* Control Bar: Search, Category Filter, Add Button */}
+      {/* Control Bar: Search & Upload Button */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm">
-        <div className="flex flex-1 flex-col sm:flex-row items-center gap-3">
-          {/* Search Bar */}
-          <div className="relative w-full sm:w-72">
+        <div className="flex flex-1 items-center gap-3">
+          <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products..."
+              placeholder="Search products by title..."
               className="w-full pl-9 pr-4 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
             />
           </div>
 
-          {/* Category Filter */}
-          <div className="relative w-full sm:w-56">
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full px-3.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition appearance-none cursor-pointer"
-            >
-              <option value="all">All Categories ({products.length})</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-            <Filter className="w-3.5 h-3.5 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-
           <button
             onClick={fetchData}
-            className="p-2 rounded-xl border border-stone-200 text-stone-500 hover:text-stone-900 hover:bg-stone-50 transition shrink-0 hidden md:block"
+            className="p-2 rounded-xl border border-stone-200 text-stone-500 hover:text-stone-900 hover:bg-stone-50 transition shrink-0"
             title="Refresh list"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Add Product Button */}
+        {/* Upload Product Button */}
         <Link
           href="/admin/products/new"
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#8B5A2B] hover:bg-[#724822] text-white rounded-xl text-sm font-medium transition shadow-sm shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Add Product</span>
+          <span>Upload Photos & Product</span>
         </Link>
       </div>
 
@@ -251,16 +204,14 @@ export default function AdminProductsDashboard() {
         {isLoading ? (
           <div className="p-12 text-center text-stone-400">
             <div className="w-8 h-8 border-2 border-[#8B5A2B] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm">Loading catalog items from Firestore...</p>
+            <p className="text-sm">Loading products...</p>
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="p-12 text-center text-stone-400">
             <Package className="w-12 h-12 stroke-1 text-stone-300 mx-auto mb-3" />
             <h4 className="text-base font-medium text-stone-700">No products found</h4>
             <p className="text-xs text-stone-400 mt-1 max-w-sm mx-auto">
-              {searchQuery || selectedCategory !== "all"
-                ? "Try adjusting your search query or category filter."
-                : "Your catalog is empty. Click 'Add Product' to create your first listing."}
+              Click &quot;Upload Photos &amp; Product&quot; to add your first clothing item.
             </p>
           </div>
         ) : (
@@ -268,8 +219,7 @@ export default function AdminProductsDashboard() {
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-stone-50/80 border-b border-stone-200 text-stone-500 text-xs uppercase tracking-wider font-semibold">
-                  <th className="py-3.5 px-4">Product</th>
-                  <th className="py-3.5 px-4">Category</th>
+                  <th className="py-3.5 px-4">Photo & Product</th>
                   <th className="py-3.5 px-4">Price</th>
                   <th className="py-3.5 px-4 text-center">Stock</th>
                   <th className="py-3.5 px-4 text-center">Visibility</th>
@@ -293,15 +243,20 @@ export default function AdminProductsDashboard() {
                       {/* Product Thumbnail & Name */}
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative w-12 h-16 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
+                          <div className="relative w-14 h-18 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200 shadow-sm">
                             <Image
                               src={thumbnail}
                               alt={p.name}
                               fill
                               className="object-cover"
                             />
+                            {p.images && p.images.length > 1 && (
+                              <span className="absolute bottom-1 right-1 bg-stone-900/80 text-white text-[9px] px-1 rounded font-mono">
+                                +{p.images.length - 1}
+                              </span>
+                            )}
                           </div>
-                          <div className="min-w-0 max-w-xs">
+                          <div className="min-w-0 max-w-sm">
                             <div className="flex items-center gap-1.5">
                               <span className="font-medium text-stone-900 truncate">
                                 {p.name}
@@ -319,16 +274,9 @@ export default function AdminProductsDashboard() {
                         </div>
                       </td>
 
-                      {/* Category */}
-                      <td className="py-3 px-4 text-stone-600">
-                        <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700">
-                          {p.category_name || "Uncategorized"}
-                        </span>
-                      </td>
-
                       {/* Price */}
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-stone-900 font-serif">
+                        <div className="font-semibold text-stone-900 font-serif text-base">
                           ₹{p.price.toLocaleString("en-IN")}
                         </div>
                         {p.compare_at_price && p.compare_at_price > p.price && (
@@ -425,7 +373,7 @@ export default function AdminProductsDashboard() {
         isOpen={Boolean(productToDelete)}
         onClose={() => setProductToDelete(null)}
         title="Delete Product"
-        description={`Are you sure you want to permanently delete "${productToDelete?.name}"? This action cannot be undone.`}
+        description={`Are you sure you want to permanently delete "${productToDelete?.name}"?`}
         confirmText="Yes, Delete Product"
         isDestructive={true}
         isLoading={isDeleting}

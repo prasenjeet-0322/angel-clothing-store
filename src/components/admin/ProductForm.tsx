@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
@@ -8,13 +8,11 @@ import {
   X,
   ArrowLeft,
   ArrowRight,
-  Plus,
-  Check,
   Star,
   Loader2,
-  FolderPlus,
+  Sparkles,
 } from "lucide-react";
-import { Product, Category, ProductImageItem, ProductFormData } from "@/types/database";
+import { Product, ProductImageItem, ProductFormData } from "@/types/database";
 import { uploadProductImage } from "@/lib/storage";
 import { useToast } from "@/components/ui/toast";
 
@@ -23,7 +21,7 @@ interface ProductFormProps {
   isEdit?: boolean;
 }
 
-const COMMON_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Free Size", "Custom"];
+const COMMON_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Free Size"];
 const SUGGESTED_COLORS = [
   "Crimson Red",
   "Rani Pink",
@@ -39,7 +37,6 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   const router = useRouter();
   const { success: toastSuccess, error: toastError } = useToast();
 
-  const [categories, setCategories] = useState<Category[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
 
@@ -52,7 +49,6 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
     initialData?.compare_at_price ? String(initialData.compare_at_price) : ""
   );
   const [description, setDescription] = useState(initialData?.description || "");
-  const [categoryId, setCategoryId] = useState(initialData?.category_id || "");
   const [sizes, setSizes] = useState<string[]>(initialData?.sizes || ["Free Size"]);
   const [customSizeInput, setCustomSizeInput] = useState("");
   const [colors, setColors] = useState<string[]>(initialData?.colors || []);
@@ -62,27 +58,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   const [isActive, setIsActive] = useState(initialData ? initialData.is_active : true);
   const [images, setImages] = useState<ProductImageItem[]>(initialData?.images || []);
 
-  // Quick category creation state
-  const [showNewCatInput, setShowNewCatInput] = useState(false);
-  const [newCatName, setNewCatName] = useState("");
-  const [isCreatingCat, setIsCreatingCat] = useState(false);
-
-  // Load categories
-  useEffect(() => {
-    fetch("/api/admin/categories")
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setCategories(data);
-          if (!categoryId && data.length > 0 && !isEdit) {
-            setCategoryId(data[0].id);
-          }
-        }
-      })
-      .catch((err) => console.error("Failed to fetch categories:", err));
-  }, [categoryId, isEdit]);
-
-  // Auto-generate slug when name changes (unless manually edited)
+  // Auto-generate slug when name changes
   const handleNameChange = (val: string) => {
     setName(val);
     if (!slugEditedManually) {
@@ -107,12 +83,12 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
         uploadedItems.push({
           url: uploadedUrl,
           order: images.length + i,
-          alt: `${name || "Product"} image`,
+          alt: `${name || "Product"} photo`,
         });
       }
 
       setImages((prev) => [...prev, ...uploadedItems]);
-      toastSuccess(`Added ${uploadedItems.length} image(s)`);
+      toastSuccess(`Added ${uploadedItems.length} photo(s)`);
     } catch (err: any) {
       console.error("Upload failed:", err);
       toastError(err.message || "Failed to upload image");
@@ -121,7 +97,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
     }
   };
 
-  // Reorder Images (Move left / right)
+  // Reorder Images
   const moveImage = (index: number, direction: "left" | "right") => {
     const targetIndex = direction === "left" ? index - 1 : index + 1;
     if (targetIndex < 0 || targetIndex >= images.length) return;
@@ -131,7 +107,6 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
     newImages[index] = newImages[targetIndex];
     newImages[targetIndex] = temp;
 
-    // Recalculate order indices
     const reordered = newImages.map((img, idx) => ({ ...img, order: idx }));
     setImages(reordered);
   };
@@ -143,11 +118,11 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   };
 
   // Size toggling
-  const toggleSize = (s: string) => {
-    if (sizes.includes(s)) {
-      setSizes(sizes.filter((item) => item !== s));
+  const toggleSize = (sz: string) => {
+    if (sizes.includes(sz)) {
+      setSizes(sizes.filter((item) => item !== sz));
     } else {
-      setSizes([...sizes, s]);
+      setSizes([...sizes, sz]);
     }
   };
 
@@ -172,40 +147,20 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
     setColors(colors.filter((item) => item !== c));
   };
 
-  // Quick Category Creation
-  const handleQuickCreateCategory = async () => {
-    if (!newCatName.trim()) return;
-    setIsCreatingCat(true);
-    try {
-      const res = await fetch("/api/admin/categories", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: newCatName.trim() }),
-      });
-      if (!res.ok) throw new Error("Failed to create category");
-      const created = await res.json();
-      setCategories((prev) => [...prev, created]);
-      setCategoryId(created.id);
-      setNewCatName("");
-      setShowNewCatInput(false);
-      toastSuccess(`Category "${created.name}" created`);
-    } catch (err: any) {
-      toastError(err.message || "Could not create category");
-    } finally {
-      setIsCreatingCat(false);
-    }
-  };
-
   // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!name.trim()) {
-      toastError("Product name is required.");
+      toastError("Please enter a title for the product.");
       return;
     }
     if (!price || isNaN(Number(price))) {
-      toastError("Valid price is required.");
+      toastError("Please enter a valid price.");
+      return;
+    }
+    if (images.length === 0) {
+      toastError("Please upload at least one photo.");
       return;
     }
 
@@ -218,7 +173,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
         price: Number(price),
         compare_at_price: compareAtPrice ? Number(compareAtPrice) : null,
         description: description.trim() || undefined,
-        category_id: categoryId || null,
+        category_id: null,
         sizes,
         colors,
         in_stock: inStock,
@@ -243,7 +198,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
         throw new Error(errorData.error || "Failed to save product");
       }
 
-      toastSuccess(isEdit ? "Product updated successfully!" : "Product created successfully!");
+      toastSuccess(isEdit ? "Product updated successfully!" : "Product published successfully!");
       router.push("/admin");
       router.refresh();
     } catch (err: any) {
@@ -268,7 +223,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
             <span>Back to Products</span>
           </button>
           <h2 className="text-2xl font-serif text-stone-900">
-            {isEdit ? `Edit: ${initialData?.name}` : "Create New Product"}
+            {isEdit ? `Edit: ${initialData?.name}` : "Upload New Product"}
           </h2>
         </div>
 
@@ -286,177 +241,26 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
             className="px-6 py-2 text-sm font-medium text-white bg-[#8B5A2B] hover:bg-[#724822] rounded-xl transition shadow-sm disabled:opacity-50 flex items-center gap-2"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-            <span>{isSubmitting ? "Saving..." : isEdit ? "Update Product" : "Publish Product"}</span>
+            <span>{isSubmitting ? "Saving..." : isEdit ? "Update Product" : "Publish to Store"}</span>
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Main Info & Images */}
+        {/* Left 2 Cols: Photos First, then Product Details */}
         <div className="lg:col-span-2 space-y-6">
-          {/* General Information Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <h3 className="text-base font-semibold text-stone-900">General Information</h3>
-
-            <div>
-              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                Product Title <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => handleNameChange(e.target.value)}
-                placeholder="e.g. Kanjivaram Pure Silk Zari Saree"
-                required
-                className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                  URL Slug
-                </label>
-                <input
-                  type="text"
-                  value={slug}
-                  onChange={(e) => {
-                    setSlug(e.target.value);
-                    setSlugEditedManually(true);
-                  }}
-                  placeholder="auto-generated-slug"
-                  className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm text-stone-600 focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Category
-                </label>
-                {!showNewCatInput ? (
-                  <div className="flex gap-2">
-                    <select
-                      value={categoryId}
-                      onChange={(e) => setCategoryId(e.target.value)}
-                      className="flex-1 px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-                    >
-                      <option value="">Uncategorized</option>
-                      {categories.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      onClick={() => setShowNewCatInput(true)}
-                      className="px-3 py-2 text-xs font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition flex items-center gap-1 shrink-0"
-                      title="Add new category"
-                    >
-                      <FolderPlus className="w-3.5 h-3.5" />
-                      <span>New</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={newCatName}
-                      onChange={(e) => setNewCatName(e.target.value)}
-                      placeholder="Category name"
-                      className="flex-1 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleQuickCreateCategory}
-                      disabled={isCreatingCat}
-                      className="px-3 py-2 text-xs font-medium bg-[#8B5A2B] text-white rounded-xl hover:bg-[#724822] transition"
-                    >
-                      {isCreatingCat ? "..." : "Add"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setShowNewCatInput(false)}
-                      className="px-2 text-xs text-stone-400 hover:text-stone-600"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                Description & Craftsmanship Details
-              </label>
-              <textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                rows={4}
-                placeholder="Describe fabric, weave technique, border, embroidery, blouse piece inclusions, and styling notes..."
-                className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-              />
-            </div>
-          </div>
-
-          {/* Pricing Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <h3 className="text-base font-semibold text-stone-900">Pricing (₹ INR)</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Sale Price (₹) <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm font-semibold">
-                    ₹
-                  </span>
-                  <input
-                    type="number"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                    placeholder="24500"
-                    required
-                    min="0"
-                    step="0.01"
-                    className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-                  Compare-At Price (₹) <span className="text-stone-400 font-normal">(Optional strike-through)</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm font-semibold">
-                    ₹
-                  </span>
-                  <input
-                    type="number"
-                    value={compareAtPrice}
-                    onChange={(e) => setCompareAtPrice(e.target.value)}
-                    placeholder="28900"
-                    min="0"
-                    step="0.01"
-                    className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Product Images Card */}
+          {/* Photos Upload Card */}
           <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-semibold text-stone-900">Product Images</h3>
+                <h3 className="text-base font-semibold text-stone-900">Product Photos</h3>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Upload multiple photos. The first image will be used as the primary cover photo.
+                  Upload one or more photos. The first photo is your primary cover image.
                 </p>
               </div>
-              <span className="text-xs font-medium text-stone-500">{images.length} images</span>
+              <span className="text-xs font-semibold px-2.5 py-1 bg-stone-100 rounded-full text-stone-600">
+                {images.length} uploaded
+              </span>
             </div>
 
             {/* Dropzone */}
@@ -477,20 +281,20 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
                 )}
               </div>
               <p className="text-sm font-medium text-stone-700">
-                {isUploadingImage ? "Compressing & uploading images..." : "Click or drag & drop images here"}
+                {isUploadingImage ? "Compressing & uploading photos..." : "Click or drag & drop photos here"}
               </p>
               <p className="text-xs text-stone-400 mt-1">
-                Auto-compressed client-side for ultra-fast loading (WebP/JPEG, PNG)
+                Select multiple pictures from your phone or computer
               </p>
             </label>
 
-            {/* Images List with Reorder */}
+            {/* Images Grid with Reorder */}
             {images.length > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2">
                 {images.map((img, idx) => (
                   <div
                     key={img.url + idx}
-                    className="relative group rounded-xl overflow-hidden border border-stone-200 bg-stone-100 aspect-[3/4] flex flex-col"
+                    className="relative group rounded-xl overflow-hidden border border-stone-200 bg-stone-100 aspect-[3/4] flex flex-col shadow-sm"
                   >
                     <Image
                       src={img.url}
@@ -511,7 +315,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
                       type="button"
                       onClick={() => removeImage(idx)}
                       className="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-stone-900/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-rose-600 transition"
-                      title="Remove image"
+                      title="Remove photo"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -543,13 +347,88 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               </div>
             )}
           </div>
+
+          {/* Product Details Card */}
+          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
+            <h3 className="text-base font-semibold text-stone-900">Product Details</h3>
+
+            <div>
+              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+                Product Title / Name <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => handleNameChange(e.target.value)}
+                placeholder="e.g. Pure Silk Banarasi Saree"
+                required
+                className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+                  Price (₹) <span className="text-rose-500">*</span>
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm font-semibold">
+                    ₹
+                  </span>
+                  <input
+                    type="number"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    placeholder="4500"
+                    required
+                    min="0"
+                    step="0.01"
+                    className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+                  Original Price (₹) <span className="text-stone-400 font-normal">(Optional cut price)</span>
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm font-semibold">
+                    ₹
+                  </span>
+                  <input
+                    type="number"
+                    value={compareAtPrice}
+                    onChange={(e) => setCompareAtPrice(e.target.value)}
+                    placeholder="5999"
+                    min="0"
+                    step="0.01"
+                    className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+                Description & Fabric Notes (Optional)
+              </label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={3}
+                placeholder="Fabric type, work details, blouse piece details, care instructions..."
+                className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Right 1 Col: Options, Sizes, Colors & Visibility */}
+        {/* Right 1 Col: Status, Sizes & Colors */}
         <div className="space-y-6">
-          {/* Status & Visibility Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-5">
-            <h3 className="text-base font-semibold text-stone-900">Inventory & Visibility</h3>
+          {/* Status Card */}
+          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
+            <h3 className="text-base font-semibold text-stone-900">Availability & Status</h3>
 
             {/* In Stock Toggle */}
             <div className="flex items-center justify-between">
@@ -574,34 +453,11 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               </button>
             </div>
 
-            {/* Active / Visibility Toggle */}
-            <div className="flex items-center justify-between pt-3 border-t border-stone-100">
-              <div>
-                <label className="text-sm font-medium text-stone-900">Active Visibility</label>
-                <p className="text-xs text-stone-500">
-                  {isActive ? "Visible on storefront" : "Hidden from customers"}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsActive(!isActive)}
-                className={`w-12 h-6 rounded-full transition-colors relative flex items-center px-1 ${
-                  isActive ? "bg-[#8B5A2B]" : "bg-stone-300"
-                }`}
-              >
-                <div
-                  className={`w-4 h-4 rounded-full bg-white transition-transform ${
-                    isActive ? "translate-x-6" : "translate-x-0"
-                  }`}
-                />
-              </button>
-            </div>
-
             {/* Featured Product Toggle */}
             <div className="flex items-center justify-between pt-3 border-t border-stone-100">
               <div>
-                <label className="text-sm font-medium text-stone-900">Featured Showcase</label>
-                <p className="text-xs text-stone-500">Highlight on Homepage</p>
+                <label className="text-sm font-medium text-stone-900">Featured Product</label>
+                <p className="text-xs text-stone-500">Showcase on Homepage</p>
               </div>
               <button
                 type="button"
@@ -619,12 +475,12 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
             </div>
           </div>
 
-          {/* Sizes Selector Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
+          {/* Sizes Card */}
+          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-3">
             <div>
               <h3 className="text-base font-semibold text-stone-900">Available Sizes</h3>
               <p className="text-xs text-stone-500 mt-0.5">
-                Customers will be required to pick a size before ordering on WhatsApp.
+                Click to select available sizes (or leave blank if free size).
               </p>
             </div>
 
@@ -648,13 +504,12 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               })}
             </div>
 
-            {/* Custom size input */}
-            <div className="flex gap-2 pt-2">
+            <div className="flex gap-2 pt-1">
               <input
                 type="text"
                 value={customSizeInput}
                 onChange={(e) => setCustomSizeInput(e.target.value)}
-                placeholder="Custom size (e.g. 38, 40)"
+                placeholder="Add other size (e.g. 38, 40)"
                 className="flex-1 px-3 py-2 bg-stone-50/50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-[#8B5A2B]"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -674,16 +529,16 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
           </div>
 
           {/* Colors Card */}
-          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-white border border-stone-200/80 rounded-2xl p-6 shadow-sm space-y-3">
             <div>
-              <h3 className="text-base font-semibold text-stone-900">Available Colors</h3>
+              <h3 className="text-base font-semibold text-stone-900">Colors (Optional)</h3>
               <p className="text-xs text-stone-500 mt-0.5">
-                Multi-input color options for customer selection.
+                Add color variations if applicable.
               </p>
             </div>
 
             {/* Selected Color Chips */}
-            <div className="flex flex-wrap gap-1.5 min-h-[32px]">
+            <div className="flex flex-wrap gap-1.5 min-h-[28px]">
               {colors.map((c) => (
                 <span
                   key={c}
@@ -700,17 +555,16 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
                 </span>
               ))}
               {colors.length === 0 && (
-                <span className="text-xs text-stone-400 italic">No colors selected (optional)</span>
+                <span className="text-xs text-stone-400 italic">No colors specified</span>
               )}
             </div>
 
-            {/* Color Input */}
             <div className="flex gap-2">
               <input
                 type="text"
                 value={colorInput}
                 onChange={(e) => setColorInput(e.target.value)}
-                placeholder="Type color & press Add"
+                placeholder="Type color & click Add"
                 className="flex-1 px-3 py-2 bg-stone-50/50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-[#8B5A2B]"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -729,22 +583,17 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
             </div>
 
             {/* Quick Suggestions */}
-            <div>
-              <span className="text-[10px] font-semibold text-stone-400 uppercase tracking-wider">
-                Quick Suggestions:
-              </span>
-              <div className="flex flex-wrap gap-1 mt-1.5">
-                {SUGGESTED_COLORS.map((sc) => (
-                  <button
-                    key={sc}
-                    type="button"
-                    onClick={() => addColor(sc)}
-                    className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 hover:bg-stone-200 text-stone-600 transition"
-                  >
-                    + {sc}
-                  </button>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-1 pt-1">
+              {SUGGESTED_COLORS.map((sc) => (
+                <button
+                  key={sc}
+                  type="button"
+                  onClick={() => addColor(sc)}
+                  className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 hover:bg-stone-200 text-stone-600 transition"
+                >
+                  + {sc}
+                </button>
+              ))}
             </div>
           </div>
         </div>

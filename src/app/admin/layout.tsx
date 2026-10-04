@@ -22,9 +22,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   // Derive header title from current pathname
   const getHeaderTitle = () => {
     if (pathname === "/admin") return "Catalog Products";
-    if (pathname === "/admin/products/new") return "Add New Product";
+    if (pathname === "/admin/products/new") return "Upload Product";
     if (pathname.includes("/edit")) return "Edit Product";
-    if (pathname === "/admin/categories") return "Category Manager";
     if (pathname === "/admin/settings") return "Store Settings";
     return "Admin Dashboard";
   };
