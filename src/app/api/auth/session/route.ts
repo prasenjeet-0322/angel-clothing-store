@@ -25,7 +25,8 @@ export async function POST(request: NextRequest) {
 
     // Verify Password
     if (password.trim() === expectedPassword.trim()) {
-      const expiresInSeconds = 60 * 60 * 24 * 7; // 7 days session
+      // 2-hour session lifetime (requires re-login after closing browser or after 2 hours)
+      const expiresInSeconds = 60 * 60 * 2;
 
       // Generate cryptographically secure signature for the session cookie
       const sessionToken = crypto

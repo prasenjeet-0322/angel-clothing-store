@@ -15,13 +15,6 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // If already logged in and visiting the login page, redirect to the dashboard
-  if (isLoginPage && sessionCookie) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin";
-    return NextResponse.redirect(url);
-  }
-
   return NextResponse.next();
 }
 
