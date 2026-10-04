@@ -231,7 +231,7 @@ export default function AdminProductsDashboard() {
                   const thumbnail =
                     p.images && p.images.length > 0
                       ? p.images[0].url
-                      : "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=200";
+                      : "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg";
 
                   return (
                     <tr

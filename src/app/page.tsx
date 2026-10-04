@@ -51,7 +51,7 @@ export default async function HomePage() {
           <Image
             src={
               settings.hero_image_url ||
-              "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1600&auto=format&fit=crop"
+              "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg"
             }
             alt={settings.store_name}
             fill
@@ -178,8 +178,8 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1000&auto=format&fit=crop"
-                alt="Editorial Bridal Couture"
+                src="/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg"
+                alt="Pure Cotton Collection Editorial"
                 fill
                 className="object-cover"
               />

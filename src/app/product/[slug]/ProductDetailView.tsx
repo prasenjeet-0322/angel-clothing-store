@@ -39,7 +39,7 @@ export function ProductDetailView({
       ? product.images
       : [
           {
-            url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200",
+            url: "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
             order: 0,
             alt: product.name,
           },
@@ -356,7 +356,7 @@ export function ProductDetailView({
               const relImage =
                 rel.images && rel.images.length > 0
                   ? rel.images[0].url
-                  : "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800";
+                  : "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg";
 
               return (
                 <Link

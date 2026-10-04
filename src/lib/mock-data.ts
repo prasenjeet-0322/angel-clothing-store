@@ -5,13 +5,10 @@ export const initialSiteSettings: SiteSettings = {
   store_name: "Sanvi Clothing Store",
   whatsapp_number: "917240302469",
   hero_heading: "Pure Cotton Collections at ₹550",
-  hero_subheading:
-    "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
-  hero_image_url:
-    "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1600&auto=format&fit=crop",
+  hero_subheading: "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
+  hero_image_url: "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
   accent_color: "#8B5A2B",
-  about_text:
-    "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+  about_text: "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
   instagram_url: "https://instagram.com/sanviclothing",
   address: "Plot 42, Heritage Avenue, Jubilee Hills, Hyderabad",
   updated_at: new Date().toISOString(),
@@ -19,217 +16,894 @@ export const initialSiteSettings: SiteSettings = {
 
 export const initialCategories = [];
 
-const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const FLAT_PRICE = 550;
-
 export const initialProducts: Product[] = [
   {
-    id: "p1",
-    name: "Pure Cotton Floral Suit Set",
-    slug: "pure-cotton-floral-suit-set-1",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: true,
-    is_active: true,
-    created_at: "2026-03-01T10:00:00Z",
-    updated_at: "2026-03-01T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton suit set front view",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
-        order: 1,
-        alt: "Pure cotton fabric detail",
-      },
+    "id": "pure-cotton-suit-01",
+    "name": "Pure Cotton Suit Set #01",
+    "slug": "pure-cotton-suit-01",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:12:01.546Z",
+    "updated_at": "2026-10-04T13:12:01.548Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #01 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #01 photo 2"
+      }
+    ]
   },
   {
-    id: "p2",
-    name: "Pure Cotton Daily Wear Kurti",
-    slug: "pure-cotton-daily-wear-kurti-2",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: true,
-    is_active: true,
-    created_at: "2026-03-02T10:00:00Z",
-    updated_at: "2026-03-02T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton daily kurti",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=1200&auto=format&fit=crop",
-        order: 1,
-        alt: "Pure cotton stitch detail",
-      },
+    "id": "pure-cotton-suit-02",
+    "name": "Pure Cotton Suit Set #02",
+    "slug": "pure-cotton-suit-02",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:11:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #02 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #02 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #02 photo 3"
+      }
+    ]
   },
   {
-    id: "p3",
-    name: "Pure Cotton Anarkali Suit Set",
-    slug: "pure-cotton-anarkali-suit-set-3",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: true,
-    is_active: true,
-    created_at: "2026-03-03T10:00:00Z",
-    updated_at: "2026-03-03T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton flared anarkali suit",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=1200&auto=format&fit=crop",
-        order: 1,
-        alt: "Pure cotton border close-up",
-      },
+    "id": "pure-cotton-suit-03",
+    "name": "Pure Cotton Suit Set #03",
+    "slug": "pure-cotton-suit-03",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:10:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.29.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #03 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.29%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #03 photo 2"
+      }
+    ]
   },
   {
-    id: "p4",
-    name: "Pure Cotton Block Print Kurti",
-    slug: "pure-cotton-block-print-kurti-4",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: true,
-    is_active: true,
-    created_at: "2026-03-04T10:00:00Z",
-    updated_at: "2026-03-04T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton green silhouette",
-      },
+    "id": "pure-cotton-suit-04",
+    "name": "Pure Cotton Suit Set #04",
+    "slug": "pure-cotton-suit-04",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:09:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #04 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #04 photo 2"
+      }
+    ]
   },
   {
-    id: "p5",
-    name: "Pure Cotton Embroidered Suit Set",
-    slug: "pure-cotton-embroidered-suit-5",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: false,
-    is_active: true,
-    created_at: "2026-03-05T10:00:00Z",
-    updated_at: "2026-03-05T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Ivory pure cotton kurti",
-      },
+    "id": "pure-cotton-suit-05",
+    "name": "Pure Cotton Suit Set #05",
+    "slug": "pure-cotton-suit-05",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:08:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #05 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #05 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #05 photo 3"
+      }
+    ]
   },
   {
-    id: "p6",
-    name: "Pure Cotton Casual Kurta Set",
-    slug: "pure-cotton-casual-kurta-set-6",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: true,
-    is_active: true,
-    created_at: "2026-03-06T10:00:00Z",
-    updated_at: "2026-03-06T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton casual set",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop",
-        order: 1,
-        alt: "Pure cotton weave detail",
-      },
+    "id": "pure-cotton-suit-06",
+    "name": "Pure Cotton Suit Set #06",
+    "slug": "pure-cotton-suit-06",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:07:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.32.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #06 photo 1"
+      }
+    ]
   },
   {
-    id: "p7",
-    name: "Pure Cotton Straight Fit Kurti",
-    slug: "pure-cotton-straight-fit-kurti-7",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: false, // demonstrates Sold Out
-    is_featured: false,
-    is_active: true,
-    created_at: "2026-03-07T10:00:00Z",
-    updated_at: "2026-03-07T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1610030469668-9653db3c64c7?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton pink kurti",
-      },
+    "id": "pure-cotton-suit-07",
+    "name": "Pure Cotton Suit Set #07",
+    "slug": "pure-cotton-suit-07",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:06:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #07 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #07 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #07 photo 3"
+      }
+    ]
   },
   {
-    id: "p8",
-    name: "Pure Cotton Designer Kurti Set",
-    slug: "pure-cotton-designer-kurti-set-8",
-    price: FLAT_PRICE,
-    compare_at_price: null,
-    description: DEFAULT_CAPTION,
-    category_id: null,
-    sizes: ["All sizes available"],
-    colors: ["Discussed on WhatsApp"],
-    in_stock: true,
-    is_featured: true,
-    is_active: true,
-    created_at: "2026-03-08T10:00:00Z",
-    updated_at: "2026-03-08T10:00:00Z",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1200&auto=format&fit=crop",
-        order: 0,
-        alt: "Pure cotton designer set",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop",
-        order: 1,
-        alt: "Pure cotton back detail",
-      },
+    "id": "pure-cotton-suit-08",
+    "name": "Pure Cotton Suit Set #08",
+    "slug": "pure-cotton-suit-08",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
     ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:05:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.34.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #08 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.34%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #08 photo 2"
+      }
+    ]
   },
+  {
+    "id": "pure-cotton-suit-09",
+    "name": "Pure Cotton Suit Set #09",
+    "slug": "pure-cotton-suit-09",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:04:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.35.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #09 photo 1"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-10",
+    "name": "Pure Cotton Suit Set #10",
+    "slug": "pure-cotton-suit-10",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:03:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.36.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #10 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.36%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #10 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-11",
+    "name": "Pure Cotton Suit Set #11",
+    "slug": "pure-cotton-suit-11",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:02:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #11 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #11 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-12",
+    "name": "Pure Cotton Suit Set #12",
+    "slug": "pure-cotton-suit-12",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-10-04T13:01:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.38.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #12 photo 1"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-13",
+    "name": "Pure Cotton Suit Set #13",
+    "slug": "pure-cotton-suit-13",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T13:00:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #13 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #13 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #13 photo 3"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-14",
+    "name": "Pure Cotton Suit Set #14",
+    "slug": "pure-cotton-suit-14",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:59:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #14 photo 1"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-15",
+    "name": "Pure Cotton Suit Set #15",
+    "slug": "pure-cotton-suit-15",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:58:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #15 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #15 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #15 photo 3"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-16",
+    "name": "Pure Cotton Suit Set #16",
+    "slug": "pure-cotton-suit-16",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:57:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #16 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #16 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-17",
+    "name": "Pure Cotton Suit Set #17",
+    "slug": "pure-cotton-suit-17",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:56:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.43.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #17 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.43%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #17 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-18",
+    "name": "Pure Cotton Suit Set #18",
+    "slug": "pure-cotton-suit-18",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:55:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.44.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #18 photo 1"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-19",
+    "name": "Pure Cotton Suit Set #19",
+    "slug": "pure-cotton-suit-19",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:54:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #19 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #19 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #19 photo 3"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45%20(3).jpeg",
+        "order": 3,
+        "alt": "Pure Cotton Suit #19 photo 4"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-20",
+    "name": "Pure Cotton Suit Set #20",
+    "slug": "pure-cotton-suit-20",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:53:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.46.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #20 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.46%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #20 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-21",
+    "name": "Pure Cotton Suit Set #21",
+    "slug": "pure-cotton-suit-21",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:52:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.47.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #21 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.47%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #21 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-22",
+    "name": "Pure Cotton Suit Set #22",
+    "slug": "pure-cotton-suit-22",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:51:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #22 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #22 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #22 photo 3"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-23",
+    "name": "Pure Cotton Suit Set #23",
+    "slug": "pure-cotton-suit-23",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:50:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.49.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #23 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.49%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #23 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-24",
+    "name": "Pure Cotton Suit Set #24",
+    "slug": "pure-cotton-suit-24",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:49:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.50.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #24 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.50%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #24 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-25",
+    "name": "Pure Cotton Suit Set #25",
+    "slug": "pure-cotton-suit-25",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:48:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #25 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #25 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #25 photo 3"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-26",
+    "name": "Pure Cotton Suit Set #26",
+    "slug": "pure-cotton-suit-26",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:47:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.52.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #26 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.52%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #26 photo 2"
+      }
+    ]
+  },
+  {
+    "id": "pure-cotton-suit-27",
+    "name": "Pure Cotton Suit Set #27",
+    "slug": "pure-cotton-suit-27",
+    "price": 550,
+    "compare_at_price": null,
+    "description": "Good quality / pure cotton / all sizes available",
+    "category_id": null,
+    "sizes": [
+      "All sizes available"
+    ],
+    "colors": [
+      "Discussed on WhatsApp"
+    ],
+    "in_stock": true,
+    "is_featured": false,
+    "is_active": true,
+    "created_at": "2026-10-04T12:46:01.575Z",
+    "updated_at": "2026-10-04T13:12:01.575Z",
+    "images": [
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53.jpeg",
+        "order": 0,
+        "alt": "Pure Cotton Suit #27 photo 1"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53%20(1).jpeg",
+        "order": 1,
+        "alt": "Pure Cotton Suit #27 photo 2"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53%20(2).jpeg",
+        "order": 2,
+        "alt": "Pure Cotton Suit #27 photo 3"
+      }
+    ]
+  }
 ];

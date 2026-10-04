@@ -18,7 +18,7 @@ export function ProductCard({
   const primaryImage =
     product.images && product.images.length > 0
       ? product.images[0].url
-      : "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800";
+      : "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg";
 
   const secondaryImage =
     product.images && product.images.length > 1 ? product.images[1].url : null;
