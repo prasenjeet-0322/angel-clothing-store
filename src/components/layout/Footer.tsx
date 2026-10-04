@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { MessageCircle, MapPin, Globe, Sparkles, ShieldCheck, HeartHandshake } from "lucide-react";
+import Image from "next/image";
+import { MessageCircle, MapPin, Globe } from "lucide-react";
 import { SiteSettings } from "@/types/database";
 
 interface FooterProps {
@@ -18,8 +19,16 @@ export function Footer({ settings }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800/80">
           {/* Brand Info */}
           <div className="space-y-4 lg:col-span-1">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#C5A059]" />
+            <div className="flex items-center gap-3">
+              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-stone-700 shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="Saanvi Logo"
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
+              </div>
               <span className="font-serif text-2xl tracking-[0.2em] text-white">
                 SANVI
               </span>

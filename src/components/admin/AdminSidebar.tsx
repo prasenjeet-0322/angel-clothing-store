@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Package,
@@ -62,10 +63,18 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
     <aside className="w-64 bg-[#1C1917] text-stone-200 flex flex-col h-full border-r border-stone-800 shrink-0">
       {/* Brand Header */}
       <div className="p-6 border-b border-stone-800">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[#C5A059]" />
-          <span className="font-serif text-2xl tracking-wider text-white">SANVI</span>
-          <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-stone-800 text-stone-300 ml-auto border border-stone-700">
+        <div className="flex items-center gap-3">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden border border-stone-700 shrink-0">
+            <Image
+              src="/logo.png"
+              alt="Logo"
+              fill
+              sizes="36px"
+              className="object-cover"
+            />
+          </div>
+          <span className="font-serif text-xl tracking-wider text-white">SANVI</span>
+          <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-stone-800 text-stone-400 ml-auto border border-stone-700">
             Admin
           </span>
         </div>

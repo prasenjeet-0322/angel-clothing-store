@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Menu, X, Sparkles, ShoppingBag } from "lucide-react";
+import { MessageCircle, Menu, X, ShoppingBag, ArrowRight } from "lucide-react";
 
 interface NavbarProps {
   whatsappNumber?: string;
@@ -16,7 +17,7 @@ export function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +33,7 @@ export function Navbar({
     { name: "About Us", href: "/#about" },
   ];
 
-  const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  const generalWhatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
     `Hi ${storeName}, I would like to inquire about your collection.`
   )}`;
 
@@ -41,24 +42,36 @@ export function Navbar({
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-[#FAF9F6]/90 backdrop-blur-md shadow-sm border-b border-stone-200/60 py-3.5"
-            : "bg-[#FAF9F6] border-b border-stone-200/40 py-5"
+            ? "bg-[#FAF9F6]/95 backdrop-blur-md shadow-xs border-b border-stone-200/80 py-3"
+            : "bg-[#FAF9F6] border-b border-stone-200/50 py-3.5 sm:py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Mobile Menu Button */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-stone-700 hover:text-stone-900 transition"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Left Side: Brand Logo Image + Typography */}
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-stone-200 shadow-sm shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <Image
+                  src="/logo.png"
+                  alt="Saanvi Voguery Logo"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-xl sm:text-2xl tracking-[0.18em] font-medium text-stone-900 leading-none">
+                  SANVI
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.25em] text-stone-400 font-medium mt-1">
+                  Voguery • Clothing
+                </span>
+              </div>
+            </Link>
 
-            {/* Left Nav (Desktop) */}
-            <nav className="hidden lg:flex items-center gap-8">
+            {/* Desktop Center Links */}
+            <nav className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
@@ -77,89 +90,113 @@ export function Navbar({
               })}
             </nav>
 
-            {/* Center Brand Logo */}
-            <Link href="/" className="flex flex-col items-center group">
-              <div className="flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#8B5A2B] opacity-80 group-hover:rotate-12 transition-transform duration-300" />
-                <span className="font-serif text-2xl md:text-3xl tracking-[0.2em] font-medium text-stone-900">
-                  SANVI
-                </span>
-              </div>
-              <span className="text-[9px] uppercase tracking-[0.35em] text-stone-400 font-medium -mt-0.5">
-                Clothing Store
-              </span>
-            </Link>
-
-            {/* Right Action: WhatsApp CTA */}
-            <div className="flex items-center gap-3">
-              <Link
-                href="/shop"
-                className="hidden sm:flex items-center gap-1.5 text-xs uppercase tracking-widest text-stone-700 hover:text-[#8B5A2B] font-medium transition py-2 px-3"
+            {/* Right Side: Burger Menu Icon */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="p-2.5 rounded-xl text-stone-800 hover:text-[#8B5A2B] hover:bg-stone-100 transition border border-stone-200/80 shadow-xs"
+                aria-label="Open menu"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Shop All</span>
-              </Link>
-              <a
-                href={generalWhatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#128C7E] hover:bg-[#075E54] text-white text-xs font-medium tracking-wide shadow-sm transition-all hover:scale-105"
-              >
-                <MessageCircle className="w-4 h-4 fill-current" />
-                <span className="hidden sm:inline">WhatsApp Us</span>
-                <span className="sm:hidden">Chat</span>
-              </a>
+                {menuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
+              </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#FAF9F6] animate-in fade-in duration-200">
-          <div className="p-5 flex items-center justify-between border-b border-stone-200">
-            <span className="font-serif text-xl tracking-widest text-stone-900">SANVI</span>
-            <button
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2 text-stone-600 hover:text-stone-900"
-            >
-              <X className="w-6 h-6" />
-            </button>
-          </div>
-          <div className="flex-1 p-6 flex flex-col justify-between">
-            <nav className="space-y-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block font-serif text-2xl text-stone-800 hover:text-[#8B5A2B] transition"
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Link
-                href="/shop"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block font-serif text-2xl text-stone-800 hover:text-[#8B5A2B] transition"
-              >
-                View Catalog
-              </Link>
-            </nav>
+      {/* Slide-out Menu Drawer (Mobile & Desktop) */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-stone-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+            onClick={() => setMenuOpen(false)}
+          />
 
+          {/* Drawer Content */}
+          <div className="relative w-full max-w-sm bg-[#FAF9F6] h-full shadow-2xl flex flex-col justify-between p-6 z-10 animate-in slide-in-from-right duration-300">
+            <div>
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between pb-6 border-b border-stone-200">
+                <div className="flex items-center gap-3">
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden border border-stone-200 shrink-0">
+                    <Image
+                      src="/logo.png"
+                      alt="Logo"
+                      fill
+                      sizes="40px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <span className="font-serif text-lg tracking-widest text-stone-900 block leading-none">
+                      SANVI
+                    </span>
+                    <span className="text-[8px] uppercase tracking-widest text-stone-400">
+                      Online Clothing
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  className="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Navigation Links */}
+              <nav className="mt-8 space-y-4">
+                <Link
+                  href="/"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between py-3 px-3 rounded-xl font-serif text-xl text-stone-800 hover:text-[#8B5A2B] hover:bg-stone-100/60 transition group"
+                >
+                  <span>Home</span>
+                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+                <Link
+                  href="/shop"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between py-3 px-3 rounded-xl font-serif text-xl text-stone-800 hover:text-[#8B5A2B] hover:bg-stone-100/60 transition group"
+                >
+                  <span>Collection &amp; Catalog</span>
+                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+                <Link
+                  href="/#about"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between py-3 px-3 rounded-xl font-serif text-xl text-stone-800 hover:text-[#8B5A2B] hover:bg-stone-100/60 transition group"
+                >
+                  <span>About Us</span>
+                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </nav>
+            </div>
+
+            {/* Bottom Actions */}
             <div className="pt-6 border-t border-stone-200 space-y-3">
               <a
                 href={generalWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#128C7E] text-white font-medium text-sm shadow-md"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-medium text-sm shadow-md transition"
               >
-                <MessageCircle className="w-5 h-5 fill-current" />
+                <MessageCircle className="w-4 h-4 fill-current" />
                 <span>Chat on WhatsApp</span>
               </a>
-              <p className="text-center text-xs text-stone-400">
-                Direct customer assistance & order placement
-              </p>
+
+              <Link
+                href="/admin/login"
+                onClick={() => setMenuOpen(false)}
+                className="block text-center text-xs text-stone-400 hover:text-stone-700 transition py-1"
+              >
+                Store Manager Portal
+              </Link>
             </div>
           </div>
         </div>
