@@ -3,19 +3,28 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const sessionCookie = request.cookies.get("__session")?.value;
+  const adminToken = request.cookies.get("__sanvi_admin_token")?.value;
 
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginPage = pathname === "/admin/login";
 
-  // If requesting an admin route (and not the login page) without a session cookie, redirect to login
-  if (isAdminRoute && !isLoginPage && !sessionCookie) {
+  // If requesting any admin route (except login) without an active admin token, redirect to login
+  if (isAdminRoute && !isLoginPage && !adminToken) {
     const url = request.nextUrl.clone();
     url.pathname = "/admin/login";
-    return NextResponse.redirect(url);
+    const redirectRes = NextResponse.redirect(url);
+    // Clear old legacy persistent cookie
+    redirectRes.cookies.delete("__session");
+    redirectRes.cookies.delete("__sanvi_admin_token");
+    return redirectRes;
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  // Ensure legacy persistent cookie is wiped
+  if (request.cookies.has("__session")) {
+    response.cookies.delete("__session");
+  }
+  return response;
 }
 
 export const config = {

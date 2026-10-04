@@ -25,13 +25,10 @@ export async function POST(request: NextRequest) {
 
     // Verify Password
     if (password.trim() === expectedPassword.trim()) {
-      // 2-hour session lifetime (requires re-login after closing browser or after 2 hours)
-      const expiresInSeconds = 60 * 60 * 2;
-
-      // Generate cryptographically secure signature for the session cookie
+      // Cryptographically secure token based on master password
       const sessionToken = crypto
         .createHmac("sha256", expectedPassword.trim())
-        .update("sanvi_authorized_session_v1")
+        .update("sanvi_authorized_session_v2")
         .digest("hex");
 
       const response = NextResponse.json(
@@ -39,13 +36,16 @@ export async function POST(request: NextRequest) {
         { status: 200 }
       );
 
-      response.cookies.set("__session", sessionToken, {
-        maxAge: expiresInSeconds,
+      // Session-only cookie: automatically erased when browser tab/window is closed
+      response.cookies.set("__sanvi_admin_token", sessionToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         path: "/",
         sameSite: "lax",
       });
+
+      // Erase any legacy 7-day persistent cookie
+      response.cookies.delete("__session");
 
       return response;
     } else {
