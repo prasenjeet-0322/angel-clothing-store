@@ -45,7 +45,7 @@ export default async function HomePage() {
         storeName={settings.store_name}
       />
 
-      {/* Hero Section with 3 smooth transition images & tag removed */}
+      {/* Hero Section with 6-7 image continuous autoscroll carousel in loop */}
       <HeroSection
         heading={settings.hero_heading || "Pure Cotton Collections at ₹550"}
         subheading={
@@ -58,6 +58,13 @@ export default async function HomePage() {
           "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg",
           "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg",
           "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.35.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53.jpeg",
         ]}
       />
 

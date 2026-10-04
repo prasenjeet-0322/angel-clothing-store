@@ -79,3 +79,25 @@ h1, h2, h3, .font-editorial {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Infinite Carousel Marquee */
+@keyframes heroMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-carousel-track {
+  display: flex;
+  width: max-content;
+  animation: heroMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.hero-carousel-track:hover {
+  animation-play-state: paused;
+}
+
