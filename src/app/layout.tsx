@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { ToastProvider } from "@/components/ui/toast";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -23,7 +24,14 @@ export const metadata: Metadata = {
   },
   description:
     "Discover handcrafted sarees, bridal lehengas, and designer couture. Exclusive artisanal Indian fashion with direct WhatsApp ordering.",
-  keywords: ["Sanvi clothing store", "designer sarees", "bridal lehenga", "ethnic wear", "anarkali suit", "luxury fashion"],
+  keywords: [
+    "Sanvi clothing store",
+    "designer sarees",
+    "bridal lehenga",
+    "ethnic wear",
+    "anarkali suit",
+    "luxury fashion",
+  ],
   openGraph: {
     title: "Sanvi Clothing Store | Curated Luxury Ethnic Wear",
     description: "Discover handcrafted sarees, bridal lehengas, and designer couture.",
@@ -41,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col font-sans bg-[#FAF9F6] text-[#1C1917] selection:bg-[#F5EDE6] selection:text-[#8B5A2B]">
-        {children}
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );
