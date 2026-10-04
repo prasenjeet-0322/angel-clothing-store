@@ -106,25 +106,6 @@ export function HeroSection({
             <span>Order via WhatsApp</span>
           </a>
         </div>
-
-        {/* Slide Indicators */}
-        {images.length > 1 && (
-          <div className="flex items-center justify-center gap-2 mt-8 sm:mt-10">
-            {images.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Jump to slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  currentSlide === idx
-                    ? "w-8 bg-white shadow-sm"
-                    : "w-2 bg-white/40 hover:bg-white/60"
-                }`}
-              />
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
