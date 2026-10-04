@@ -21,29 +21,88 @@ export function isFirebaseAdminConfigured(): boolean {
   );
 }
 
-function getFirebaseAdminApp(): App {
+let cachedApp: App | null = null;
+let cachedAuth: Auth | null = null;
+let cachedDb: Firestore | null = null;
+
+export function getFirebaseAdminApp(): App | null {
+  if (cachedApp) return cachedApp;
+
   const existingApps = getApps();
   if (existingApps.length > 0) {
-    return existingApps[0]!;
+    cachedApp = existingApps[0]!;
+    return cachedApp;
   }
 
   if (isFirebaseAdminConfigured()) {
-    return initializeApp({
-      credential: cert({
-        projectId,
-        clientEmail,
-        privateKey,
-      }),
-    });
+    try {
+      cachedApp = initializeApp({
+        credential: cert({
+          projectId,
+          clientEmail,
+          privateKey,
+        }),
+      });
+      return cachedApp;
+    } catch (e) {
+      console.warn("Failed to initialize Firebase Admin with credentials:", e);
+    }
   }
 
-  if (projectId) {
-    return initializeApp({ projectId });
+  if (projectId && !projectId.includes("placeholder")) {
+    try {
+      cachedApp = initializeApp({ projectId });
+      return cachedApp;
+    } catch (e) {
+      console.warn("Failed to initialize Firebase Admin with projectId:", e);
+    }
   }
 
-  return initializeApp();
+  return null;
 }
 
-export const adminApp: App = getFirebaseAdminApp();
-export const adminAuth: Auth = getAuth(adminApp);
-export const adminDb: Firestore = getFirestore(adminApp);
+export function getAdminAuth(): Auth | null {
+  if (cachedAuth) return cachedAuth;
+  const app = getFirebaseAdminApp();
+  if (!app) return null;
+  try {
+    cachedAuth = getAuth(app);
+    return cachedAuth;
+  } catch {
+    return null;
+  }
+}
+
+export function getAdminDb(): Firestore | null {
+  if (cachedDb) return cachedDb;
+  const app = getFirebaseAdminApp();
+  if (!app) return null;
+  try {
+    cachedDb = getFirestore(app);
+    return cachedDb;
+  } catch {
+    return null;
+  }
+}
+
+// Proxies for backwards compatibility without crashing at module load time
+export const adminApp = new Proxy({} as App, {
+  get(_, prop) {
+    const app = getFirebaseAdminApp();
+    return app ? (app as any)[prop] : undefined;
+  },
+});
+
+export const adminAuth = new Proxy({} as Auth, {
+  get(_, prop) {
+    const auth = getAdminAuth();
+    return auth ? (auth as any)[prop] : undefined;
+  },
+});
+
+export const adminDb = new Proxy({} as Firestore, {
+  get(_, prop) {
+    const db = getAdminDb();
+    return db ? (db as any)[prop] : undefined;
+  },
+});

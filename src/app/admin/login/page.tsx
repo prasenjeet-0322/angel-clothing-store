@@ -29,7 +29,13 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ password }),
       });
 
-      const data = await res.json();
+      let data: any = {};
+      try {
+        data = await res.json();
+      } catch {
+        // Fallback if response wasn't JSON
+        data = { error: res.statusText || "Server error. Please try again." };
+      }
 
       if (!res.ok) {
         throw new Error(data.error || "Incorrect admin password.");
