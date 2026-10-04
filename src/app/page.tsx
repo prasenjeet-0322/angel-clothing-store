@@ -5,12 +5,12 @@ import {
   ArrowRight,
   Sparkles,
   ShoppingBag,
-  MessageCircle,
   Truck,
   ShieldCheck,
   Scissors,
   CheckCircle2,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { getProducts, getSiteSettings } from "@/lib/data";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -92,7 +92,7 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-xs uppercase tracking-widest font-semibold rounded-full border border-white/30 transition-all hover:scale-105"
             >
-              <MessageCircle className="w-4 h-4 fill-current text-[#25D366]" />
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>Order via WhatsApp</span>
             </a>
           </div>
@@ -112,7 +112,7 @@ export default async function HomePage() {
             </div>
 
             <div className="flex flex-col items-center gap-2 p-2">
-              <MessageCircle className="w-5 h-5 text-[#128C7E]" />
+              <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
               <h4 className="text-xs uppercase tracking-widest font-semibold text-stone-900">
                 Direct WhatsApp Orders
               </h4>
@@ -223,30 +223,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 max-w-4xl mx-auto px-4 text-center">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-[#8B5A2B] font-bold block mb-2">
-          About Sanvi
-        </span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 mb-6">
-          Handcrafted For Celebrations That Matter
-        </h2>
-        <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
-          {settings.about_text ||
-            "Sanvi Clothing Store brings you an exclusive curation of artisanal fashion, blending heritage handloom weaves with contemporary silhouettes for memorable celebrations."}
-        </p>
-        <div className="mt-8">
-          <a
-            href={whatsappGeneralUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#128C7E] hover:text-[#075E54] border-b border-[#128C7E] pb-1 transition"
-          >
-            <MessageCircle className="w-4 h-4 fill-current" />
-            <span>Connect with our stylist on WhatsApp</span>
-          </a>
-        </div>
-      </section>
+
 
       {/* Customer Footer */}
       <Footer settings={settings} />

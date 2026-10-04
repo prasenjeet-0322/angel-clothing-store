@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Menu, X, ShoppingBag, ArrowRight } from "lucide-react";
+import { Menu, X, ShoppingBag, ArrowRight } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
 interface NavbarProps {
   whatsappNumber?: string;
@@ -30,7 +31,6 @@ export function Navbar({
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Collection", href: "/shop" },
-    { name: "About Us", href: "/#about" },
   ];
 
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
@@ -167,14 +167,6 @@ export function Navbar({
                   <span>Collection &amp; Catalog</span>
                   <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
-                <Link
-                  href="/#about"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between py-3 px-3 rounded-xl font-serif text-xl text-stone-800 hover:text-[#8B5A2B] hover:bg-stone-100/60 transition group"
-                >
-                  <span>About Us</span>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
               </nav>
             </div>
 
@@ -186,7 +178,7 @@ export function Navbar({
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#128C7E] text-white font-medium text-sm shadow-md transition"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
               </a>
 

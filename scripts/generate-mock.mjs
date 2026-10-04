@@ -64,8 +64,8 @@ export const initialSiteSettings: SiteSettings = {
   hero_image_url: ${JSON.stringify(heroFirstImage)},
   accent_color: "#8B5A2B",
   about_text: "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://instagram.com/sanviclothing",
-  address: "Plot 42, Heritage Avenue, Jubilee Hills, Hyderabad",
+  instagram_url: "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm",
+  address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };
 

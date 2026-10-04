@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 
 interface FloatingWhatsAppProps {
   whatsappNumber?: string;
@@ -42,7 +42,7 @@ export function FloatingWhatsApp({
         {/* Subtle Ping Animation */}
         <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-30 animate-ping pointer-events-none" />
 
-        <MessageCircle className="w-7 h-7 fill-current relative z-10 transition-transform group-hover:rotate-12" />
+        <WhatsAppIcon className="w-8 h-8 relative z-10 transition-transform group-hover:scale-110" />
       </a>
     </div>
   );

@@ -9,8 +9,8 @@ export const initialSiteSettings: SiteSettings = {
   hero_image_url: "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
   accent_color: "#8B5A2B",
   about_text: "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://instagram.com/sanviclothing",
-  address: "Plot 42, Heritage Avenue, Jubilee Hills, Hyderabad",
+  instagram_url: "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm",
+  address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };
 
@@ -34,8 +34,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:12:01.546Z",
-    "updated_at": "2026-10-04T13:12:01.548Z",
+    "created_at": "2026-10-04T13:47:10.427Z",
+    "updated_at": "2026-10-04T13:47:10.428Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
@@ -66,8 +66,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:11:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:46:10.441Z",
+    "updated_at": "2026-10-04T13:47:10.441Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28.jpeg",
@@ -103,8 +103,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:10:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:45:10.441Z",
+    "updated_at": "2026-10-04T13:47:10.441Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.29.jpeg",
@@ -135,8 +135,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:09:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:44:10.441Z",
+    "updated_at": "2026-10-04T13:47:10.441Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30.jpeg",
@@ -167,8 +167,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:08:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:43:10.441Z",
+    "updated_at": "2026-10-04T13:47:10.441Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31.jpeg",
@@ -204,8 +204,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:07:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:42:10.441Z",
+    "updated_at": "2026-10-04T13:47:10.441Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.32.jpeg",
@@ -231,8 +231,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:06:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:41:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33.jpeg",
@@ -268,8 +268,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:05:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:40:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.34.jpeg",
@@ -300,8 +300,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:04:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:39:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.35.jpeg",
@@ -327,8 +327,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:03:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:38:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.36.jpeg",
@@ -359,8 +359,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:02:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:37:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37.jpeg",
@@ -391,8 +391,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:01:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:36:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.38.jpeg",
@@ -418,8 +418,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T13:00:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:35:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39.jpeg",
@@ -455,8 +455,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:59:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:34:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg",
@@ -482,8 +482,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:58:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:33:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41.jpeg",
@@ -519,8 +519,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:57:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:32:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42.jpeg",
@@ -551,8 +551,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:56:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:31:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.43.jpeg",
@@ -583,8 +583,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:55:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:30:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.44.jpeg",
@@ -610,8 +610,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:54:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:29:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg",
@@ -652,8 +652,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:53:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:28:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.46.jpeg",
@@ -684,8 +684,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:52:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:27:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.47.jpeg",
@@ -716,8 +716,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:51:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:26:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48.jpeg",
@@ -753,8 +753,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:50:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:25:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.49.jpeg",
@@ -785,8 +785,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:49:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:24:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.50.jpeg",
@@ -817,8 +817,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:48:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:23:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51.jpeg",
@@ -854,8 +854,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:47:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:22:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.52.jpeg",
@@ -886,8 +886,8 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": false,
     "is_active": true,
-    "created_at": "2026-10-04T12:46:01.575Z",
-    "updated_at": "2026-10-04T13:12:01.575Z",
+    "created_at": "2026-10-04T13:21:10.442Z",
+    "updated_at": "2026-10-04T13:47:10.442Z",
     "images": [
       {
         "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53.jpeg",

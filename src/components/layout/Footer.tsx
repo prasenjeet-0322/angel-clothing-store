@@ -1,17 +1,31 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageCircle, MapPin, Globe } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { InstagramIcon } from "@/components/common/InstagramIcon";
 import { SiteSettings } from "@/types/database";
 
 interface FooterProps {
   settings: SiteSettings;
 }
 
+const INSTAGRAM_URL =
+  "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm";
+const STORE_ADDRESS =
+  "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601";
+
 export function Footer({ settings }: FooterProps) {
-  const whatsappUrl = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(
-    `Hi ${settings.store_name}, I have an enquiry.`
+  const cleanNumber = (settings.whatsapp_number || "917240302469").replace(
+    /[^0-9]/g,
+    ""
+  );
+  const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
+    `Hi ${settings.store_name || "Sanvi Clothing Store"}, I have an enquiry.`
   )}`;
+
+  const instagramLink = settings.instagram_url || INSTAGRAM_URL;
+  const storeAddress = settings.address || STORE_ADDRESS;
 
   return (
     <footer className="bg-[#1C1917] text-stone-300 pt-16 pb-12 border-t border-stone-800">
@@ -23,7 +37,7 @@ export function Footer({ settings }: FooterProps) {
               <div className="relative w-10 h-10 rounded-full overflow-hidden border border-stone-700 shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="Saanvi Logo"
+                  alt="Sanvi Logo"
                   fill
                   sizes="40px"
                   className="object-cover"
@@ -35,38 +49,39 @@ export function Footer({ settings }: FooterProps) {
             </div>
             <p className="text-xs text-stone-400 leading-relaxed">
               {settings.about_text ||
-                "Handcrafted luxury ethnic wear celebrating timeless heritage weaves, artisanal embroidery, and bespoke silhouettes."}
+                "Sanvi Clothing Store brings you everyday elegance with pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available."}
             </p>
+
+            {/* Social Icons */}
             <div className="pt-1 flex items-center gap-3">
-              {settings.instagram_url && (
-                <a
-                  href={settings.instagram_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-stone-800 hover:bg-[#8B5A2B] text-stone-300 hover:text-white flex items-center justify-center transition"
-                  title="Follow us on Instagram"
-                >
-                  <Globe className="w-4 h-4" />
-                </a>
-              )}
+              <a
+                href={instagramLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-stone-800 hover:bg-[#E1306C] text-stone-300 hover:text-white flex items-center justify-center transition shadow-xs"
+                title="Follow us on Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-stone-800 hover:bg-[#128C7E] text-stone-300 hover:text-white flex items-center justify-center transition"
+                className="w-9 h-9 rounded-full bg-stone-800 hover:bg-[#25D366] text-stone-300 hover:text-white flex items-center justify-center transition shadow-xs"
                 title="Chat on WhatsApp"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Navigation */}
+          {/* Quick Navigation (No "Our Story" / "About Us") */}
           <div className="space-y-3">
             <h4 className="text-xs uppercase tracking-widest text-white font-semibold">
               Explore
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/" className="hover:text-white transition">
                   Home
@@ -78,18 +93,14 @@ export function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-white transition">
-                  Our Story
-                </Link>
-              </li>
-              <li>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition"
+                  className="hover:text-white transition flex items-center gap-1.5 text-emerald-400 font-medium"
                 >
-                  Order on WhatsApp
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  <span>Order on WhatsApp</span>
                 </a>
               </li>
             </ul>
@@ -103,40 +114,38 @@ export function Footer({ settings }: FooterProps) {
             <div className="space-y-2.5 text-xs text-stone-400">
               <div className="flex items-start gap-2">
                 <span className="font-mono text-[#C5A059] font-bold">01.</span>
-                <span>Browse our curated collection online.</span>
+                <span>Browse our pure cotton collection online.</span>
               </div>
               <div className="flex items-start gap-2">
                 <span className="font-mono text-[#C5A059] font-bold">02.</span>
-                <span>Select your size &amp; color preference.</span>
+                <span>Select your favorite suits &amp; kurti designs.</span>
               </div>
               <div className="flex items-start gap-2">
                 <span className="font-mono text-[#C5A059] font-bold">03.</span>
-                <span>Tap &quot;Order on WhatsApp&quot; to message our team directly.</span>
+                <span>Tap &quot;Order on WhatsApp&quot; — all sizes &amp; colors discussed with our team.</span>
               </div>
             </div>
           </div>
 
-          {/* Contact & Store Address */}
+          {/* Boutique Location */}
           <div className="space-y-3">
             <h4 className="text-xs uppercase tracking-widest text-white font-semibold">
               Boutique Location
             </h4>
-            <div className="space-y-2 text-xs text-stone-400">
-              {settings.address && (
-                <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#8B5A2B] shrink-0 mt-0.5" />
-                  <span>{settings.address}</span>
-                </div>
-              )}
-              <div className="flex items-center gap-2 pt-1">
-                <MessageCircle className="w-4 h-4 text-[#128C7E] shrink-0" />
+            <div className="space-y-2.5 text-xs text-stone-400">
+              <div className="flex items-start gap-2 leading-relaxed">
+                <MapPin className="w-4 h-4 text-[#8B5A2B] shrink-0 mt-0.5" />
+                <span>{storeAddress}</span>
+              </div>
+              <div className="flex items-center gap-2 pt-1.5">
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white font-mono"
+                  className="hover:text-white font-mono text-xs text-stone-300"
                 >
-                  +{settings.whatsapp_number}
+                  +{cleanNumber}
                 </a>
               </div>
             </div>
@@ -145,7 +154,7 @@ export function Footer({ settings }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
-          <p>© {new Date().getFullYear()} {settings.store_name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {settings.store_name || "Sanvi Clothing Store"}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link
               href="/admin/login"

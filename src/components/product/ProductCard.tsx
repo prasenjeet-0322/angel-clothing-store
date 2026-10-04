@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { Product } from "@/types/database";
 
 interface ProductCardProps {
@@ -118,8 +118,10 @@ export function ProductCard({
                 : "bg-stone-100 text-stone-400 cursor-not-allowed pointer-events-none"
             }`}
           >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>{product.in_stock ? "Order" : "Sold Out"}</span>
+            <span className="flex items-center gap-1.5">
+              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+              <span>{product.in_stock ? "Order" : "Sold Out"}</span>
+            </span>
           </Link>
         </div>
       </div>
