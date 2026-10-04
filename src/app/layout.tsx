@@ -18,6 +18,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://sanvi-clothing-store.vercel.app"
+  ),
   title: {
     default: "Sanvi Clothing Store | Curated Luxury Ethnic Wear",
     template: "%s | Sanvi Clothing Store",
@@ -32,12 +35,28 @@ export const metadata: Metadata = {
     "anarkali suit",
     "luxury fashion",
   ],
+  icons: {
+    icon: [
+      { url: "/logo.png", type: "image/png" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     title: "Sanvi Clothing Store | Curated Luxury Ethnic Wear",
     description: "Discover handcrafted sarees, bridal lehengas, and designer couture.",
     siteName: "Sanvi Clothing Store",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Sanvi Clothing Store Logo",
+      },
+    ],
   },
 };
 
