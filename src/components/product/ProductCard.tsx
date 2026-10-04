@@ -1,0 +1,130 @@
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { MessageCircle } from "lucide-react";
+import { Product } from "@/types/database";
+
+interface ProductCardProps {
+  product: Product;
+  whatsappNumber?: string;
+  storeName?: string;
+}
+
+export function ProductCard({
+  product,
+  whatsappNumber = "917240302469",
+  storeName = "Sanvi Clothing Store",
+}: ProductCardProps) {
+  const primaryImage =
+    product.images && product.images.length > 0
+      ? product.images[0].url
+      : "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=800";
+
+  const secondaryImage =
+    product.images && product.images.length > 1 ? product.images[1].url : null;
+
+  const hasDiscount =
+    product.compare_at_price && product.compare_at_price > product.price;
+
+  const discountPercent = hasDiscount
+    ? Math.round(
+        ((product.compare_at_price! - product.price) / product.compare_at_price!) *
+          100
+      )
+    : 0;
+
+  return (
+    <div className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-200/70 hover:border-stone-300 transition-all duration-300 hover:shadow-lg hover:shadow-stone-200/40">
+      {/* Product Image Container */}
+      <Link
+        href={`/product/${product.slug}`}
+        className="relative aspect-[3/4] overflow-hidden bg-stone-100 block"
+      >
+        <Image
+          src={primaryImage}
+          alt={product.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+            secondaryImage ? "group-hover:opacity-0 transition-opacity duration-500" : ""
+          }`}
+        />
+
+        {/* Secondary image on hover if available */}
+        {secondaryImage && (
+          <Image
+            src={secondaryImage}
+            alt={`${product.name} alternate view`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
+          />
+        )}
+
+        {/* Badges Overlay */}
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+          {!product.in_stock && (
+            <span className="px-2.5 py-1 rounded-full bg-stone-900/90 text-white text-[10px] font-semibold tracking-wider uppercase backdrop-blur-sm shadow-sm">
+              Sold Out
+            </span>
+          )}
+          {hasDiscount && product.in_stock && (
+            <span className="px-2.5 py-1 rounded-full bg-[#8B5A2B] text-white text-[10px] font-semibold tracking-wider uppercase shadow-sm">
+              {discountPercent}% OFF
+            </span>
+          )}
+        </div>
+
+        {/* Multiple photos indicator */}
+        {product.images && product.images.length > 1 && (
+          <div className="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-stone-900/60 backdrop-blur-sm text-white text-[10px] font-mono">
+            +{product.images.length - 1} photos
+          </div>
+        )}
+      </Link>
+
+      {/* Product Details */}
+      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+        <div>
+          <Link href={`/product/${product.slug}`} className="block group-hover:text-[#8B5A2B] transition-colors">
+            <h3 className="font-serif text-lg font-medium text-stone-900 line-clamp-1 leading-snug">
+              {product.name}
+            </h3>
+          </Link>
+
+          {/* Sizes or colors summary if available */}
+          {product.sizes && product.sizes.length > 0 && (
+            <p className="text-[11px] text-stone-400 mt-1 line-clamp-1 font-mono">
+              Sizes: {product.sizes.join(", ")}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between pt-2 border-t border-stone-100">
+          <div>
+            <div className="font-serif text-base font-semibold text-stone-900">
+              ₹{product.price.toLocaleString("en-IN")}
+            </div>
+            {hasDiscount && (
+              <span className="text-xs text-stone-400 line-through">
+                ₹{product.compare_at_price!.toLocaleString("en-IN")}
+              </span>
+            )}
+          </div>
+
+          <Link
+            href={`/product/${product.slug}`}
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 ${
+              product.in_stock
+                ? "bg-[#FAF9F6] border border-stone-200 text-stone-800 hover:bg-[#8B5A2B] hover:text-white hover:border-[#8B5A2B]"
+                : "bg-stone-100 text-stone-400 cursor-not-allowed pointer-events-none"
+            }`}
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>{product.in_stock ? "Order" : "Sold Out"}</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
