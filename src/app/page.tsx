@@ -16,6 +16,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import { ProductCard } from "@/components/product/ProductCard";
+import { HeroSection } from "@/components/home/HeroSection";
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
@@ -44,60 +45,21 @@ export default async function HomePage() {
         storeName={settings.store_name}
       />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-stone-900 text-white min-h-[82vh] flex items-center justify-center">
-        {/* Background Image with Dark Vignette Overlay */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={
-              settings.hero_image_url ||
-              "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg"
-            }
-            alt={settings.store_name}
-            fill
-            priority
-            className="object-cover opacity-45 scale-105 transition-transform duration-1000 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-stone-950/70" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-stone-200 text-xs uppercase tracking-[0.25em] font-medium mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>Artisanal Couture &amp; Handcraft</span>
-          </div>
-
-          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-white leading-[1.1] max-w-4xl mx-auto drop-shadow-sm">
-            {settings.hero_heading || "Timeless Elegance, Handcrafted For You"}
-          </h1>
-
-          <p className="mt-6 text-sm sm:text-base md:text-lg text-stone-300 max-w-2xl mx-auto leading-relaxed font-light">
-            {settings.hero_subheading ||
-              "Discover our curated collection of luxury ethnic wear, handcrafted sarees, and bridal couture designed with modern sophistication."}
-          </p>
-
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/shop"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#8B5A2B] hover:bg-[#724822] text-white text-xs uppercase tracking-widest font-semibold rounded-full shadow-lg transition-all hover:scale-105"
-            >
-              <span>Explore Full Collection</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            <a
-              href={whatsappGeneralUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white text-xs uppercase tracking-widest font-semibold rounded-full border border-white/30 transition-all hover:scale-105"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-              <span>Order via WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Hero Section with 3 smooth transition images & tag removed */}
+      <HeroSection
+        heading={settings.hero_heading || "Pure Cotton Collections at ₹550"}
+        subheading={
+          settings.hero_subheading ||
+          "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp."
+        }
+        whatsappNumber={settings.whatsapp_number}
+        storeName={settings.store_name}
+        images={[
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg",
+          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33.jpeg",
+        ]}
+      />
 
       {/* Trust & Craftsmanship Pillars */}
       <section className="border-b border-stone-200 bg-white py-6">
@@ -159,8 +121,8 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Product Cards Grid (2-columns on mobile, 4 on desktop, compact cards) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {displayProducts.map((product) => (
             <ProductCard
               key={product.id}
