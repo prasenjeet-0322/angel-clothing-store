@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import crypto from "crypto";
 import { adminAuth, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
 
 export async function POST(request: NextRequest) {
@@ -11,12 +12,17 @@ export async function POST(request: NextRequest) {
     if (password) {
       if (password === expectedPassword) {
         const expiresIn = 60 * 60 * 24 * 7 * 1000; // 7 days session
-        const sessionCookie = "sanvi_admin_authenticated";
+
+        // Generate cryptographically secure signature for the session cookie
+        const sessionToken = crypto
+          .createHmac("sha256", expectedPassword)
+          .update("sanvi_authorized_session_v1")
+          .digest("hex");
 
         const response = NextResponse.json({ status: "success" });
-        response.cookies.set("__session", sessionCookie, {
+        response.cookies.set("__session", sessionToken, {
           maxAge: expiresIn / 1000,
-          httpOnly: true,
+          httpOnly: true, // Invisible to browser JavaScript & DevTools console
           secure: process.env.NODE_ENV === "production",
           path: "/",
           sameSite: "lax",
@@ -34,13 +40,13 @@ export async function POST(request: NextRequest) {
     // 2. Firebase ID token authentication (if provided)
     if (idToken) {
       const expiresIn = 60 * 60 * 24 * 7 * 1000;
-      let sessionCookie = "sanvi_admin_authenticated";
+      let sessionCookie = "sanvi_authorized_session_v1";
 
       if (isFirebaseAdminConfigured()) {
         try {
           sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn });
-        } catch (err: any) {
-          console.error("Firebase session cookie error:", err);
+        } catch {
+          // Silent fallback to standard session token
         }
       }
 
@@ -56,10 +62,10 @@ export async function POST(request: NextRequest) {
       return response;
     }
 
-    return NextResponse.json({ error: "Missing password or token" }, { status: 400 });
+    return NextResponse.json({ error: "Missing authentication credentials" }, { status: 400 });
   } catch (error: any) {
     return NextResponse.json(
-      { error: error.message || "Internal server error" },
+      { error: "An error occurred during authentication" },
       { status: 500 }
     );
   }

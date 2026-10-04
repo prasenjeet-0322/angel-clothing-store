@@ -86,10 +86,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
 // Fallback dummy object so useToast never throws even if used outside provider
 const fallbackToast: ToastContextType = {
-  toast: (msg: string) => console.log("[Toast]", msg),
-  success: (msg: string) => console.log("[Toast Success]", msg),
-  error: (msg: string) => console.error("[Toast Error]", msg),
-  info: (msg: string) => console.info("[Toast Info]", msg),
+  toast: () => {},
+  success: () => {},
+  error: () => {},
+  info: () => {},
 };
 
 export function useToast() {
