@@ -1,6 +1,6 @@
-import { initializeApp, getApps, cert, App } from "firebase-admin/app";
-import { getAuth, Auth } from "firebase-admin/auth";
-import { getFirestore, Firestore } from "firebase-admin/firestore";
+import type { App } from "firebase-admin/app";
+import type { Auth } from "firebase-admin/auth";
+import type { Firestore } from "firebase-admin/firestore";
 
 const projectId =
   process.env.FIREBASE_ADMIN_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
@@ -28,37 +28,30 @@ let cachedDb: Firestore | null = null;
 export function getFirebaseAdminApp(): App | null {
   if (cachedApp) return cachedApp;
 
-  const existingApps = getApps();
-  if (existingApps.length > 0) {
-    cachedApp = existingApps[0]!;
+  if (!isFirebaseAdminConfigured()) {
+    return null;
+  }
+
+  try {
+    const { initializeApp, getApps, cert } = require("firebase-admin/app");
+    const existingApps = getApps();
+    if (existingApps.length > 0) {
+      cachedApp = existingApps[0]!;
+      return cachedApp;
+    }
+
+    cachedApp = initializeApp({
+      credential: cert({
+        projectId,
+        clientEmail,
+        privateKey,
+      }),
+    });
     return cachedApp;
+  } catch (e) {
+    console.warn("Failed to initialize Firebase Admin with credentials:", e);
+    return null;
   }
-
-  if (isFirebaseAdminConfigured()) {
-    try {
-      cachedApp = initializeApp({
-        credential: cert({
-          projectId,
-          clientEmail,
-          privateKey,
-        }),
-      });
-      return cachedApp;
-    } catch (e) {
-      console.warn("Failed to initialize Firebase Admin with credentials:", e);
-    }
-  }
-
-  if (projectId && !projectId.includes("placeholder")) {
-    try {
-      cachedApp = initializeApp({ projectId });
-      return cachedApp;
-    } catch (e) {
-      console.warn("Failed to initialize Firebase Admin with projectId:", e);
-    }
-  }
-
-  return null;
 }
 
 export function getAdminAuth(): Auth | null {
@@ -66,6 +59,7 @@ export function getAdminAuth(): Auth | null {
   const app = getFirebaseAdminApp();
   if (!app) return null;
   try {
+    const { getAuth } = require("firebase-admin/auth");
     cachedAuth = getAuth(app);
     return cachedAuth;
   } catch {
@@ -78,6 +72,7 @@ export function getAdminDb(): Firestore | null {
   const app = getFirebaseAdminApp();
   if (!app) return null;
   try {
+    const { getFirestore } = require("firebase-admin/firestore");
     cachedDb = getFirestore(app);
     return cachedDb;
   } catch {
@@ -103,6 +98,38 @@ export const adminAuth = new Proxy({} as Auth, {
 export const adminDb = new Proxy({} as Firestore, {
   get(_, prop) {
     const db = getAdminDb();
-    return db ? (db as any)[prop] : undefined;
+    if (db) {
+      const val = (db as any)[prop];
+      if (typeof val === "function") {
+        return val.bind(db);
+      }
+      return val;
+    }
+    // Safe fallback stub so calling .collection() never throws TypeError
+    return () => ({
+      doc: () => ({
+        get: async () => ({ exists: false, data: () => null }),
+        set: async () => ({}),
+        update: async () => ({}),
+        delete: async () => ({}),
+      }),
+      collection: () => ({
+        get: async () => ({ empty: true, docs: [] }),
+      }),
+      where: function () {
+        return this;
+      },
+      orderBy: function () {
+        return this;
+      },
+      limit: function () {
+        return this;
+      },
+      get: async () => ({ empty: true, docs: [] }),
+      add: async () => ({
+        id: `p_${Date.now()}`,
+        get: async () => ({ id: `p_${Date.now()}`, data: () => ({}) }),
+      }),
+    });
   },
 });

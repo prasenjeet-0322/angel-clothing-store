@@ -138,8 +138,14 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
       });
 
       if (!res.ok) {
-        const errorData = await res.json();
-        throw new Error(errorData.error || "Failed to save product");
+        let errorMsg = `Server error (${res.status})`;
+        try {
+          const errorData = await res.json();
+          errorMsg = errorData.error || errorMsg;
+        } catch {
+          // Fallback if response is empty or HTML error
+        }
+        throw new Error(errorMsg);
       }
 
       toastSuccess(isEdit ? "Product updated!" : "Product uploaded successfully!");
