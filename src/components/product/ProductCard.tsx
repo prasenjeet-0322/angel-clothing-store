@@ -103,7 +103,7 @@ export function ProductCard({
         <div className="flex items-center justify-between pt-1.5 border-t border-stone-100 gap-1.5">
           <div>
             <div className="font-serif text-sm sm:text-base font-semibold text-stone-900">
-              ₹{product.price.toLocaleString("en-IN")}
+              ₹99
             </div>
             {hasDiscount && (
               <span className="text-[10px] sm:text-xs text-stone-400 line-through">

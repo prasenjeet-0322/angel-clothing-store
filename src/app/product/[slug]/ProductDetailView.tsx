@@ -52,7 +52,7 @@ export function ProductDetailView({
     }
   }, []);
 
-  const price = product.price || 99;
+  const price = 99;
   const totalPrice = (price * quantity).toLocaleString("en-IN");
   const caption =
     product.description || "Good quality / pure cotton / all sizes available";
@@ -372,7 +372,7 @@ export function ProductDetailView({
                       src={relImage}
                       alt={rel.name}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 blur-lg"
                     />
                   </div>
                   <div className="p-4">
@@ -380,7 +380,7 @@ export function ProductDetailView({
                       {rel.name}
                     </h4>
                     <p className="font-serif font-semibold text-[#8B5A2B] mt-1">
-                      ₹{rel.price || 99}
+                      ₹99
                     </p>
                     <p className="text-[10px] text-stone-400 mt-0.5 line-clamp-1">
                       {rel.description || "Good quality / pure cotton / all sizes available"}
