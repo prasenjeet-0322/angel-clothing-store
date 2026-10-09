@@ -19,16 +19,16 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://sanvi-clothing-store.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://demo-fashion-store.vercel.app"
   ),
   title: {
-    default: "Sanvi Clothing Store | Curated Luxury Ethnic Wear",
-    template: "%s | Sanvi Clothing Store",
+    default: "Demo Fashion Store | Curated Luxury Ethnic Wear",
+    template: "%s | Demo Fashion Store",
   },
   description:
     "Discover handcrafted sarees, bridal lehengas, and designer couture. Exclusive artisanal Indian fashion with direct WhatsApp ordering.",
   keywords: [
-    "Sanvi clothing store",
+    "Demo clothing store",
     "designer sarees",
     "bridal lehenga",
     "ethnic wear",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "Sanvi Clothing Store | Curated Luxury Ethnic Wear",
+    title: "Demo Fashion Store | Curated Luxury Ethnic Wear",
     description: "Discover handcrafted sarees, bridal lehengas, and designer couture.",
-    siteName: "Sanvi Clothing Store",
+    siteName: "Demo Fashion Store",
     locale: "en_IN",
     type: "website",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 512,
         height: 512,
-        alt: "Sanvi Clothing Store Logo",
+        alt: "Demo Fashion Store Logo",
       },
     ],
   },

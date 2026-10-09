@@ -11,7 +11,7 @@ interface FooterProps {
 }
 
 const INSTAGRAM_URL =
-  "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm";
+  "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm";
 const STORE_ADDRESS =
   "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601";
 
@@ -20,9 +20,7 @@ export function Footer({ settings }: FooterProps) {
     /[^0-9]/g,
     ""
   );
-  const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
-    `Hi ${settings.store_name || "Sanvi Clothing Store"}, I have an enquiry.`
-  )}`;
+  const whatsappUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   const instagramLink = settings.instagram_url || INSTAGRAM_URL;
   const storeAddress = settings.address || STORE_ADDRESS;
@@ -34,22 +32,14 @@ export function Footer({ settings }: FooterProps) {
           {/* Brand Info */}
           <div className="space-y-4 lg:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-stone-700 shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt="Sanvi Logo"
-                  fill
-                  sizes="40px"
-                  className="object-cover"
-                />
-              </div>
+
               <span className="font-serif text-2xl tracking-[0.2em] text-white">
-                SANVI
+                DEMO
               </span>
             </div>
             <p className="text-xs text-stone-400 leading-relaxed">
               {settings.about_text ||
-                "Sanvi Clothing Store brings you everyday elegance with pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available."}
+                "Demo Fashion Store brings you everyday elegance with pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available."}
             </p>
 
             {/* Social Icons */}
@@ -154,7 +144,7 @@ export function Footer({ settings }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
-          <p>© {new Date().getFullYear()} {settings.store_name || "Sanvi Clothing Store"}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {settings.store_name || "Demo Fashion Store"}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link
               href="/admin/login"

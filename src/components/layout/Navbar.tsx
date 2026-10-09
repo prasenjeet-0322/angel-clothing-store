@@ -14,7 +14,7 @@ interface NavbarProps {
 
 export function Navbar({
   whatsappNumber = "917240302469",
-  storeName = "Sanvi Clothing Store",
+  storeName = "Demo Fashion Store",
 }: NavbarProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,9 +33,7 @@ export function Navbar({
   ];
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const generalWhatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
-    `Hi ${storeName}, I would like to inquire about your collection.`
-  )}`;
+  const generalWhatsappUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <>
@@ -50,19 +48,10 @@ export function Navbar({
           <div className="flex items-center justify-between">
             {/* Brand Logo Image + Typography */}
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-stone-200 shadow-sm shrink-0 group-hover:scale-105 transition-transform duration-300">
-                <Image
-                  src="/logo.png"
-                  alt="Saanvi Voguery Logo"
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                  priority
-                />
-              </div>
+
               <div className="flex flex-col">
                 <span className="font-serif text-lg sm:text-2xl tracking-[0.18em] font-medium text-stone-900 leading-none">
-                  SANVI
+                  DEMO
                 </span>
                 <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.25em] text-stone-400 font-medium mt-1">
                   Voguery • Clothing

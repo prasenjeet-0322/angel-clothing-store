@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
             <Sparkles className="w-6 h-6" />
           </div>
           <h1 className="text-3xl font-serif tracking-wider text-stone-900">
-            SANVI
+            DEMO
           </h1>
           <p className="text-xs uppercase tracking-widest text-stone-400 mt-1">
             Store Management Portal

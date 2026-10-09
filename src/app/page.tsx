@@ -33,9 +33,7 @@ export default async function HomePage() {
     displayProducts = allProducts.slice(0, 8);
   }
 
-  const whatsappGeneralUrl = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(
-    `Hi ${settings.store_name}, I am visiting your store and would like assistance with an order.`
-  )}`;
+  const whatsappGeneralUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1917]">
@@ -47,7 +45,7 @@ export default async function HomePage() {
 
       {/* Hero Section with 6-7 image continuous autoscroll carousel in loop */}
       <HeroSection
-        heading={settings.hero_heading || "Pure Cotton Collections at ₹550"}
+        heading={settings.hero_heading || "Pure Cotton Collections at ₹99"}
         subheading={
           settings.hero_subheading ||
           "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp."
@@ -162,7 +160,7 @@ export default async function HomePage() {
                 Every Thread Tells a Story of Royalty
               </h2>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
-                At Sanvi Clothing Store, we believe that true elegance lies in details that cannot be rushed. From master weavers working on antique wooden handlooms to intricate hand-embroidery done stitch by stitch, our garments celebrate the rich textile heritage of India.
+                At Demo Fashion Store, we believe that true elegance lies in details that cannot be rushed. From master weavers working on antique wooden handlooms to intricate hand-embroidery done stitch by stitch, our garments celebrate the rich textile heritage of India.
               </p>
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-3 text-xs text-stone-700">

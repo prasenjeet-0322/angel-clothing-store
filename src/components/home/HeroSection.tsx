@@ -51,9 +51,7 @@ export function HeroSection({
   }, [heroList.length]);
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const whatsappGeneralUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
-    `Hi ${storeName}, I am visiting your store and would like to place an order.`
-  )}`;
+  const whatsappGeneralUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <>
@@ -90,7 +88,7 @@ export function HeroSection({
         {/* Content over big hero image (Tag Removed) */}
         <div className="relative z-30 space-y-4 text-center">
           <h1 className="font-serif text-3xl font-normal tracking-tight text-white leading-tight drop-shadow-md">
-            {heading || "Pure Cotton Collections at ₹550"}
+            {heading || "Pure Cotton Collections at ₹99"}
           </h1>
 
           <p className="text-xs text-stone-200 max-w-sm mx-auto leading-relaxed font-light drop-shadow">
@@ -127,7 +125,7 @@ export function HeroSection({
             </div>
             <div className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A880]" />
-              <span>Flat ₹550 Price</span>
+              <span>Flat ₹99 Price</span>
             </div>
             <div className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A880]" />
@@ -148,7 +146,7 @@ export function HeroSection({
         <div className="relative max-w-5xl mx-auto px-6 lg:px-8 text-center space-y-6">
           {/* Headline (Tag Removed) */}
           <h1 className="font-serif text-4xl lg:text-6xl font-normal tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
-            {heading || "Pure Cotton Collections at ₹550"}
+            {heading || "Pure Cotton Collections at ₹99"}
           </h1>
 
           {/* Subtitle */}
@@ -186,7 +184,7 @@ export function HeroSection({
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-              <span>Flat ₹550 Price</span>
+              <span>Flat ₹99 Price</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
@@ -213,14 +211,14 @@ export function HeroSection({
                   alt={`${storeName} pure cotton collection item`}
                   fill
                   sizes="(max-width: 1024px) 192px, 225px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105 blur-lg"
                   priority={idx < 7}
                 />
 
                 {/* Bottom Price & Info Overlay */}
                 <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-stone-950/90 via-stone-950/60 to-transparent flex flex-col items-center">
                   <span className="text-xs font-semibold text-white tracking-wide">
-                    ₹550
+                    ₹99
                   </span>
                   <span className="text-[9px] text-[#C5A880] uppercase tracking-wider font-light">
                     Pure Cotton

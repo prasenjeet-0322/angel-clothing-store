@@ -10,14 +10,12 @@ interface FloatingWhatsAppProps {
 
 export function FloatingWhatsApp({
   whatsappNumber = "917240302469",
-  storeName = "Sanvi Clothing Store",
+  storeName = "Demo Fashion Store",
 }: FloatingWhatsAppProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const enquiryUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
-    `Hi ${storeName}, I have an enquiry about your collection.`
-  )}`;
+  const enquiryUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center">

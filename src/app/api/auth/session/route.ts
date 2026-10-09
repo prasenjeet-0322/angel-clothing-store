@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { password } = body;
-    const expectedPassword = process.env.ADMIN_PASSWORD || "sanvistore550";
+    const expectedPassword = process.env.ADMIN_PASSWORD || "demostore123";
 
     if (!password) {
       return NextResponse.json(

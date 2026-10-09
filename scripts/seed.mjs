@@ -58,7 +58,7 @@ for (const file of rawFiles) {
 }
 
 const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const FLAT_PRICE = 550;
+const FLAT_PRICE = 99;
 
 const products = Object.keys(groups).sort().map((groupKey, index) => {
   const numStr = String(index + 1).padStart(2, "0");
@@ -104,22 +104,22 @@ const heroFirstImage = products[0]?.images[0]?.url || "/product-images/WhatsApp%
 
 const siteSettings = {
   id: "default",
-  store_name: "Sanvi Clothing Store",
+  store_name: "Demo Fashion Store",
   whatsapp_number: "917240302469",
-  hero_heading: "Pure Cotton Collections at ₹550",
+  hero_heading: "Pure Cotton Collections at ₹99",
   hero_subheading:
     "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
   hero_image_url: heroFirstImage,
   accent_color: "#8B5A2B",
   about_text:
-    "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm",
+    "Demo Fashion Store brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+  instagram_url: "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm",
   address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };
 
 async function seed() {
-  console.log("🌱 Connecting to Firestore for Sanvi Clothing Store...\n");
+  console.log("🌱 Connecting to Firestore for Demo Fashion Store...\n");
   console.log(`📸 Found ${rawFiles.length} client images across ${products.length} outfits in public/product-images.`);
 
   // 1. Seed Site Settings
@@ -136,7 +136,7 @@ async function seed() {
   console.log(`   ✓ Removed ${oldProductsSnap.size} old product docs.\n`);
 
   // 3. Seed All 27 Real Products
-  console.log(`👗 Seeding ${products.length} real products (all ₹550, pure cotton)...`);
+  console.log(`👗 Seeding ${products.length} real products (all ₹99, pure cotton)...`);
   for (const prod of products) {
     await db.collection("products").doc(prod.id).set(prod);
     console.log(`   ✓ [₹${prod.price}] ${prod.name} (${prod.images.length} photos)`);

@@ -1,6 +1,6 @@
-# SANVI CLOTHING STORE
+# DEMO FASHION STORE
 
-A premium, editorial catalog website for **Sanvi Clothing Store** built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **Firebase (Firestore + Authentication)**, and **Cloudinary / Firebase Storage**, designed for seamless deployment on **Vercel**.
+A premium, editorial catalog website for **Demo Fashion Store** built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **Firebase (Firestore + Authentication)**, and **Cloudinary / Firebase Storage**, designed for seamless deployment on **Vercel**.
 
 There is **NO cart** and **NO online payment**. Customers browse products, select size and color options, and tap **"Order on WhatsApp"** to open a pre-filled, formatted order message sent directly to the boutique.
 
@@ -17,7 +17,7 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
   - Quantity selector with dynamic total price computation.
   - **"Order on WhatsApp" Primary Button**: Automatically opens WhatsApp with the required template:
     ```
-    Hi Sanvi Clothing Store, I'd like to order:
+    Hi Demo Fashion Store, I'd like to order:
     Product: {name}
     Size: {size}
     Color: {color}
@@ -30,7 +30,7 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
   - **Rich Open Graph Metadata**: Product links shared on WhatsApp automatically display high-resolution thumbnail cards with title and description.
 
 ### 🛡️ Admin Management Portal (`/admin`)
-- **Master Password Authentication**: Fast single-field login using master password: `sanvistore550`.
+- **Master Password Authentication**: Fast single-field login using master password: `demostore123`.
 - **Protected Routes**: Middleware verifies authentication cookies and blocks unauthorized access.
 - **Photos-First Product Upload**:
   - Drag & drop or select multiple photos with instant client-side canvas compression.
@@ -60,8 +60,8 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/prasenjeet-0322/Sanvi-clothing-store.git
-   cd Sanvi-clothing-store
+   git clone https://github.com/prasenjeet-0322/Demo-clothing-store.git
+   cd Demo-clothing-store
    ```
 
 2. **Install dependencies**:
@@ -78,15 +78,15 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
    ```env
    # Firebase Client
    NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSyCUOI9LMycoJNGtff3hFYrLpVjLEhnAQt8
-   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=sanvi-clothing-store.firebaseapp.com
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID=sanvi-clothing-store
-   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=sanvi-clothing-store.firebasestorage.app
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=demo-fashion-store.firebaseapp.com
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-fashion-store
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=demo-fashion-store.firebasestorage.app
    NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=582362038460
    NEXT_PUBLIC_FIREBASE_APP_ID=1:582362038460:web:d7fed51aa038acd93490b9
 
    # Firebase Admin (Service Account)
-   FIREBASE_ADMIN_PROJECT_ID=sanvi-clothing-store
-   FIREBASE_ADMIN_CLIENT_EMAIL=firebase-adminsdk-fbsvc@sanvi-clothing-store.iam.gserviceaccount.com
+   FIREBASE_ADMIN_PROJECT_ID=demo-fashion-store
+   FIREBASE_ADMIN_CLIENT_EMAIL=firebase-adminsdk-fbsvc@demo-fashion-store.iam.gserviceaccount.com
    FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n..."
 
    # Cloudinary (Optional, for image uploads)
@@ -95,8 +95,8 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
    CLOUDINARY_API_SECRET=your_api_secret
 
    # Admin & Store Defaults
-   ADMIN_PASSWORD="sanvistore550"
-   NEXT_PUBLIC_STORE_NAME="Sanvi Clothing Store"
+   ADMIN_PASSWORD="demostore123"
+   NEXT_PUBLIC_STORE_NAME="Demo Fashion Store"
    NEXT_PUBLIC_WHATSAPP_NUMBER="917240302469"
    NEXT_PUBLIC_SITE_URL="http://localhost:3000"
    ```
@@ -123,7 +123,7 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
    ```
 
 2. Go to [Vercel](https://vercel.com/) and click **Add New** ➔ **Project**.
-3. Select your repository: `Sanvi-clothing-store`.
+3. Select your repository: `Demo-clothing-store`.
 4. In the **Environment Variables** section, copy and paste the variables from your `.env.local`:
    - `NEXT_PUBLIC_FIREBASE_API_KEY`
    - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
@@ -134,10 +134,10 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
    - `FIREBASE_ADMIN_PROJECT_ID`
    - `FIREBASE_ADMIN_CLIENT_EMAIL`
    - `FIREBASE_ADMIN_PRIVATE_KEY` *(make sure newlines are preserved or escaped with `\n`)*
-   - `ADMIN_PASSWORD` (`sanvistore550`)
-   - `NEXT_PUBLIC_STORE_NAME` (`Sanvi Clothing Store`)
+   - `ADMIN_PASSWORD` (`demostore123`)
+   - `NEXT_PUBLIC_STORE_NAME` (`Demo Fashion Store`)
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` (`917240302469`)
-   - `NEXT_PUBLIC_SITE_URL` *(set to your Vercel production URL, e.g. `https://sanvi-clothing-store.vercel.app`)*
+   - `NEXT_PUBLIC_SITE_URL` *(set to your Vercel production URL, e.g. `https://demo-fashion-store.vercel.app`)*
    - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` *(if using Cloudinary for image hosting)*
 5. Click **Deploy**. Vercel will build and deploy your site in ~1 minute.
 
@@ -172,4 +172,4 @@ service cloud.firestore {
 ## 📱 Admin Access Credentials
 
 - **URL**: `/admin/login`
-- **Master Password**: `sanvistore550`
+- **Master Password**: `demostore123`

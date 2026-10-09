@@ -14,19 +14,17 @@ interface MobileBottomNavProps {
 }
 
 const DEFAULT_INSTAGRAM =
-  "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm";
+  "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm";
 
 export function MobileBottomNav({
   whatsappNumber = "917240302469",
-  storeName = "Sanvi Clothing Store",
+  storeName = "Demo Fashion Store",
   instagramUrl = DEFAULT_INSTAGRAM,
 }: MobileBottomNavProps) {
   const pathname = usePathname();
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
-    `Hi ${storeName}, I would like to place an order.`
-  )}`;
+  const whatsappUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   const isHome = pathname === "/";
   const isCollections = pathname.startsWith("/shop") || pathname.startsWith("/product");

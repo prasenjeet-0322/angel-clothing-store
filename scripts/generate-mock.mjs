@@ -13,7 +13,7 @@ for (const file of rawFiles) {
 }
 
 const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const FLAT_PRICE = 550;
+const FLAT_PRICE = 99;
 
 const products = Object.keys(groups).sort().map((groupKey, index) => {
   const numStr = String(index + 1).padStart(2, "0");
@@ -57,14 +57,14 @@ const code = `import { Product, SiteSettings } from "@/types/database";
 
 export const initialSiteSettings: SiteSettings = {
   id: "default",
-  store_name: "Sanvi Clothing Store",
+  store_name: "Demo Fashion Store",
   whatsapp_number: "917240302469",
-  hero_heading: "Pure Cotton Collections at ₹550",
+  hero_heading: "Pure Cotton Collections at ₹99",
   hero_subheading: "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
   hero_image_url: ${JSON.stringify(heroFirstImage)},
   accent_color: "#8B5A2B",
-  about_text: "Sanvi Clothing Store brings you everyday elegance with our signature pure cotton collections at flat ₹550. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://www.instagram.com/sanvi_cllothing_store?stkn=M2xrMWE3bXVvMWZm",
+  about_text: "Demo Fashion Store brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+  instagram_url: "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm",
   address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };

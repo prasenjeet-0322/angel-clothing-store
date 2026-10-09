@@ -52,7 +52,7 @@ export function ProductDetailView({
     }
   }, []);
 
-  const price = product.price || 550;
+  const price = product.price || 99;
   const totalPrice = (price * quantity).toLocaleString("en-IN");
   const caption =
     product.description || "Good quality / pure cotton / all sizes available";
@@ -62,13 +62,13 @@ export function ProductDetailView({
     const cleanNumber = settings.whatsapp_number.replace(/[^0-9]/g, "");
     const pageUrl =
       productPageUrl ||
-      `https://sanvi-clothing-store.vercel.app/product/${product.slug}`;
+      `https://demo-fashion-store.vercel.app/product/${product.slug}`;
 
     // Clean, direct WhatsApp order message
-    const message = `Hi ${settings.store_name}, I'd like to order:\nProduct: ${product.name}\nPrice: ₹${totalPrice} (Qty: ${quantity})\nDetails: ${caption}\nLink: ${pageUrl}\n\nPlease share available colors & sizes to proceed.`;
+    const message = "hey what's the pric eof this webiste ?";
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/8445232346?text=${encodedMessage}`;
 
     window.open(whatsappUrl, "_blank");
   };
@@ -132,7 +132,7 @@ export function ProductDetailView({
                     alt={`${product.name} photo ${idx + 1}`}
                     fill
                     unoptimized={img.url.startsWith("data:")}
-                    className="object-cover"
+                    className="object-cover blur-lg"
                   />
                 </button>
               ))}
@@ -148,7 +148,7 @@ export function ProductDetailView({
               priority
               unoptimized={images[activeImageIndex].url.startsWith("data:")}
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover"
+              className="object-cover blur-lg"
             />
 
             {/* In-Stock or Sold-out Badge */}
@@ -232,7 +232,7 @@ export function ProductDetailView({
                 </button>
               </div>
 
-              {/* Fixed Flat Price (₹550) */}
+              {/* Fixed Flat Price (₹99) */}
               <div className="mt-4 flex items-baseline gap-3">
                 <span className="font-serif text-4xl font-semibold text-[#8B5A2B]">
                   ₹{totalPrice}
@@ -350,7 +350,7 @@ export function ProductDetailView({
               href="/shop"
               className="text-xs uppercase tracking-widest font-semibold text-stone-700 hover:text-[#8B5A2B] transition"
             >
-              View All (₹550) →
+              View All (₹99) →
             </Link>
           </div>
 
@@ -380,7 +380,7 @@ export function ProductDetailView({
                       {rel.name}
                     </h4>
                     <p className="font-serif font-semibold text-[#8B5A2B] mt-1">
-                      ₹{rel.price || 550}
+                      ₹{rel.price || 99}
                     </p>
                     <p className="text-[10px] text-stone-400 mt-0.5 line-clamp-1">
                       {rel.description || "Good quality / pure cotton / all sizes available"}

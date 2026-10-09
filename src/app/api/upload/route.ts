@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
         const uploadResult = await new Promise<any>((resolve, reject) => {
           const uploadStream = cloudinary.uploader.upload_stream(
             {
-              folder: "sanvi-clothing-store/products",
+              folder: "demo-fashion-store/products",
               resource_type: "image",
               transformation: [{ quality: "auto", fetch_format: "auto" }],
             },
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
         method: "POST",
         body: catboxForm,
         headers: {
-          "User-Agent": "SanviClothingStore/1.0",
+          "User-Agent": "DemoClothingStore/1.0",
         },
       });
 

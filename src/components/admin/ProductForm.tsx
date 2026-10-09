@@ -22,7 +22,7 @@ interface ProductFormProps {
 }
 
 const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const DEFAULT_PRICE = "550";
+const DEFAULT_PRICE = "99";
 
 export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   const router = useRouter();
@@ -294,11 +294,11 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               2. Price &amp; Caption
             </h3>
             <p className="text-xs text-stone-500 mt-0.5">
-              Default flat ₹550 price and pure cotton caption pre-filled.
+              Default flat ₹99 price and pure cotton caption pre-filled.
             </p>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 bg-[#8B5A2B]/10 text-[#8B5A2B] rounded-full">
-            ₹{price || "550"} Flat Price
+            ₹{price || "99"} Flat Price
           </span>
         </div>
 
@@ -315,13 +315,13 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               type="number"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              placeholder="550"
+              placeholder="99"
               required
               className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
             />
           </div>
           <p className="text-xs text-stone-400 mt-1">
-            All items are standard ₹550 unless specified otherwise.
+            All items are standard ₹99 unless specified otherwise.
           </p>
         </div>
 
@@ -416,7 +416,7 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
           className="px-8 py-2.5 text-sm font-semibold text-white bg-[#8B5A2B] hover:bg-[#724822] rounded-xl transition shadow-md disabled:opacity-50 flex items-center gap-2"
         >
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-          <span>{isSubmitting ? "Uploading..." : isEdit ? "Update Product" : `Upload & Publish (₹${price || "550"})`}</span>
+          <span>{isSubmitting ? "Uploading..." : isEdit ? "Update Product" : `Upload & Publish (₹${price || "99"})`}</span>
         </button>
       </div>
     </form>

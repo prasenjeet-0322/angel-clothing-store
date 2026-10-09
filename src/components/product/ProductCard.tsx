@@ -13,7 +13,7 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   whatsappNumber = "917240302469",
-  storeName = "Sanvi Clothing Store",
+  storeName = "Demo Fashion Store",
 }: ProductCardProps) {
   const primaryImage =
     product.images && product.images.length > 0
@@ -46,7 +46,7 @@ export function ProductCard({
           fill
           unoptimized={primaryImage.startsWith("data:")}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 blur-lg ${
             secondaryImage ? "group-hover:opacity-0 transition-opacity duration-500" : ""
           }`}
         />
@@ -59,7 +59,7 @@ export function ProductCard({
             fill
             unoptimized={secondaryImage.startsWith("data:")}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
+            className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105 blur-lg"
           />
         )}
 
