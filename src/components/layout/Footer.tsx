@@ -38,8 +38,7 @@ export function Footer({ settings }: FooterProps) {
               </span>
             </div>
             <p className="text-xs text-stone-400 leading-relaxed">
-              {settings.about_text ||
-                "Demo Fashion Store brings you everyday elegance with pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available."}
+              Demo Fashion Store brings you everyday elegance with pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available.
             </p>
 
             {/* Social Icons */}
@@ -117,29 +116,7 @@ export function Footer({ settings }: FooterProps) {
             </div>
           </div>
 
-          {/* Boutique Location */}
-          <div className="space-y-3">
-            <h4 className="text-xs uppercase tracking-widest text-white font-semibold">
-              Boutique Location
-            </h4>
-            <div className="space-y-2.5 text-xs text-stone-400">
-              <div className="flex items-start gap-2 leading-relaxed">
-                <MapPin className="w-4 h-4 text-[#8B5A2B] shrink-0 mt-0.5" />
-                <span>{storeAddress}</span>
-              </div>
-              <div className="flex items-center gap-2 pt-1.5">
-                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white font-mono text-xs text-stone-300"
-                >
-                  +{cleanNumber}
-                </a>
-              </div>
-            </div>
-          </div>
+
         </div>
 
         {/* Bottom bar */}
