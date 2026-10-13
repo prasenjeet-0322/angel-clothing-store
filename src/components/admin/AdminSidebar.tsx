@@ -73,7 +73,7 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
               className="object-cover"
             />
           </div>
-          <span className="font-serif text-xl tracking-wider text-white">DEMO</span>
+          <span className="font-serif text-xl tracking-wider font-semibold text-red-500">demostore</span>
           <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-stone-800 text-stone-400 ml-auto border border-stone-700">
             Admin
           </span>

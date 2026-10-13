@@ -10,7 +10,7 @@ interface FloatingWhatsAppProps {
 
 export function FloatingWhatsApp({
   whatsappNumber = "917240302469",
-  storeName = "Demo Fashion Store",
+  storeName = "demostore",
 }: FloatingWhatsAppProps) {
   const [isHovered, setIsHovered] = useState(false);
 

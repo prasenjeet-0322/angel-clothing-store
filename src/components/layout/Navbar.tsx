@@ -14,7 +14,7 @@ interface NavbarProps {
 
 export function Navbar({
   whatsappNumber = "917240302469",
-  storeName = "Demo Fashion Store",
+  storeName = "demostore",
 }: NavbarProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -50,8 +50,8 @@ export function Navbar({
             <Link href="/" className="flex items-center gap-3 group">
 
               <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-2xl tracking-[0.18em] font-medium text-stone-900 leading-none">
-                  DEMO
+                <span className="font-serif text-lg sm:text-2xl tracking-[0.18em] font-semibold text-red-600 leading-none">
+                  demostore
                 </span>
                 <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.25em] text-stone-400 font-medium mt-1">
                   Voguery • Clothing

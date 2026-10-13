@@ -160,7 +160,7 @@ export default async function HomePage() {
                 Every Thread Tells a Story of Royalty
               </h2>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
-                At Demo Fashion Store, we believe that true elegance lies in details that cannot be rushed. From master weavers working on antique wooden handlooms to intricate hand-embroidery done stitch by stitch, our garments celebrate the rich textile heritage of India.
+                At demostore, we believe that true elegance lies in details that cannot be rushed. From master weavers working on antique wooden handlooms to intricate hand-embroidery done stitch by stitch, our garments celebrate the rich textile heritage of India.
               </p>
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-3 text-xs text-stone-700">

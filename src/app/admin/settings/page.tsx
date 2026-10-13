@@ -42,7 +42,7 @@ export default function AdminSettingsPage() {
       .then((res) => res.json())
       .then((data: SiteSettings) => {
         setSettings(data);
-        setStoreName(data.store_name || "Demo Fashion Store");
+        setStoreName(data.store_name || "demostore");
         setWhatsappNumber(data.whatsapp_number || "917240302469");
         setHeroHeading(data.hero_heading || "Timeless Elegance, Handcrafted For You");
         setHeroSubheading(data.hero_subheading || "");

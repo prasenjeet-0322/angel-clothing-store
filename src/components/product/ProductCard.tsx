@@ -13,7 +13,7 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   whatsappNumber = "917240302469",
-  storeName = "Demo Fashion Store",
+  storeName = "demostore",
 }: ProductCardProps) {
   const primaryImage =
     product.images && product.images.length > 0

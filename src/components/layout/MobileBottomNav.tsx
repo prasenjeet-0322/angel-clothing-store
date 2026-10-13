@@ -18,7 +18,7 @@ const DEFAULT_INSTAGRAM =
 
 export function MobileBottomNav({
   whatsappNumber = "917240302469",
-  storeName = "Demo Fashion Store",
+  storeName = "demostore",
   instagramUrl = DEFAULT_INSTAGRAM,
 }: MobileBottomNavProps) {
   const pathname = usePathname();

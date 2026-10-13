@@ -104,7 +104,7 @@ const heroFirstImage = products[0]?.images[0]?.url || "/product-images/WhatsApp%
 
 const siteSettings = {
   id: "default",
-  store_name: "Demo Fashion Store",
+  store_name: "demostore",
   whatsapp_number: "917240302469",
   hero_heading: "Pure Cotton Collections at ₹99",
   hero_subheading:
@@ -112,7 +112,7 @@ const siteSettings = {
   hero_image_url: heroFirstImage,
   accent_color: "#8B5A2B",
   about_text:
-    "Demo Fashion Store brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+    "demostore brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
   instagram_url: "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm",
   address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),

@@ -6,7 +6,7 @@ import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import { ShopCatalog } from "./ShopCatalog";
 
 export const metadata = {
-  title: "Shop Full Collection | Demo Fashion Store",
+  title: "Shop Full Collection | demostore",
   description:
     "Explore our complete catalog of luxury handwoven sarees, bridal lehengas, and designer couture. Direct order on WhatsApp.",
 };

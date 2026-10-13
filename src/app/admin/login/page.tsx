@@ -59,8 +59,8 @@ export default function AdminLoginPage() {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#8B5A2B]/10 text-[#8B5A2B] mb-4 border border-[#8B5A2B]/20 shadow-sm">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h1 className="text-3xl font-serif tracking-wider text-stone-900">
-            DEMO
+          <h1 className="text-3xl font-serif tracking-wider font-semibold text-red-600">
+            demostore
           </h1>
           <p className="text-xs uppercase tracking-widest text-stone-400 mt-1">
             Store Management Portal
