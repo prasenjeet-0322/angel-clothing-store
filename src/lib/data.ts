@@ -147,7 +147,6 @@ export async function getProducts(options?: {
         const hasLegacyProducts = products.some(
           (p) =>
             p.id.startsWith("pure-cotton-") ||
-            p.id.toLowerCase().includes("sanvi") ||
             p.name.includes("Pure Cotton Collection") ||
             p.name.includes("Pure Cotton Suit")
         );
@@ -392,7 +391,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       const doc = await adminDb.collection("site_settings").doc("default").get();
       if (doc.exists) {
         const data = doc.data() as SiteSettings;
-        if (!data.store_name || data.store_name.toLowerCase().includes("sanvi")) {
+        if (!data.store_name || data.store_name !== "Angel clothing store") {
           console.log("Detected outdated site settings in Firestore. Auto-updating to Angel clothing store...");
           try {
             await adminDb.collection("site_settings").doc("default").set(initialSiteSettings);

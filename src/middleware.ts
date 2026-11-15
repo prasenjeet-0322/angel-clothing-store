@@ -13,9 +13,8 @@ export function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/admin/login";
     const redirectRes = NextResponse.redirect(url);
-    // Clear old legacy persistent cookies
+    // Clear session cookies on redirect
     redirectRes.cookies.delete("__angel_admin_token");
-    redirectRes.cookies.delete("__sanvi_admin_token");
     redirectRes.cookies.delete("__session");
     return redirectRes;
   }
@@ -24,9 +23,6 @@ export function middleware(request: NextRequest) {
   // Ensure legacy persistent cookies are wiped
   if (request.cookies.has("__session")) {
     response.cookies.delete("__session");
-  }
-  if (request.cookies.has("__sanvi_admin_token")) {
-    response.cookies.delete("__sanvi_admin_token");
   }
   return response;
 }

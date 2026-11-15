@@ -44,10 +44,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo.png",
-        width: 512,
-        height: 512,
-        alt: "Angel clothing store Logo",
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg",
+        width: 1200,
+        height: 1600,
+        alt: "Angel clothing store Curated Collection",
       },
     ],
   },

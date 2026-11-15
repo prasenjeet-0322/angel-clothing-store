@@ -67,7 +67,6 @@ export async function POST(request: NextRequest) {
       });
 
       // Erase any legacy cookies
-      response.cookies.delete("__sanvi_admin_token");
       response.cookies.delete("__session");
 
       return response;
