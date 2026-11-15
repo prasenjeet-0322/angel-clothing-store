@@ -49,7 +49,10 @@ export default function AdminSettingsPage() {
         setHeroImageUrl(data.hero_image_url || "");
         setAccentColor(data.accent_color || "#8B5A2B");
         setAboutText(data.about_text || "");
-        setInstagramUrl(data.instagram_url || "");
+        setInstagramUrl(
+          data.instagram_url ||
+            "https://www.instagram.com/angel_woman_kids_store?vrfl=M2k0eGMwMjdjdjY2"
+        );
         setAddress(
           data.address ||
             "Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001"
@@ -332,7 +335,7 @@ export default function AdminSettingsPage() {
                     type="url"
                     value={instagramUrl}
                     onChange={(e) => setInstagramUrl(e.target.value)}
-                    placeholder="https://instagram.com/angelclothingstore"
+                    placeholder="https://www.instagram.com/angel_woman_kids_store?vrfl=M2k0eGMwMjdjdjY2"
                     className="w-full pl-10 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
                   />
                 </div>

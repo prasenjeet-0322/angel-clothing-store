@@ -14,7 +14,7 @@ interface MobileBottomNavProps {
 }
 
 const DEFAULT_INSTAGRAM =
-  "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm";
+  "https://www.instagram.com/angel_woman_kids_store?vrfl=M2k0eGMwMjdjdjY2";
 
 export function MobileBottomNav({
   whatsappNumber = "+91 80055 69950",

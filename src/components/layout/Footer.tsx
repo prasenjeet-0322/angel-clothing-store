@@ -11,7 +11,7 @@ interface FooterProps {
 }
 
 const INSTAGRAM_URL =
-  "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm";
+  "https://www.instagram.com/angel_woman_kids_store?vrfl=M2k0eGMwMjdjdjY2";
 const STORE_ADDRESS =
   "Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001";
 const GOOGLE_MAPS_URL =

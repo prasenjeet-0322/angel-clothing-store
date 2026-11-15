@@ -79,6 +79,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <Navbar
         whatsappNumber={settings.whatsapp_number}
         storeName={settings.store_name}
+        instagramUrl={settings.instagram_url}
       />
 
       <main className="flex-1">

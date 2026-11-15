@@ -41,6 +41,7 @@ export default async function HomePage() {
       <Navbar
         whatsappNumber={settings.whatsapp_number}
         storeName={settings.store_name}
+        instagramUrl={settings.instagram_url}
       />
 
       {/* Hero Section with 6-7 image continuous autoscroll carousel in loop */}

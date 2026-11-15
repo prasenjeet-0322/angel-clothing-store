@@ -5,16 +5,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { InstagramIcon } from "@/components/common/InstagramIcon";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 
 interface NavbarProps {
   whatsappNumber?: string;
   storeName?: string;
+  instagramUrl?: string;
 }
 
 export function Navbar({
   whatsappNumber = "+91 80055 69950",
   storeName = "Angel clothing store",
+  instagramUrl = "https://www.instagram.com/angel_woman_kids_store?vrfl=M2k0eGMwMjdjdjY2",
 }: NavbarProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -92,6 +95,17 @@ export function Navbar({
             {/* Right Side: Desktop Quick Action (Burger removed on mobile in favor of bottom nav) */}
             <div className="hidden md:flex items-center gap-3">
               <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pink-500/10 text-pink-700 hover:bg-pink-500/20 transition text-xs font-semibold border border-pink-500/20"
+                title="Follow on Instagram"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#E1306C]" />
+                <span>Instagram</span>
+              </a>
+
+              <a
                 href={generalWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -109,6 +123,7 @@ export function Navbar({
       <MobileBottomNav
         whatsappNumber={whatsappNumber}
         storeName={storeName}
+        instagramUrl={instagramUrl}
       />
     </>
   );

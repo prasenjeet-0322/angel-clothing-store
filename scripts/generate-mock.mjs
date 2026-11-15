@@ -336,7 +336,7 @@ export const initialSiteSettings: SiteSettings = {
   hero_image_url: ${JSON.stringify(heroFirstImage)},
   accent_color: "#8B5A2B",
   about_text: "Angel clothing store brings you everyday elegance. Special offer: 1 Dress @ ₹1,100, or Buy 2 @ ₹1,799 & Get 1 Free! Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://www.instagram.com/angelclothingstore",
+  instagram_url: "https://www.instagram.com/angel_woman_kids_store?vrfl=M2k0eGMwMjdjdjY2",
   address: "Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001",
   updated_at: new Date().toISOString(),
 };
