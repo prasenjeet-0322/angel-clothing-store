@@ -14,7 +14,7 @@ interface ProductCardProps {
 
 export function ProductCard({
   product,
-  whatsappNumber = "8445232346",
+  whatsappNumber = "+91 80055 69950",
   storeName = "Angel clothing store",
 }: ProductCardProps) {
   // Use only the actual real images belonging to this product — strictly no extra placeholders

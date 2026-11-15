@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const targetNumber = '8445232346';
+const targetNumber = '918005569950';
 const targetMessage = "hey what's the pric eof this webiste ?";
 
 const filesToUpdate = [

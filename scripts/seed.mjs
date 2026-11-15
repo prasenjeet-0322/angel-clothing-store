@@ -122,7 +122,7 @@ const heroFirstImage = products[0]?.images[0]?.url || "/product-images/WhatsApp%
 const siteSettings = {
   id: "default",
   store_name: "Angel clothing store",
-  whatsapp_number: "8445232346",
+  whatsapp_number: "+91 80055 69950",
   hero_heading: "Pure Cotton Collections at ₹99",
   hero_subheading:
     "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",

@@ -16,11 +16,11 @@ const STORE_ADDRESS =
   "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601";
 
 export function Footer({ settings }: FooterProps) {
-  const cleanNumber = (settings.whatsapp_number || "917240302469").replace(
+  const cleanNumber = (settings.whatsapp_number || "918005569950").replace(
     /[^0-9]/g,
     ""
   );
-  const whatsappUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
+  const whatsappUrl = `https://wa.me/918005569950?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   const instagramLink = settings.instagram_url || INSTAGRAM_URL;
   const storeAddress = settings.address || STORE_ADDRESS;

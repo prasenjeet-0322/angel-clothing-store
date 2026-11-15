@@ -9,13 +9,13 @@ interface FloatingWhatsAppProps {
 }
 
 export function FloatingWhatsApp({
-  whatsappNumber = "8445232346",
+  whatsappNumber = "+91 80055 69950",
   storeName = "Angel clothing store",
 }: FloatingWhatsAppProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const enquiryUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
+  const enquiryUrl = `https://wa.me/918005569950?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center">

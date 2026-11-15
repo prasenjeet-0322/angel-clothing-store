@@ -33,7 +33,7 @@ export default async function HomePage() {
     displayProducts = allProducts.slice(0, 8);
   }
 
-  const whatsappGeneralUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
+  const whatsappGeneralUrl = `https://wa.me/918005569950?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1917]">

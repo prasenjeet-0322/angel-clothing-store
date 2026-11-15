@@ -68,7 +68,7 @@ export function ProductDetailView({
     const message = "hey what's the pric eof this webiste ?";
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/8445232346?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/918005569950?text=${encodedMessage}`;
 
     window.open(whatsappUrl, "_blank");
   };

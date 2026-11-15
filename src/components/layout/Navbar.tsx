@@ -13,7 +13,7 @@ interface NavbarProps {
 }
 
 export function Navbar({
-  whatsappNumber = "8445232346",
+  whatsappNumber = "+91 80055 69950",
   storeName = "Angel clothing store",
 }: NavbarProps) {
   const pathname = usePathname();
@@ -33,7 +33,7 @@ export function Navbar({
   ];
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const generalWhatsappUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
+  const generalWhatsappUrl = `https://wa.me/918005569950?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <>

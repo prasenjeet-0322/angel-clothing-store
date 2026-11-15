@@ -51,7 +51,7 @@ export function HeroSection({
   }, [heroList.length]);
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const whatsappGeneralUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
+  const whatsappGeneralUrl = `https://wa.me/918005569950?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   return (
     <>

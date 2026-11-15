@@ -17,14 +17,14 @@ const DEFAULT_INSTAGRAM =
   "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm";
 
 export function MobileBottomNav({
-  whatsappNumber = "8445232346",
+  whatsappNumber = "+91 80055 69950",
   storeName = "Angel clothing store",
   instagramUrl = DEFAULT_INSTAGRAM,
 }: MobileBottomNavProps) {
   const pathname = usePathname();
 
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "");
-  const whatsappUrl = `https://wa.me/8445232346?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
+  const whatsappUrl = `https://wa.me/918005569950?text=${encodeURIComponent("hey what's the pric eof this webiste ?")}`;
 
   const isHome = pathname === "/";
   const isCollections = pathname.startsWith("/shop") || pathname.startsWith("/product");

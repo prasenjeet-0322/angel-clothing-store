@@ -43,7 +43,7 @@ export default function AdminSettingsPage() {
       .then((data: SiteSettings) => {
         setSettings(data);
         setStoreName(data.store_name || "Angel clothing store");
-        setWhatsappNumber(data.whatsapp_number || "917240302469");
+        setWhatsappNumber(data.whatsapp_number || "+91 80055 69950");
         setHeroHeading(data.hero_heading || "Timeless Elegance, Handcrafted For You");
         setHeroSubheading(data.hero_subheading || "");
         setHeroImageUrl(data.hero_image_url || "");
@@ -181,13 +181,13 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                placeholder="917240302469"
+                placeholder="918005569950"
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition font-mono"
               />
             </div>
             <p className="text-xs text-stone-400 mt-1">
-              Example for India: <code className="bg-stone-100 px-1 py-0.5 rounded text-stone-600">917240302469</code> (Country code 91 + 10 digit number).
+              Example for India: <code className="bg-stone-100 px-1 py-0.5 rounded text-stone-600">918005569950</code> (Country code 91 + 10 digit number).
             </p>
           </div>
 
