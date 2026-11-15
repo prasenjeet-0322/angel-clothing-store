@@ -88,9 +88,13 @@ export function ProductCard({
 
         {/* Badges Overlay */}
         <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-col gap-1 z-10">
-          {!product.in_stock && (
+          {!product.in_stock ? (
             <span className="px-2 py-0.5 rounded-full bg-stone-900/90 text-white text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase backdrop-blur-sm shadow-xs">
               Sold Out
+            </span>
+          ) : (
+            <span className="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[9px] sm:text-[10px] font-bold tracking-wider uppercase shadow-xs">
+              Buy 2 @ ₹1,799 + 1 FREE
             </span>
           )}
           {hasDiscount && product.in_stock && (
@@ -134,8 +138,11 @@ export function ProductCard({
 
         <div className="flex items-center justify-between pt-1.5 border-t border-stone-100 gap-1.5">
           <div>
-            <div className="font-serif text-sm sm:text-base font-semibold text-stone-900">
-              ₹99
+            <div className="font-serif text-sm sm:text-base font-semibold text-stone-900 leading-none">
+              ₹1,100
+            </div>
+            <div className="text-[10px] text-amber-700 font-medium mt-0.5">
+              Buy 2 @ ₹1,799 + 1 Free
             </div>
             {hasDiscount && (
               <span className="text-[10px] sm:text-xs text-stone-400 line-through">

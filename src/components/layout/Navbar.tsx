@@ -37,6 +37,16 @@ export function Navbar({
 
   return (
     <>
+      {/* Top Promotional Announcement Banner */}
+      <div className="bg-[#8B5A2B] text-white py-2 px-3 text-center text-xs font-medium tracking-wide flex items-center justify-center gap-2 shadow-xs">
+        <span className="bg-amber-400 text-stone-900 font-bold uppercase tracking-wider px-2 py-0.5 rounded text-[10px]">
+          Special Offer
+        </span>
+        <span className="text-[11px] sm:text-xs">
+          1 Dress @ <strong>₹1,100</strong> • <strong>BUY 2 AT ₹1,799 &amp; GET 1 FREE!</strong> (Automatically applied at checkout)
+        </span>
+      </div>
+
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled

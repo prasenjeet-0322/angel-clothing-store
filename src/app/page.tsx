@@ -45,10 +45,10 @@ export default async function HomePage() {
 
       {/* Hero Section with 6-7 image continuous autoscroll carousel in loop */}
       <HeroSection
-        heading={settings.hero_heading || "Pure Cotton Collections at ₹99"}
+        heading={settings.hero_heading || "Exclusive Designer Collections"}
         subheading={
           settings.hero_subheading ||
-          "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp."
+          "1 Dress @ ₹1,100 | Special Offer: Buy 2 at ₹1,799 & Get 1 Free! Good quality fabric / all sizes available. Discuss details and order directly on WhatsApp."
         }
         whatsappNumber={settings.whatsapp_number}
         storeName={settings.store_name}

@@ -52,20 +52,68 @@ export function ProductDetailView({
     }
   }, []);
 
-  const price = 99;
-  const totalPrice = (price * quantity).toLocaleString("en-IN");
+  // Pricing calculation logic:
+  // 1 dress = ₹1,100
+  // 2 dresses = automatically switches to ₹1,799 and unlocks "Buy 2 Get 1 FREE" (3 dresses for ₹1,799!)
+  // 3 dresses = ₹1,799 (Buy 2 Get 1 Free applied)
+  // Scaling for > 3 dresses
+  const calculatePricing = (qty: number) => {
+    if (qty <= 1) {
+      return {
+        total: 1100,
+        hasComboOffer: false,
+        freeItems: 0,
+        totalItemsReceived: 1,
+        savings: 0,
+      };
+    }
+    if (qty === 2 || qty === 3) {
+      return {
+        total: 1799,
+        hasComboOffer: true,
+        freeItems: 1,
+        totalItemsReceived: 3,
+        savings: 1501, // (3 * 1100) - 1799
+      };
+    }
+    const bundles = Math.floor(qty / 3);
+    const remainder = qty % 3;
+    let total = bundles * 1799;
+    let freeItems = bundles;
+    if (remainder === 1) {
+      total += 1100;
+    } else if (remainder === 2) {
+      total += 1799;
+      freeItems += 1;
+    }
+    const totalItemsReceived = qty + (remainder === 2 ? 1 : 0);
+    const standardPrice = totalItemsReceived * 1100;
+    return {
+      total,
+      hasComboOffer: true,
+      freeItems,
+      totalItemsReceived,
+      savings: Math.max(0, standardPrice - total),
+    };
+  };
+
+  const pricing = calculatePricing(quantity);
+  const totalPriceFormatted = pricing.total.toLocaleString("en-IN");
   const caption =
     product.description || "Good quality / pure cotton / all sizes available";
 
   // WhatsApp Order Handler
   const handleWhatsAppOrder = () => {
-    const cleanNumber = settings.whatsapp_number.replace(/[^0-9]/g, "");
     const pageUrl =
       productPageUrl ||
-      `https://demo-fashion-store.vercel.app/product/${product.slug}`;
+      `https://angel-clothing-store.vercel.app/product/${product.slug}`;
 
-    // Clean, direct WhatsApp order message
-    const message = "hey what's the pric eof this webiste ?";
+    let offerDetails = "";
+    if (pricing.hasComboOffer) {
+      offerDetails = ` (Special Offer: Buy 2 @ ₹1,799 & Get 1 Free! Total ${pricing.totalItemsReceived} dresses)`;
+    }
+
+    const message = `Hello Angel clothing store, I want to order:\nProduct: ${product.name}\nQuantity: ${quantity}${offerDetails}\nTotal Price: ₹${totalPriceFormatted}\nStore: Baraf Khana, Sadar Bazar, Gurugram\nLink: ${pageUrl}\n\nPlease share available colors & sizes for my order!`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/918005569950?text=${encodedMessage}`;
@@ -79,8 +127,8 @@ export function ProductDetailView({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${product.name} | ₹${price}`,
-          text: `${caption} - Order at ${settings.store_name}`,
+          title: `${product.name} | ₹${pricing.total.toLocaleString("en-IN")}`,
+          text: `${caption} - Buy 2 at ₹1,799 & Get 1 Free at ${settings.store_name}`,
           url,
         });
       } catch {
@@ -237,16 +285,89 @@ export function ProductDetailView({
                 </button>
               </div>
 
-              {/* Fixed Flat Price (₹99) */}
-              <div className="mt-4 flex items-baseline gap-3">
+              {/* Price Display with Automatic Offer Switch */}
+              <div className="mt-4 flex flex-wrap items-baseline gap-3">
                 <span className="font-serif text-4xl font-semibold text-[#8B5A2B]">
-                  ₹{totalPrice}
+                  ₹{totalPriceFormatted}
                 </span>
-                {quantity > 1 && (
+                {pricing.hasComboOffer && (
+                  <>
+                    <span className="text-sm text-stone-400 line-through font-mono">
+                      ₹{(pricing.totalItemsReceived * 1100).toLocaleString("en-IN")}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide">
+                      🎉 Buy 2 @ ₹1,799 + 1 FREE Applied!
+                    </span>
+                  </>
+                )}
+                {!pricing.hasComboOffer && (
                   <span className="text-xs text-stone-400 font-mono">
-                    (₹{price} per piece)
+                    (₹1,100 per piece)
                   </span>
                 )}
+              </div>
+            </div>
+
+            {/* HIGHLIGHT NOTE: Buy 2 at ₹1,799 & Get 1 FREE */}
+            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400/90 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+              <div className="flex items-center gap-2 text-amber-900 font-bold text-xs uppercase tracking-wider mb-1">
+                <Sparkles className="w-4 h-4 text-amber-600 fill-amber-500" />
+                <span>Special Highlight Offer</span>
+              </div>
+              <div className="font-serif text-lg sm:text-xl font-bold text-stone-900 leading-snug">
+                Buy 2 at ₹1,799 &amp; Get 1 FREE!
+              </div>
+              <p className="text-xs text-stone-700 mt-1.5 leading-relaxed">
+                ✨ <strong>1 Dress is ₹1,100</strong>. When you add <strong>2 dresses</strong>, the price <strong>automatically switches to ₹1,799</strong> and you get your <strong>3rd dress completely FREE</strong> (3 dresses for ₹1,799)!
+              </p>
+            </div>
+
+            {/* Quick Bundle Selection */}
+            <div className="space-y-2">
+              <label className="text-xs uppercase tracking-widest font-semibold text-stone-900">
+                Choose Your Deal
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setQuantity(1)}
+                  className={`p-3.5 rounded-xl border-2 text-left transition flex flex-col justify-between ${
+                    quantity === 1
+                      ? "border-[#8B5A2B] bg-[#FAF9F6] ring-2 ring-[#8B5A2B]/20"
+                      : "border-stone-200 hover:border-stone-300 bg-white"
+                  }`}
+                >
+                  <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">
+                    Single Piece
+                  </span>
+                  <span className="font-serif text-xl font-bold text-stone-900 mt-1">
+                    ₹1,100
+                  </span>
+                  <span className="text-[10px] text-stone-500 mt-0.5">1 Dress</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setQuantity(2)}
+                  className={`p-3.5 rounded-xl border-2 text-left transition flex flex-col justify-between relative overflow-hidden ${
+                    quantity >= 2
+                      ? "border-amber-500 bg-amber-50/80 ring-2 ring-amber-500/20"
+                      : "border-amber-300/80 hover:border-amber-400 bg-amber-50/20"
+                  }`}
+                >
+                  <span className="absolute top-1.5 right-2 bg-amber-500 text-white text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full">
+                    Best Value
+                  </span>
+                  <span className="text-[11px] font-semibold text-amber-900 uppercase tracking-wider">
+                    Buy 2 + 1 FREE
+                  </span>
+                  <span className="font-serif text-xl font-bold text-amber-950 mt-1">
+                    ₹1,799
+                  </span>
+                  <span className="text-[10px] text-emerald-700 font-bold mt-0.5">
+                    3 Dresses Total (Save ₹1,501!)
+                  </span>
+                </button>
               </div>
             </div>
 
@@ -266,9 +387,24 @@ export function ProductDetailView({
 
             {/* Quantity Selector */}
             <div className="space-y-2">
-              <label className="text-xs uppercase tracking-widest font-semibold text-stone-900">
-                Quantity
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="text-xs uppercase tracking-widest font-semibold text-stone-900">
+                  Quantity
+                </label>
+                {quantity === 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(2)}
+                    className="text-xs text-amber-700 hover:text-amber-900 font-semibold underline flex items-center gap-1"
+                  >
+                    <span>Add 1 more to switch to ₹1,799 (+ 1 FREE dress)!</span>
+                  </button>
+                ) : (
+                  <span className="text-xs font-semibold text-emerald-700">
+                    ✓ Offer applied: {pricing.totalItemsReceived} dresses total ({pricing.freeItems} Free!)
+                  </span>
+                )}
+              </div>
               <div className="flex items-center gap-3">
                 <div className="inline-flex items-center border border-stone-200 rounded-xl bg-white p-1">
                   <button
@@ -290,7 +426,15 @@ export function ProductDetailView({
                     +
                   </button>
                 </div>
-                <span className="text-xs text-stone-400">pieces</span>
+                <span className="text-xs text-stone-500">
+                  {quantity >= 2 ? (
+                    <span className="text-emerald-700 font-semibold">
+                      = {pricing.totalItemsReceived} dresses received ({pricing.freeItems} Free!)
+                    </span>
+                  ) : (
+                    "piece (1 dress)"
+                  )}
+                </span>
               </div>
             </div>
 
@@ -303,7 +447,7 @@ export function ProductDetailView({
                   className="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-base tracking-wide shadow-lg shadow-[#25D366]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
-                  <span>Order on WhatsApp (₹{totalPrice})</span>
+                  <span>Order on WhatsApp (₹{totalPriceFormatted})</span>
                 </button>
               ) : (
                 <button
@@ -355,7 +499,7 @@ export function ProductDetailView({
               href="/shop"
               className="text-xs uppercase tracking-widest font-semibold text-stone-700 hover:text-[#8B5A2B] transition"
             >
-              View All (₹99) →
+              View All →
             </Link>
           </div>
 
@@ -377,16 +521,21 @@ export function ProductDetailView({
                       src={relImage}
                       alt={rel.name}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 blur-lg"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div className="p-4">
                     <h4 className="font-serif text-base text-stone-900 group-hover:text-[#8B5A2B] transition truncate">
                       {rel.name}
                     </h4>
-                    <p className="font-serif font-semibold text-[#8B5A2B] mt-1">
-                      ₹99
-                    </p>
+                    <div className="mt-1">
+                      <span className="font-serif font-semibold text-[#8B5A2B]">
+                        ₹1,100
+                      </span>
+                      <span className="text-[10px] text-amber-700 font-medium block">
+                        Buy 2 @ ₹1,799 + 1 Free
+                      </span>
+                    </div>
                     <p className="text-[10px] text-stone-400 mt-0.5 line-clamp-1">
                       {rel.description || "Good quality / pure cotton / all sizes available"}
                     </p>

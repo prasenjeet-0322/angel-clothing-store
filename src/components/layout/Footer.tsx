@@ -13,7 +13,9 @@ interface FooterProps {
 const INSTAGRAM_URL =
   "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm";
 const STORE_ADDRESS =
-  "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601";
+  "Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001";
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Libas,+Baraf+Khana,+Plot+No+27,+Gurudwara+Rd,+Sadar+Bazar,+Civil+Lines,+Gurugram,+Haryana+122001";
 
 export function Footer({ settings }: FooterProps) {
   const cleanNumber = (settings.whatsapp_number || "918005569950").replace(
@@ -37,7 +39,7 @@ export function Footer({ settings }: FooterProps) {
               </span>
             </div>
             <p className="text-xs text-stone-400 leading-relaxed">
-              {settings.store_name || "Angel clothing store"} brings you everyday elegance with pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available.
+              {settings.store_name || "Angel clothing store"} brings you everyday elegance. Special offer: 1 Dress @ ₹1,100, or Buy 2 at ₹1,799 &amp; Get 1 FREE! Good quality fabric, comfortable fit, all sizes available.
             </p>
 
             {/* Social Icons */}
@@ -115,6 +117,26 @@ export function Footer({ settings }: FooterProps) {
             </div>
           </div>
 
+          {/* Store Location & Map of Libas */}
+          <div className="space-y-3">
+            <h4 className="text-xs uppercase tracking-widest text-white font-semibold flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>Visit Our Boutique</span>
+            </h4>
+            <p className="text-xs text-stone-400 leading-relaxed">
+              {storeAddress}
+            </p>
+            <div className="pt-1">
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-[#C5A059] hover:text-white transition font-medium underline underline-offset-4"
+              >
+                <span>📍 View on Google Maps (Map of Libas)</span>
+              </a>
+            </div>
+          </div>
 
         </div>
 

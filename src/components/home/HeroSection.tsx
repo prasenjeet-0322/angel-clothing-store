@@ -88,12 +88,12 @@ export function HeroSection({
         {/* Content over big hero image (Tag Removed) */}
         <div className="relative z-30 space-y-4 text-center">
           <h1 className="font-serif text-3xl font-normal tracking-tight text-white leading-tight drop-shadow-md">
-            {heading || "Pure Cotton Collections at ₹99"}
+            {heading || "Exclusive Designer Collections"}
           </h1>
 
           <p className="text-xs text-stone-200 max-w-sm mx-auto leading-relaxed font-light drop-shadow">
             {subheading ||
-              "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp."}
+              "1 Dress @ ₹1,100 | Special Offer: Buy 2 at ₹1,799 & Get 1 Free! Good quality fabric / all sizes available. Discuss details and order directly on WhatsApp."}
           </p>
 
           {/* Action Buttons */}
@@ -118,14 +118,13 @@ export function HeroSection({
           </div>
 
           {/* Value Badges */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] text-stone-300">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 text-[11px] text-stone-300">
             <div className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A880]" />
-              <span>100% Pure Cotton</span>
+              <span>1 Dress: ₹1,100</span>
             </div>
-            <div className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A880]" />
-              <span>Flat ₹99 Price</span>
+            <div className="flex items-center gap-1 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-400/30 text-amber-300 font-semibold">
+              <span>🔥 Buy 2 @ ₹1,799 + 1 FREE</span>
             </div>
             <div className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A880]" />
@@ -146,13 +145,13 @@ export function HeroSection({
         <div className="relative max-w-5xl mx-auto px-6 lg:px-8 text-center space-y-6">
           {/* Headline (Tag Removed) */}
           <h1 className="font-serif text-4xl lg:text-6xl font-normal tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
-            {heading || "Pure Cotton Collections at ₹99"}
+            {heading || "Exclusive Designer Collections"}
           </h1>
 
           {/* Subtitle */}
           <p className="text-base lg:text-lg text-stone-300 max-w-2xl mx-auto leading-relaxed font-light">
             {subheading ||
-              "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp."}
+              "1 Dress @ ₹1,100 | Special Offer: Buy 2 at ₹1,799 & Get 1 Free! Good quality fabric / all sizes available. Discuss details and order directly on WhatsApp."}
           </p>
 
           {/* Action Buttons */}
@@ -177,14 +176,13 @@ export function HeroSection({
           </div>
 
           {/* Quick Selling Points */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-8 text-xs text-stone-300">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-6 text-xs text-stone-300">
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-              <span>100% Pure Cotton</span>
+              <span>1 Dress: ₹1,100</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-              <span>Flat ₹99 Price</span>
+            <div className="flex items-center gap-1.5 bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/40 text-amber-300 font-semibold">
+              <span>🔥 Buy 2 @ ₹1,799 + 1 FREE</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
@@ -218,10 +216,10 @@ export function HeroSection({
                 {/* Bottom Price & Info Overlay */}
                 <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-stone-950/90 via-stone-950/60 to-transparent flex flex-col items-center">
                   <span className="text-xs font-semibold text-white tracking-wide">
-                    ₹99
+                    ₹1,100
                   </span>
-                  <span className="text-[9px] text-[#C5A880] uppercase tracking-wider font-light">
-                    Pure Cotton
+                  <span className="text-[9px] text-amber-300 uppercase tracking-wider font-semibold">
+                    Buy 2 @ ₹1,799 + 1 Free
                   </span>
                 </div>
               </Link>

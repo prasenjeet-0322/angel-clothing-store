@@ -22,7 +22,7 @@ interface ProductFormProps {
 }
 
 const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const DEFAULT_PRICE = "99";
+const DEFAULT_PRICE = "1100";
 
 export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
   const router = useRouter();
@@ -294,11 +294,11 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               2. Price &amp; Caption
             </h3>
             <p className="text-xs text-stone-500 mt-0.5">
-              Default flat ₹99 price and pure cotton caption pre-filled.
+              Default single dress ₹1,100 price (Offer: Buy 2 @ ₹1,799 + 1 FREE).
             </p>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 bg-[#8B5A2B]/10 text-[#8B5A2B] rounded-full">
-            ₹{price || "99"} Flat Price
+            ₹{price || "1100"} Base Price
           </span>
         </div>
 
@@ -315,13 +315,13 @@ export function ProductForm({ initialData, isEdit = false }: ProductFormProps) {
               type="number"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              placeholder="99"
+              placeholder="1100"
               required
               className="w-full pl-8 pr-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
             />
           </div>
           <p className="text-xs text-stone-400 mt-1">
-            All items are standard ₹99 unless specified otherwise.
+            Standard single dress price is ₹1,100 (Buy 2 at ₹1,799 + 1 Free auto-applies).
           </p>
         </div>
 

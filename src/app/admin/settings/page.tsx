@@ -50,7 +50,10 @@ export default function AdminSettingsPage() {
         setAccentColor(data.accent_color || "#8B5A2B");
         setAboutText(data.about_text || "");
         setInstagramUrl(data.instagram_url || "");
-        setAddress(data.address || "");
+        setAddress(
+          data.address ||
+            "Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001"
+        );
       })
       .catch((err) => {
         console.error("Failed to load settings:", err);
@@ -314,7 +317,7 @@ export default function AdminSettingsPage() {
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Plot 42, Heritage Avenue, Jubilee Hills, Hyderabad"
+                  placeholder="Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001"
                   className="w-full px-4 py-2.5 bg-stone-50/50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B5A2B]/20 focus:border-[#8B5A2B] transition"
                 />
               </div>

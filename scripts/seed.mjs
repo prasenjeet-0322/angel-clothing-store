@@ -58,7 +58,7 @@ for (const file of rawFiles) {
 }
 
 const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const FLAT_PRICE = 99;
+const FLAT_PRICE = 1100;
 
 const sortedGroupKeys = Object.keys(groups).sort();
 
@@ -123,15 +123,15 @@ const siteSettings = {
   id: "default",
   store_name: "Angel clothing store",
   whatsapp_number: "+91 80055 69950",
-  hero_heading: "Pure Cotton Collections at ₹99",
+  hero_heading: "Exclusive Designer Collections",
   hero_subheading:
-    "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
+    "1 Dress @ ₹1,100 | Special Offer: Buy 2 at ₹1,799 & Get 1 Free! Good quality fabric, fine embroidery, all sizes available.",
   hero_image_url: heroFirstImage,
   accent_color: "#8B5A2B",
   about_text:
-    "Angel clothing store brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+    "Angel clothing store brings you everyday elegance. Special offer: 1 Dress @ ₹1,100, or Buy 2 @ ₹1,799 & Get 1 Free! Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
   instagram_url: "https://www.instagram.com/angelclothingstore",
-  address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
+  address: "Baraf Khana, Plot No 27, Gurudwara Rd, Sadar Bazar, Civil Lines, Gurugram, Haryana 122001",
   updated_at: new Date().toISOString(),
 };
 
