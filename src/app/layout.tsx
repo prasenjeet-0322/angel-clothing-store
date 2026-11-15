@@ -36,14 +36,6 @@ export const metadata: Metadata = {
     "pure cotton suits",
     "luxury fashion",
   ],
-  icons: {
-    icon: [
-      { url: "/logo.png", type: "image/png" },
-      { url: "/icon.png", type: "image/png" },
-    ],
-    shortcut: "/logo.png",
-    apple: "/logo.png",
-  },
   openGraph: {
     title: "Angel clothing store | Curated Luxury Ethnic Wear",
     description: "Angel clothing store - Handcrafted sarees, pure cotton suits, and luxury couture.",
