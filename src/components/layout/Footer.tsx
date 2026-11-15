@@ -143,14 +143,6 @@ export function Footer({ settings }: FooterProps) {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
           <p>© {new Date().getFullYear()} {settings.store_name || "Angel clothing store"}. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/admin/login"
-              className="text-stone-500 hover:text-stone-300 transition text-[11px]"
-            >
-              Store Manager Login
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
