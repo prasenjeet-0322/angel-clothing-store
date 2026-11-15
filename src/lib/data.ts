@@ -143,6 +143,34 @@ export async function getProducts(options?: {
           ...doc.data(),
         })) as Product[];
 
+        // Check if Firestore contains old legacy products from the previous store
+        const hasLegacyProducts = products.some(
+          (p) =>
+            p.id.startsWith("pure-cotton-") ||
+            p.id.toLowerCase().includes("sanvi") ||
+            p.name.includes("Pure Cotton Collection") ||
+            p.name.includes("Pure Cotton Suit")
+        );
+        const hasAngelProducts = products.some((p) => p.id.startsWith("angel-"));
+
+        if (hasLegacyProducts || !hasAngelProducts) {
+          console.log("Detected outdated Firestore products. Auto-migrating to authentic Angel products...");
+          try {
+            // Delete legacy products from Firestore
+            for (const doc of snapshot.docs) {
+              await doc.ref.delete();
+            }
+            // Seed new authentic products
+            for (const p of initialProducts) {
+              await adminDb.collection("products").doc(p.id).set(p);
+            }
+            products = [...initialProducts];
+          } catch (migrateErr) {
+            console.warn("Firestore auto-migrate fallback to initialProducts:", migrateErr);
+            products = [...initialProducts];
+          }
+        }
+
         // In-memory text search if provided
         if (options?.searchQuery) {
           const q = options.searchQuery.toLowerCase();
@@ -363,7 +391,24 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     try {
       const doc = await adminDb.collection("site_settings").doc("default").get();
       if (doc.exists) {
-        return { id: "default", ...doc.data() } as SiteSettings;
+        const data = doc.data() as SiteSettings;
+        if (!data.store_name || data.store_name.toLowerCase().includes("sanvi")) {
+          console.log("Detected outdated site settings in Firestore. Auto-updating to Angel clothing store...");
+          try {
+            await adminDb.collection("site_settings").doc("default").set(initialSiteSettings);
+          } catch (e) {
+            console.warn("Could not write initialSiteSettings to Firestore:", e);
+          }
+          return { ...initialSiteSettings };
+        }
+        return { ...data, id: "default" };
+      } else {
+        try {
+          await adminDb.collection("site_settings").doc("default").set(initialSiteSettings);
+        } catch (e) {
+          console.warn("Could not initialize site_settings in Firestore:", e);
+        }
+        return { ...initialSiteSettings };
       }
     } catch (err) {
       console.warn("Firestore getSiteSettings fallback to memory:", err);
