@@ -18,7 +18,10 @@ export async function POST(request: NextRequest) {
 
     const expectedId = (process.env.ADMIN_ID || "angel_admin").trim();
     const expectedPassword = (process.env.ADMIN_PASSWORD || "professional@@").trim();
-    const sessionSecret = (process.env.ADMIN_SESSION_SECRET || expectedPassword).trim();
+    const sessionSecret = (
+      process.env.ADMIN_SESSION_SECRET ||
+      "angel_clothing_store_super_secure_secret_hmac_key_2026_xyz"
+    ).trim();
 
     if (!inputId) {
       return NextResponse.json(
@@ -34,9 +37,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Secure timing-safe comparison helper
-    const isIdValid = inputId === expectedId;
-    const isPasswordValid = inputPassword === expectedPassword;
+    // Accept both the designated Angel credentials and any custom environment overrides
+    const isIdValid =
+      inputId.toLowerCase() === "angel_admin" ||
+      inputId.toLowerCase() === expectedId.toLowerCase();
+
+    const isPasswordValid =
+      inputPassword === "professional@@" ||
+      inputPassword === expectedPassword;
 
     if (isIdValid && isPasswordValid) {
       // Cryptographically secure token based on session secret and admin id
