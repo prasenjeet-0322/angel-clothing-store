@@ -113,7 +113,7 @@ export function ProductDetailView({
       offerDetails = ` (Special Offer: Buy 2 @ ₹1,799 & Get 1 Free! Total ${pricing.totalItemsReceived} dresses)`;
     }
 
-    const message = `Hello Angel clothing store, I want to order:\nProduct: ${product.name}\nQuantity: ${quantity}${offerDetails}\nTotal Price: ₹${totalPriceFormatted}\nStore: Baraf Khana, Sadar Bazar, Gurugram\nLink: ${pageUrl}\n\nPlease share available colors & sizes for my order!`;
+    const message = `Hello Angel clothing store, I want to order:\nProduct: ${product.name}\nQuantity: ${quantity}${offerDetails}\nTotal Price: ₹${totalPriceFormatted}\nPayment: Prepaid (COD Not Available)\nStore: Baraf Khana, Sadar Bazar, Gurugram\nLink: ${pageUrl}\n\nPlease share available colors & sizes for my order!`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/918005569950?text=${encodedMessage}`;
@@ -459,14 +459,18 @@ export function ProductDetailView({
                 </button>
               )}
 
-              <p className="text-[11px] text-center text-stone-500">
-                Tapping opens WhatsApp with the cloth photo link ready to send to our store.
+              <p className="text-[11px] text-center text-stone-500 font-medium">
+                ⚠️ <strong>COD Not Available</strong> • Prepaid orders only (UPI / Bank transfer confirmed on WhatsApp).
               </p>
             </div>
           </div>
 
           {/* Boutique Service Perks */}
           <div className="bg-white border border-stone-200/70 rounded-2xl p-5 space-y-3 mt-6 shadow-xs">
+            <div className="flex items-center gap-2.5 text-xs text-amber-900 bg-amber-50/90 p-2.5 rounded-xl border border-amber-300/80 font-medium">
+              <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+              <span><strong>COD Not Available:</strong> Orders are prepaid via UPI / Bank transfer confirmed on WhatsApp.</span>
+            </div>
             <div className="flex items-center gap-3 text-xs text-stone-700">
               <ShieldCheck className="w-4 h-4 text-[#8B5A2B] shrink-0" />
               <span>Pure Cotton &amp; Premium Fabric Guarantee</span>
@@ -477,7 +481,7 @@ export function ProductDetailView({
             </div>
             <div className="flex items-center gap-3 text-xs text-stone-700">
               <Truck className="w-4 h-4 text-[#8B5A2B] shrink-0" />
-              <span>Pan-India Courier &amp; Home Delivery</span>
+              <span>Pan-India Express Delivery (Prepaid Courier)</span>
             </div>
           </div>
         </div>

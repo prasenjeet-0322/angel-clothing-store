@@ -112,7 +112,7 @@ export function Footer({ settings }: FooterProps) {
               </div>
               <div className="flex items-start gap-2">
                 <span className="font-mono text-[#C5A059] font-bold">03.</span>
-                <span>Tap &quot;Order on WhatsApp&quot; — all sizes &amp; colors discussed with our team.</span>
+                <span>Tap &quot;Order on WhatsApp&quot; — all sizes, colors &amp; prepaid payment confirmed with our team (COD not available).</span>
               </div>
             </div>
           </div>

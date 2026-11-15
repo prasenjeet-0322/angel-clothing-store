@@ -92,7 +92,7 @@ export default async function HomePage() {
               <h4 className="text-xs uppercase tracking-widest font-semibold text-stone-900">
                 Pan-India Delivery
               </h4>
-              <p className="text-[11px] text-stone-500">Safe, insured express courier service</p>
+              <p className="text-[11px] text-stone-500">Fast prepaid courier (COD Not Available)</p>
             </div>
 
             <div className="flex flex-col items-center gap-2 p-2">

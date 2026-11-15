@@ -128,7 +128,7 @@ export function HeroSection({
             </div>
             <div className="flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A880]" />
-              <span>All Sizes Available</span>
+              <span>Prepaid Only (No COD)</span>
             </div>
           </div>
         </div>
@@ -186,7 +186,7 @@ export function HeroSection({
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C5A880]" />
-              <span>All Sizes Available</span>
+              <span>Prepaid Orders (COD Not Available)</span>
             </div>
           </div>
         </div>
