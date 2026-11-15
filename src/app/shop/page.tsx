@@ -6,9 +6,9 @@ import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import { ShopCatalog } from "./ShopCatalog";
 
 export const metadata = {
-  title: "Shop Full Collection | demostore",
+  title: "Shop Full Collection | Angel clothing store",
   description:
-    "Explore our complete catalog of luxury handwoven sarees, bridal lehengas, and designer couture. Direct order on WhatsApp.",
+    "Explore our complete catalog of luxury handwoven sarees, pure cotton suits, and designer ethnic wear. Direct order on WhatsApp.",
 };
 
 export default async function ShopPage() {
@@ -28,7 +28,7 @@ export default async function ShopPage() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-[10px] uppercase tracking-[0.3em] text-[#8B5A2B] font-bold block mb-2">
-            Demo Catalog
+            Angel Catalog
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl text-stone-900">
             Curated Collection

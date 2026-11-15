@@ -1,6 +1,6 @@
-# DEMO FASHION STORE
+# ANGEL CLOTHING STORE
 
-A premium, editorial catalog website for **Demo Fashion Store** built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **Firebase (Firestore + Authentication)**, and **Cloudinary / Firebase Storage**, designed for seamless deployment on **Vercel**.
+A premium, editorial catalog website for **Angel clothing store** built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **Firebase (Firestore + Authentication)**, and **Cloudinary / Firebase Storage**, designed for seamless deployment on **Vercel**.
 
 There is **NO cart** and **NO online payment**. Customers browse products, select size and color options, and tap **"Order on WhatsApp"** to open a pre-filled, formatted order message sent directly to the boutique.
 
@@ -10,27 +10,21 @@ There is **NO cart** and **NO online payment**. Customers browse products, selec
 
 ### 🛍️ Customer Experience
 - **Editorial Homepage**: Luxury hero banner, trust pillars, curated showcase of creations, and brand story.
+- **3-Image Smooth Fade Animation**: Every product displays 3 distinct images that animate slowly one by one in a silky fade flow without blur.
 - **Shop Catalog (`/shop`)**: Complete product catalog with real-time text search and sort (Newest, Price: Low to High, Price: High to Low, Availability).
 - **Product Detail Page (`/product/[slug]`)**:
   - Multi-image gallery with mobile swipe support and thumbnail rail.
   - Interactive Size & Color selector (validates selection before ordering).
   - Quantity selector with dynamic total price computation.
-  - **"Order on WhatsApp" Primary Button**: Automatically opens WhatsApp with the required template:
-    ```
-    Hi Demo Fashion Store, I'd like to order:
-    Product: {name}
-    Size: {size}
-    Color: {color}
-    Qty: {qty}
-    Price: ₹{price}
-    Link: {product page URL}
-    ```
+  - **"Order on WhatsApp" Primary Button**: Automatically opens WhatsApp with formatted order message sent to the boutique.
   - **Sold Out Handling**: Products out of stock display a "Sold Out" badge and disabled order button.
   - **Floating WhatsApp Button**: Persistent on all customer pages for general boutique inquiries.
   - **Rich Open Graph Metadata**: Product links shared on WhatsApp automatically display high-resolution thumbnail cards with title and description.
 
 ### 🛡️ Admin Management Portal (`/admin`)
-- **Master Password Authentication**: Fast single-field login using master password: `demostore123`.
+- **Secure ID & Password Authentication**: Stored securely in environment variables.
+  - **Admin ID**: `angel_admin` (configured via `ADMIN_ID` in `.env.local`)
+  - **Admin Password**: `professional@@` (configured via `ADMIN_PASSWORD` in `.env.local`)
 - **Protected Routes**: Middleware verifies authentication cookies and blocks unauthorized access.
 - **Photos-First Product Upload**:
   - Drag & drop or select multiple photos with instant client-side canvas compression.

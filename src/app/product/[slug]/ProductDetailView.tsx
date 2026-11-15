@@ -132,7 +132,7 @@ export function ProductDetailView({
                     alt={`${product.name} photo ${idx + 1}`}
                     fill
                     unoptimized={img.url.startsWith("data:")}
-                    className="object-cover blur-lg"
+                    className="object-cover transition-opacity duration-300"
                   />
                 </button>
               ))}
@@ -141,15 +141,20 @@ export function ProductDetailView({
 
           {/* Main Active Photo */}
           <div className="relative flex-1 aspect-[3/4] rounded-2xl overflow-hidden bg-stone-100 border border-stone-200 shadow-sm group">
-            <Image
-              src={images[activeImageIndex].url}
-              alt={product.name}
-              fill
-              priority
-              unoptimized={images[activeImageIndex].url.startsWith("data:")}
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover blur-lg"
-            />
+            {images.map((img, idx) => (
+              <Image
+                key={img.url + idx}
+                src={img.url}
+                alt={`${product.name} view ${idx + 1}`}
+                fill
+                priority={idx === 0}
+                unoptimized={img.url.startsWith("data:")}
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className={`object-cover transition-opacity duration-700 ease-in-out absolute inset-0 ${
+                  activeImageIndex === idx ? "opacity-100 z-1" : "opacity-0 z-0 pointer-events-none"
+                }`}
+              />
+            ))}
 
             {/* In-Stock or Sold-out Badge */}
             <div className="absolute top-4 left-4 z-10">

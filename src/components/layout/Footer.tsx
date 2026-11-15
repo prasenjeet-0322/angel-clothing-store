@@ -32,13 +32,12 @@ export function Footer({ settings }: FooterProps) {
           {/* Brand Info */}
           <div className="space-y-4 lg:col-span-1">
             <div className="flex items-center gap-3">
-
-              <span className="font-serif text-2xl tracking-[0.2em] font-semibold text-red-500">
-                demostore
+              <span className="font-serif text-2xl tracking-[0.12em] font-semibold text-white">
+                {settings.store_name || "Angel clothing store"}
               </span>
             </div>
             <p className="text-xs text-stone-400 leading-relaxed">
-              demostore brings you everyday elegance with pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available.
+              {settings.store_name || "Angel clothing store"} brings you everyday elegance with pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available.
             </p>
 
             {/* Social Icons */}
@@ -121,7 +120,7 @@ export function Footer({ settings }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
-          <p>© {new Date().getFullYear()} {settings.store_name || "demostore"}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {settings.store_name || "Angel clothing store"}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link
               href="/admin/login"

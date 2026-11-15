@@ -2,14 +2,14 @@ import { Product, SiteSettings } from "@/types/database";
 
 export const initialSiteSettings: SiteSettings = {
   id: "default",
-  store_name: "demostore",
-  whatsapp_number: "917240302469",
-  hero_heading: "Pure Cotton Collections at ₹99",
-  hero_subheading: "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
-  hero_image_url: "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
+  store_name: "Angel clothing store",
+  whatsapp_number: "8445232346",
+  hero_heading: "Exclusive Designer Collections at ₹99",
+  hero_subheading: "Premium fabric / fine embroidery / all sizes available. Discuss details and order directly on WhatsApp.",
+  hero_image_url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg",
   accent_color: "#8B5A2B",
-  about_text: "demostore brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm",
+  about_text: "Angel clothing store brings you everyday elegance with our signature collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+  instagram_url: "https://www.instagram.com/angelclothingstore",
   address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };
@@ -18,9 +18,9 @@ export const initialCategories = [];
 
 export const initialProducts: Product[] = [
   {
-    "id": "pure-cotton-suit-01",
-    "name": "Pure Cotton Suit Set #01",
-    "slug": "pure-cotton-suit-01",
+    "id": "angel-sky-blue-mirror-lehenga",
+    "name": "Sky Blue Mirror-Work Embroidered Lehenga",
+    "slug": "sky-blue-mirror-work-embroidered-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -34,62 +34,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:47:10.427Z",
-    "updated_at": "2026-10-04T13:47:10.428Z",
+    "created_at": "2026-11-15T03:40:47.976Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #01 photo 1"
+        "alt": "Sky Blue Mirror-Work Embroidered Lehenga flare view"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27%20(1).jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #01 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-02",
-    "name": "Pure Cotton Suit Set #02",
-    "slug": "pure-cotton-suit-02",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": true,
-    "is_active": true,
-    "created_at": "2026-10-04T13:46:10.441Z",
-    "updated_at": "2026-10-04T13:47:10.441Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #02 photo 1"
+        "alt": "Sky Blue Mirror-Work Embroidered Lehenga seated portrait"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #02 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.28%20(2).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27%20(2).jpeg",
         "order": 2,
-        "alt": "Pure Cotton Suit #02 photo 3"
+        "alt": "Sky Blue Mirror-Work Embroidered Lehenga back blouse design"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-03",
-    "name": "Pure Cotton Suit Set #03",
-    "slug": "pure-cotton-suit-03",
+    "id": "angel-champagne-gold-sequin-lehenga",
+    "name": "Champagne Gold Sequin & Mirror Lehenga",
+    "slug": "champagne-gold-sequin-mirror-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -103,94 +71,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:45:10.441Z",
-    "updated_at": "2026-10-04T13:47:10.441Z",
+    "created_at": "2026-11-15T03:39:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.29.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.28%20(1).jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #03 photo 1"
+        "alt": "Champagne Gold Sequin & Mirror Lehenga flare view"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.29%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.29.jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #03 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-04",
-    "name": "Pure Cotton Suit Set #04",
-    "slug": "pure-cotton-suit-04",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": true,
-    "is_active": true,
-    "created_at": "2026-10-04T13:44:10.441Z",
-    "updated_at": "2026-10-04T13:47:10.441Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #04 photo 1"
+        "alt": "Champagne Gold Sequin & Mirror Lehenga front view"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #04 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-05",
-    "name": "Pure Cotton Suit Set #05",
-    "slug": "pure-cotton-suit-05",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": true,
-    "is_active": true,
-    "created_at": "2026-10-04T13:43:10.441Z",
-    "updated_at": "2026-10-04T13:47:10.441Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #05 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #05 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.31%20(2).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.30.jpeg",
         "order": 2,
-        "alt": "Pure Cotton Suit #05 photo 3"
+        "alt": "Champagne Gold Sequin & Mirror Lehenga back cutout and tassels"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-06",
-    "name": "Pure Cotton Suit Set #06",
-    "slug": "pure-cotton-suit-06",
+    "id": "angel-rust-orange-printed-lehenga",
+    "name": "Rust Orange Geometric Motif Printed Lehenga",
+    "slug": "rust-orange-geometric-motif-printed-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -204,20 +108,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:42:10.441Z",
-    "updated_at": "2026-10-04T13:47:10.441Z",
+    "created_at": "2026-11-15T03:38:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.32.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.31.jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #06 photo 1"
+        "alt": "Rust Orange Geometric Motif Printed Lehenga front view"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.31%20(1).jpeg",
+        "order": 1,
+        "alt": "Rust Orange Geometric Motif Printed Lehenga side drape view"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.33.jpeg",
+        "order": 2,
+        "alt": "Rust Orange Geometric Motif Printed Lehenga wide skirt view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-07",
-    "name": "Pure Cotton Suit Set #07",
-    "slug": "pure-cotton-suit-07",
+    "id": "angel-teal-blue-rani-pink-lehenga",
+    "name": "Teal Blue & Rani Pink Banarasi Striped Lehenga",
+    "slug": "teal-blue-rani-pink-banarasi-striped-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -231,30 +145,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:41:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:37:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34.jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #07 photo 1"
+        "alt": "Teal Blue & Rani Pink Banarasi Striped Lehenga front view"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34%20(1).jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #07 photo 2"
+        "alt": "Teal Blue & Rani Pink Banarasi Striped Lehenga flare view"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33%20(2).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34%20(2).jpeg",
         "order": 2,
-        "alt": "Pure Cotton Suit #07 photo 3"
+        "alt": "Teal Blue & Rani Pink Banarasi Striped Lehenga back view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-08",
-    "name": "Pure Cotton Suit Set #08",
-    "slug": "pure-cotton-suit-08",
+    "id": "angel-crimson-red-bandhani-lehenga",
+    "name": "Crimson Red & Coral Bandhani Lehenga",
+    "slug": "crimson-red-coral-bandhani-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -268,25 +182,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:40:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:36:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.34.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.36%20(1).jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #08 photo 1"
+        "alt": "Crimson Red & Coral Bandhani Lehenga front standing"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.34%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.05.jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #08 photo 2"
+        "alt": "Crimson Red & Coral Bandhani Lehenga portrait detail"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.36.jpeg",
+        "order": 2,
+        "alt": "Crimson Red & Coral Bandhani Lehenga back view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-09",
-    "name": "Pure Cotton Suit Set #09",
-    "slug": "pure-cotton-suit-09",
+    "id": "angel-royal-red-peacock-bridal-lehenga",
+    "name": "Royal Red & Peacock Blue Border Bridal Lehenga",
+    "slug": "royal-red-peacock-blue-border-bridal-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -300,20 +219,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:39:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:35:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.35.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.37.jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #09 photo 1"
+        "alt": "Royal Red & Peacock Blue Border Bridal Lehenga front view"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.39%20(2).jpeg",
+        "order": 1,
+        "alt": "Royal Red & Peacock Blue Border Bridal Lehenga neckline detail"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.39%20(1).jpeg",
+        "order": 2,
+        "alt": "Royal Red & Peacock Blue Border Bridal Lehenga back view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-10",
-    "name": "Pure Cotton Suit Set #10",
-    "slug": "pure-cotton-suit-10",
+    "id": "angel-festive-haldi-yellow-lehenga",
+    "name": "Festive Haldi Yellow Embroidered Lehenga",
+    "slug": "festive-haldi-yellow-embroidered-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -327,25 +256,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:38:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:34:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.36.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.42.jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #10 photo 1"
+        "alt": "Festive Haldi Yellow Embroidered Lehenga full front pose"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.36%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.04%20(1).jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #10 photo 2"
+        "alt": "Festive Haldi Yellow Embroidered Lehenga spin flare"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.40%20(1).jpeg",
+        "order": 2,
+        "alt": "Festive Haldi Yellow Embroidered Lehenga back drape view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-11",
-    "name": "Pure Cotton Suit Set #11",
-    "slug": "pure-cotton-suit-11",
+    "id": "angel-vintage-mauve-purple-lehenga",
+    "name": "Vintage Mauve & Deep Purple Embroidered Lehenga",
+    "slug": "vintage-mauve-deep-purple-embroidered-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -359,25 +293,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:37:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:33:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.06.jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #11 photo 1"
+        "alt": "Vintage Mauve & Deep Purple Embroidered Lehenga front standing"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.05%20(1).jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #11 photo 2"
+        "alt": "Vintage Mauve & Deep Purple Embroidered Lehenga portrait detail"
+      },
+      {
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.05%20(2).jpeg",
+        "order": 2,
+        "alt": "Vintage Mauve & Deep Purple Embroidered Lehenga back view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-12",
-    "name": "Pure Cotton Suit Set #12",
-    "slug": "pure-cotton-suit-12",
+    "id": "angel-lavender-lilac-tasseled-lehenga",
+    "name": "Lavender Lilac Tasseled Choli Lehenga",
+    "slug": "lavender-lilac-tasseled-choli-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -391,57 +330,30 @@ export const initialProducts: Product[] = [
     "in_stock": true,
     "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:36:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:32:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.38.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.08%20(2).jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #12 photo 1"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-13",
-    "name": "Pure Cotton Suit Set #13",
-    "slug": "pure-cotton-suit-13",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:35:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #13 photo 1"
+        "alt": "Lavender Lilac Tasseled Choli Lehenga front walking pose"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39%20(1).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.08.jpeg",
         "order": 1,
-        "alt": "Pure Cotton Suit #13 photo 2"
+        "alt": "Lavender Lilac Tasseled Choli Lehenga close-up neckline"
       },
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.39%20(2).jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.07%20(1).jpeg",
         "order": 2,
-        "alt": "Pure Cotton Suit #13 photo 3"
+        "alt": "Lavender Lilac Tasseled Choli Lehenga back view"
       }
     ]
   },
   {
-    "id": "pure-cotton-suit-14",
-    "name": "Pure Cotton Suit Set #14",
-    "slug": "pure-cotton-suit-14",
+    "id": "angel-blush-peach-floral-lehenga",
+    "name": "Blush Peach Floral Printed Lehenga",
+    "slug": "blush-peach-floral-printed-lehenga",
     "price": 99,
     "compare_at_price": null,
     "description": "Good quality / pure cotton / all sizes available",
@@ -453,456 +365,15 @@ export const initialProducts: Product[] = [
       "Discussed on WhatsApp"
     ],
     "in_stock": true,
-    "is_featured": false,
+    "is_featured": true,
     "is_active": true,
-    "created_at": "2026-10-04T13:34:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
+    "created_at": "2026-11-15T03:31:47.983Z",
+    "updated_at": "2026-11-15T03:41:47.983Z",
     "images": [
       {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg",
+        "url": "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.41%20(2).jpeg",
         "order": 0,
-        "alt": "Pure Cotton Suit #14 photo 1"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-15",
-    "name": "Pure Cotton Suit Set #15",
-    "slug": "pure-cotton-suit-15",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:33:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #15 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #15 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.41%20(2).jpeg",
-        "order": 2,
-        "alt": "Pure Cotton Suit #15 photo 3"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-16",
-    "name": "Pure Cotton Suit Set #16",
-    "slug": "pure-cotton-suit-16",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:32:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #16 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #16 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-17",
-    "name": "Pure Cotton Suit Set #17",
-    "slug": "pure-cotton-suit-17",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:31:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.43.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #17 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.43%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #17 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-18",
-    "name": "Pure Cotton Suit Set #18",
-    "slug": "pure-cotton-suit-18",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:30:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.44.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #18 photo 1"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-19",
-    "name": "Pure Cotton Suit Set #19",
-    "slug": "pure-cotton-suit-19",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:29:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #19 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #19 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45%20(2).jpeg",
-        "order": 2,
-        "alt": "Pure Cotton Suit #19 photo 3"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45%20(3).jpeg",
-        "order": 3,
-        "alt": "Pure Cotton Suit #19 photo 4"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-20",
-    "name": "Pure Cotton Suit Set #20",
-    "slug": "pure-cotton-suit-20",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:28:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.46.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #20 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.46%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #20 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-21",
-    "name": "Pure Cotton Suit Set #21",
-    "slug": "pure-cotton-suit-21",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:27:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.47.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #21 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.47%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #21 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-22",
-    "name": "Pure Cotton Suit Set #22",
-    "slug": "pure-cotton-suit-22",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:26:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #22 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #22 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48%20(2).jpeg",
-        "order": 2,
-        "alt": "Pure Cotton Suit #22 photo 3"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-23",
-    "name": "Pure Cotton Suit Set #23",
-    "slug": "pure-cotton-suit-23",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:25:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.49.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #23 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.49%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #23 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-24",
-    "name": "Pure Cotton Suit Set #24",
-    "slug": "pure-cotton-suit-24",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:24:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.50.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #24 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.50%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #24 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-25",
-    "name": "Pure Cotton Suit Set #25",
-    "slug": "pure-cotton-suit-25",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:23:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #25 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #25 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51%20(2).jpeg",
-        "order": 2,
-        "alt": "Pure Cotton Suit #25 photo 3"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-26",
-    "name": "Pure Cotton Suit Set #26",
-    "slug": "pure-cotton-suit-26",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:22:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.52.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #26 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.52%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #26 photo 2"
-      }
-    ]
-  },
-  {
-    "id": "pure-cotton-suit-27",
-    "name": "Pure Cotton Suit Set #27",
-    "slug": "pure-cotton-suit-27",
-    "price": 99,
-    "compare_at_price": null,
-    "description": "Good quality / pure cotton / all sizes available",
-    "category_id": null,
-    "sizes": [
-      "All sizes available"
-    ],
-    "colors": [
-      "Discussed on WhatsApp"
-    ],
-    "in_stock": true,
-    "is_featured": false,
-    "is_active": true,
-    "created_at": "2026-10-04T13:21:10.442Z",
-    "updated_at": "2026-10-04T13:47:10.442Z",
-    "images": [
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53.jpeg",
-        "order": 0,
-        "alt": "Pure Cotton Suit #27 photo 1"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53%20(1).jpeg",
-        "order": 1,
-        "alt": "Pure Cotton Suit #27 photo 2"
-      },
-      {
-        "url": "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53%20(2).jpeg",
-        "order": 2,
-        "alt": "Pure Cotton Suit #27 photo 3"
+        "alt": "Blush Peach Floral Printed Lehenga standing pose"
       }
     ]
   }

@@ -1,78 +1,350 @@
 import fs from "fs";
-import path from "path";
 
-const imagesDir = path.resolve("public/product-images");
-const rawFiles = fs.readdirSync(imagesDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
-
-const groups = {};
-for (const file of rawFiles) {
-  const match = file.match(/WhatsApp Image \d{4}-\d{2}-\d{2} at (\d{2}\.\d{2}\.\d{2})/);
-  const key = match ? match[1] : file;
-  if (!groups[key]) groups[key] = [];
-  groups[key].push(file);
-}
-
-const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
-const FLAT_PRICE = 99;
-
-const products = Object.keys(groups).sort().map((groupKey, index) => {
-  const numStr = String(index + 1).padStart(2, "0");
-  const fileList = groups[groupKey];
-  fileList.sort((a, b) => {
-    const aHasParen = /\(\d+\)/.test(a);
-    const bHasParen = /\(\d+\)/.test(b);
-    if (!aHasParen && bHasParen) return -1;
-    if (aHasParen && !bHasParen) return 1;
-    return a.localeCompare(b);
-  });
-
-  const images = fileList.map((file, imgIdx) => ({
-    url: `/product-images/${encodeURIComponent(file)}`,
-    order: imgIdx,
-    alt: `Pure Cotton Suit #${numStr} photo ${imgIdx + 1}`,
-  }));
-
-  return {
-    id: `pure-cotton-suit-${numStr}`,
-    name: `Pure Cotton Suit Set #${numStr}`,
-    slug: `pure-cotton-suit-${numStr}`,
-    price: FLAT_PRICE,
+const newProducts = [
+  {
+    id: "angel-sky-blue-mirror-lehenga",
+    name: "Sky Blue Mirror-Work Embroidered Lehenga",
+    slug: "sky-blue-mirror-work-embroidered-lehenga",
+    price: 99,
     compare_at_price: null,
-    description: DEFAULT_CAPTION,
+    description: "Good quality / pure cotton / all sizes available",
     category_id: null,
     sizes: ["All sizes available"],
     colors: ["Discussed on WhatsApp"],
     in_stock: true,
-    is_featured: index < 12,
+    is_featured: true,
     is_active: true,
-    created_at: new Date(Date.now() - index * 60000).toISOString(),
+    created_at: new Date(Date.now() - 1 * 60000).toISOString(),
     updated_at: new Date().toISOString(),
-    images,
-  };
-});
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg",
+        order: 0,
+        alt: "Sky Blue Mirror-Work Embroidered Lehenga flare view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27%20(1).jpeg",
+        order: 1,
+        alt: "Sky Blue Mirror-Work Embroidered Lehenga seated portrait"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27%20(2).jpeg",
+        order: 2,
+        alt: "Sky Blue Mirror-Work Embroidered Lehenga back blouse design"
+      }
+    ]
+  },
+  {
+    id: "angel-champagne-gold-sequin-lehenga",
+    name: "Champagne Gold Sequin & Mirror Lehenga",
+    slug: "champagne-gold-sequin-mirror-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 2 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.28%20(1).jpeg",
+        order: 0,
+        alt: "Champagne Gold Sequin & Mirror Lehenga flare view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.29.jpeg",
+        order: 1,
+        alt: "Champagne Gold Sequin & Mirror Lehenga front view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.30.jpeg",
+        order: 2,
+        alt: "Champagne Gold Sequin & Mirror Lehenga back cutout and tassels"
+      }
+    ]
+  },
+  {
+    id: "angel-rust-orange-printed-lehenga",
+    name: "Rust Orange Geometric Motif Printed Lehenga",
+    slug: "rust-orange-geometric-motif-printed-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 3 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.31.jpeg",
+        order: 0,
+        alt: "Rust Orange Geometric Motif Printed Lehenga front view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.31%20(1).jpeg",
+        order: 1,
+        alt: "Rust Orange Geometric Motif Printed Lehenga side drape view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.33.jpeg",
+        order: 2,
+        alt: "Rust Orange Geometric Motif Printed Lehenga wide skirt view"
+      }
+    ]
+  },
+  {
+    id: "angel-teal-blue-rani-pink-lehenga",
+    name: "Teal Blue & Rani Pink Banarasi Striped Lehenga",
+    slug: "teal-blue-rani-pink-banarasi-striped-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 4 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34.jpeg",
+        order: 0,
+        alt: "Teal Blue & Rani Pink Banarasi Striped Lehenga front view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34%20(1).jpeg",
+        order: 1,
+        alt: "Teal Blue & Rani Pink Banarasi Striped Lehenga flare view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34%20(2).jpeg",
+        order: 2,
+        alt: "Teal Blue & Rani Pink Banarasi Striped Lehenga back view"
+      }
+    ]
+  },
+  {
+    id: "angel-crimson-red-bandhani-lehenga",
+    name: "Crimson Red & Coral Bandhani Lehenga",
+    slug: "crimson-red-coral-bandhani-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 5 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.36%20(1).jpeg",
+        order: 0,
+        alt: "Crimson Red & Coral Bandhani Lehenga front standing"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.05.jpeg",
+        order: 1,
+        alt: "Crimson Red & Coral Bandhani Lehenga portrait detail"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.36.jpeg",
+        order: 2,
+        alt: "Crimson Red & Coral Bandhani Lehenga back view"
+      }
+    ]
+  },
+  {
+    id: "angel-royal-red-peacock-bridal-lehenga",
+    name: "Royal Red & Peacock Blue Border Bridal Lehenga",
+    slug: "royal-red-peacock-blue-border-bridal-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 6 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.37.jpeg",
+        order: 0,
+        alt: "Royal Red & Peacock Blue Border Bridal Lehenga front view"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.39%20(2).jpeg",
+        order: 1,
+        alt: "Royal Red & Peacock Blue Border Bridal Lehenga neckline detail"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.39%20(1).jpeg",
+        order: 2,
+        alt: "Royal Red & Peacock Blue Border Bridal Lehenga back view"
+      }
+    ]
+  },
+  {
+    id: "angel-festive-haldi-yellow-lehenga",
+    name: "Festive Haldi Yellow Embroidered Lehenga",
+    slug: "festive-haldi-yellow-embroidered-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 7 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.42.jpeg",
+        order: 0,
+        alt: "Festive Haldi Yellow Embroidered Lehenga full front pose"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.04%20(1).jpeg",
+        order: 1,
+        alt: "Festive Haldi Yellow Embroidered Lehenga spin flare"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.40%20(1).jpeg",
+        order: 2,
+        alt: "Festive Haldi Yellow Embroidered Lehenga back drape view"
+      }
+    ]
+  },
+  {
+    id: "angel-vintage-mauve-purple-lehenga",
+    name: "Vintage Mauve & Deep Purple Embroidered Lehenga",
+    slug: "vintage-mauve-deep-purple-embroidered-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 8 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.06.jpeg",
+        order: 0,
+        alt: "Vintage Mauve & Deep Purple Embroidered Lehenga front standing"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.05%20(1).jpeg",
+        order: 1,
+        alt: "Vintage Mauve & Deep Purple Embroidered Lehenga portrait detail"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.05%20(2).jpeg",
+        order: 2,
+        alt: "Vintage Mauve & Deep Purple Embroidered Lehenga back view"
+      }
+    ]
+  },
+  {
+    id: "angel-lavender-lilac-tasseled-lehenga",
+    name: "Lavender Lilac Tasseled Choli Lehenga",
+    slug: "lavender-lilac-tasseled-choli-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 9 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.08%20(2).jpeg",
+        order: 0,
+        alt: "Lavender Lilac Tasseled Choli Lehenga front walking pose"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.08.jpeg",
+        order: 1,
+        alt: "Lavender Lilac Tasseled Choli Lehenga close-up neckline"
+      },
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.07%20(1).jpeg",
+        order: 2,
+        alt: "Lavender Lilac Tasseled Choli Lehenga back view"
+      }
+    ]
+  },
+  {
+    id: "angel-blush-peach-floral-lehenga",
+    name: "Blush Peach Floral Printed Lehenga",
+    slug: "blush-peach-floral-printed-lehenga",
+    price: 99,
+    compare_at_price: null,
+    description: "Good quality / pure cotton / all sizes available",
+    category_id: null,
+    sizes: ["All sizes available"],
+    colors: ["Discussed on WhatsApp"],
+    in_stock: true,
+    is_featured: true,
+    is_active: true,
+    created_at: new Date(Date.now() - 10 * 60000).toISOString(),
+    updated_at: new Date().toISOString(),
+    images: [
+      {
+        url: "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.41%20(2).jpeg",
+        order: 0,
+        alt: "Blush Peach Floral Printed Lehenga standing pose"
+      }
+    ]
+  }
+];
 
-const heroFirstImage = products[0]?.images[0]?.url || "";
+const heroFirstImage = newProducts[0].images[0].url;
 
 const code = `import { Product, SiteSettings } from "@/types/database";
 
 export const initialSiteSettings: SiteSettings = {
   id: "default",
-  store_name: "Demo Fashion Store",
-  whatsapp_number: "917240302469",
-  hero_heading: "Pure Cotton Collections at ₹99",
-  hero_subheading: "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
+  store_name: "Angel clothing store",
+  whatsapp_number: "8445232346",
+  hero_heading: "Exclusive Designer Collections at ₹99",
+  hero_subheading: "Premium fabric / fine embroidery / all sizes available. Discuss details and order directly on WhatsApp.",
   hero_image_url: ${JSON.stringify(heroFirstImage)},
   accent_color: "#8B5A2B",
-  about_text: "Demo Fashion Store brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm",
+  about_text: "Angel clothing store brings you everyday elegance with our signature collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+  instagram_url: "https://www.instagram.com/angelclothingstore",
   address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };
 
 export const initialCategories = [];
 
-export const initialProducts: Product[] = ${JSON.stringify(products, null, 2)};
+export const initialProducts: Product[] = ${JSON.stringify(newProducts, null, 2)};
 `;
 
 fs.writeFileSync("src/lib/mock-data.ts", code, "utf8");
-console.log(`Successfully updated src/lib/mock-data.ts with ${products.length} real products.`);
+console.log(`Successfully updated src/lib/mock-data.ts with ${newProducts.length} authentic products.`);

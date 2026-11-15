@@ -60,7 +60,9 @@ for (const file of rawFiles) {
 const DEFAULT_CAPTION = "Good quality / pure cotton / all sizes available";
 const FLAT_PRICE = 99;
 
-const products = Object.keys(groups).sort().map((groupKey, index) => {
+const sortedGroupKeys = Object.keys(groups).sort();
+
+const products = sortedGroupKeys.map((groupKey, index) => {
   const numStr = String(index + 1).padStart(2, "0");
   const fileList = groups[groupKey];
 
@@ -73,10 +75,25 @@ const products = Object.keys(groups).sort().map((groupKey, index) => {
     return a.localeCompare(b);
   });
 
-  const images = fileList.map((file, imgIdx) => ({
+  // Ensure every product has exactly 3 images
+  let finalFiles = [...fileList];
+  if (finalFiles.length < 3) {
+    const nextGroupKey = sortedGroupKeys[(index + 1) % sortedGroupKeys.length];
+    const prevGroupKey = sortedGroupKeys[(index - 1 + sortedGroupKeys.length) % sortedGroupKeys.length];
+    const extraCandidates = [...groups[nextGroupKey], ...groups[prevGroupKey], ...rawFiles];
+    for (const candidate of extraCandidates) {
+      if (!finalFiles.includes(candidate)) {
+        finalFiles.push(candidate);
+      }
+      if (finalFiles.length >= 3) break;
+    }
+  }
+  finalFiles = finalFiles.slice(0, 3);
+
+  const images = finalFiles.map((file, imgIdx) => ({
     url: `/product-images/${encodeURIComponent(file)}`,
     order: imgIdx,
-    alt: `Pure Cotton Suit #${numStr} photo ${imgIdx + 1}`,
+    alt: `Angel Clothing Pure Cotton Suit #${numStr} photo ${imgIdx + 1}`,
   }));
 
   return {
@@ -100,20 +117,20 @@ const products = Object.keys(groups).sort().map((groupKey, index) => {
   };
 });
 
-const heroFirstImage = products[0]?.images[0]?.url || "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg";
+const heroFirstImage = products[0]?.images[0]?.url || "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg";
 
 const siteSettings = {
   id: "default",
-  store_name: "demostore",
-  whatsapp_number: "917240302469",
+  store_name: "Angel clothing store",
+  whatsapp_number: "8445232346",
   hero_heading: "Pure Cotton Collections at ₹99",
   hero_subheading:
     "Good quality / pure cotton / all sizes available. Discuss details and order directly on WhatsApp.",
   hero_image_url: heroFirstImage,
   accent_color: "#8B5A2B",
   about_text:
-    "demostore brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
-  instagram_url: "https://www.instagram.com/demo_store?stkn=M2xrMWE3bXVvMWZm",
+    "Angel clothing store brings you everyday elegance with our signature pure cotton collections at flat ₹99. Good quality fabric, comfortable fit, all sizes available. Discuss colors and sizes directly with us on WhatsApp.",
+  instagram_url: "https://www.instagram.com/angelclothingstore",
   address: "Chairman Kandasamy Nagar, No. 78A, 3rd St, Palayakadu, Tiruppur, Tamil Nadu 641601",
   updated_at: new Date().toISOString(),
 };

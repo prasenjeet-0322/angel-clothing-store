@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
@@ -12,16 +14,38 @@ interface ProductCardProps {
 
 export function ProductCard({
   product,
-  whatsappNumber = "917240302469",
-  storeName = "demostore",
+  whatsappNumber = "8445232346",
+  storeName = "Angel clothing store",
 }: ProductCardProps) {
-  const primaryImage =
+  // Use only the actual real images belonging to this product — strictly no extra placeholders
+  const displayImages =
     product.images && product.images.length > 0
-      ? product.images[0].url
-      : "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.27.jpeg";
+      ? product.images.map((img) => img.url)
+      : ["/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg"];
 
-  const secondaryImage =
-    product.images && product.images.length > 1 ? product.images[1].url : null;
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Animate images slowly one by one in a gentle smooth fade flow
+  useEffect(() => {
+    if (displayImages.length <= 1) return;
+
+    // Slight stagger based on product id so cards don't all flip at the exact same millisecond
+    const rawIdNum = parseInt(product.id.replace(/\D/g, "") || "0", 10);
+    const initialDelay = (rawIdNum % 4) * 700;
+
+    let intervalId: NodeJS.Timeout;
+    const timeoutId = setTimeout(() => {
+      intervalId = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % displayImages.length);
+      }, 3500); // 3.5s gentle slow fade interval
+    }, initialDelay);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [displayImages.length, product.id]);
 
   const hasDiscount =
     product.compare_at_price && product.compare_at_price > product.price;
@@ -34,34 +58,33 @@ export function ProductCard({
     : 0;
 
   return (
-    <div className="group flex flex-col bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/70 hover:border-stone-300 transition-all duration-300 hover:shadow-md hover:shadow-stone-200/40">
-      {/* Product Image Container */}
+    <div
+      className="group flex flex-col bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/70 hover:border-stone-300 transition-all duration-300 hover:shadow-md hover:shadow-stone-200/40"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Product Image Container with Slow Fade Flow */}
       <Link
         href={`/product/${product.slug}`}
         className="relative aspect-[3/4] overflow-hidden bg-stone-100 block"
       >
-        <Image
-          src={primaryImage}
-          alt={product.name}
-          fill
-          unoptimized={primaryImage.startsWith("data:")}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 blur-lg ${
-            secondaryImage ? "group-hover:opacity-0 transition-opacity duration-500" : ""
-          }`}
-        />
-
-        {/* Secondary image on hover if available */}
-        {secondaryImage && (
-          <Image
-            src={secondaryImage}
-            alt={`${product.name} alternate view`}
-            fill
-            unoptimized={secondaryImage.startsWith("data:")}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105 blur-lg"
-          />
-        )}
+        {displayImages.map((imageUrl, idx) => {
+          const isActive = idx === currentIndex;
+          return (
+            <Image
+              key={`${imageUrl}-${idx}`}
+              src={imageUrl}
+              alt={`${product.name} view ${idx + 1}`}
+              fill
+              unoptimized={imageUrl.startsWith("data:")}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              priority={idx === 0}
+              className={`object-cover transition-all duration-1000 ease-in-out absolute inset-0 group-hover:scale-105 ${
+                isActive ? "opacity-100 z-1" : "opacity-0 z-0 pointer-events-none"
+              }`}
+            />
+          );
+        })}
 
         {/* Badges Overlay */}
         <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-col gap-1 z-10">
@@ -77,10 +100,19 @@ export function ProductCard({
           )}
         </div>
 
-        {/* Multiple photos indicator */}
-        {product.images && product.images.length > 1 && (
-          <div className="absolute bottom-2 right-2 z-10 px-1.5 py-0.5 rounded-md bg-stone-900/70 backdrop-blur-sm text-white text-[9px] font-mono leading-none">
-            +{product.images.length - 1} photos
+        {/* Dots indicator strictly matching the actual count of images (only shown if > 1) */}
+        {displayImages.length > 1 && (
+          <div className="absolute bottom-2 inset-x-0 z-10 flex items-center justify-center gap-1.5 pointer-events-none">
+            {displayImages.map((_, idx) => (
+              <span
+                key={idx}
+                className={`h-1 rounded-full transition-all duration-500 shadow-sm ${
+                  currentIndex === idx
+                    ? "w-4 bg-white"
+                    : "w-1 bg-white/50"
+                }`}
+              />
+            ))}
           </div>
         )}
       </Link>

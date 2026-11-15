@@ -19,20 +19,21 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://demo-fashion-store.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://angel-clothing-store.vercel.app"
   ),
   title: {
-    default: "demostore | Curated Luxury Ethnic Wear",
-    template: "%s | demostore",
+    default: "Angel clothing store | Curated Luxury Ethnic Wear",
+    template: "%s | Angel clothing store",
   },
   description:
-    "Discover handcrafted sarees, bridal lehengas, and designer couture. Exclusive artisanal Indian fashion with direct WhatsApp ordering.",
+    "Angel clothing store - Discover handcrafted sarees, suits, and designer ethnic wear. Exclusive artisanal Indian fashion with direct WhatsApp ordering.",
   keywords: [
-    "demostore clothing",
+    "Angel clothing store",
+    "angel clothing",
     "designer sarees",
     "bridal lehenga",
     "ethnic wear",
-    "anarkali suit",
+    "pure cotton suits",
     "luxury fashion",
   ],
   icons: {
@@ -44,9 +45,9 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "demostore | Curated Luxury Ethnic Wear",
-    description: "Discover handcrafted sarees, bridal lehengas, and designer couture.",
-    siteName: "demostore",
+    title: "Angel clothing store | Curated Luxury Ethnic Wear",
+    description: "Angel clothing store - Handcrafted sarees, pure cotton suits, and luxury couture.",
+    siteName: "Angel clothing store",
     locale: "en_IN",
     type: "website",
     images: [
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 512,
         height: 512,
-        alt: "demostore Logo",
+        alt: "Angel clothing store Logo",
       },
     ],
   },

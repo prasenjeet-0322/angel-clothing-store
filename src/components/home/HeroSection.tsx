@@ -211,7 +211,7 @@ export function HeroSection({
                   alt={`${storeName} pure cotton collection item`}
                   fill
                   sizes="(max-width: 1024px) 192px, 225px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105 blur-lg"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                   priority={idx < 7}
                 />
 

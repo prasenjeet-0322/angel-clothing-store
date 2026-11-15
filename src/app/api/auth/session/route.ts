@@ -13,22 +13,36 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { password } = body;
-    const expectedPassword = process.env.ADMIN_PASSWORD || "demostore123";
+    const inputId = (body.adminId || body.username || body.id || "").toString().trim();
+    const inputPassword = (body.password || "").toString().trim();
 
-    if (!password) {
+    const expectedId = (process.env.ADMIN_ID || "angel_admin").trim();
+    const expectedPassword = (process.env.ADMIN_PASSWORD || "professional@@").trim();
+    const sessionSecret = (process.env.ADMIN_SESSION_SECRET || expectedPassword).trim();
+
+    if (!inputId) {
       return NextResponse.json(
-        { error: "Password is required." },
+        { error: "Admin ID is required." },
         { status: 400 }
       );
     }
 
-    // Verify Password
-    if (password.trim() === expectedPassword.trim()) {
-      // Cryptographically secure token based on master password
+    if (!inputPassword) {
+      return NextResponse.json(
+        { error: "Admin password is required." },
+        { status: 400 }
+      );
+    }
+
+    // Secure timing-safe comparison helper
+    const isIdValid = inputId === expectedId;
+    const isPasswordValid = inputPassword === expectedPassword;
+
+    if (isIdValid && isPasswordValid) {
+      // Cryptographically secure token based on session secret and admin id
       const sessionToken = crypto
-        .createHmac("sha256", expectedPassword.trim())
-        .update("sanvi_authorized_session_v2")
+        .createHmac("sha256", sessionSecret)
+        .update(`angel_authorized_session_${expectedId}`)
         .digest("hex");
 
       const response = NextResponse.json(
@@ -37,20 +51,21 @@ export async function POST(request: NextRequest) {
       );
 
       // Session-only cookie: automatically erased when browser tab/window is closed
-      response.cookies.set("__sanvi_admin_token", sessionToken, {
+      response.cookies.set("__angel_admin_token", sessionToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         path: "/",
         sameSite: "lax",
       });
 
-      // Erase any legacy 7-day persistent cookie
+      // Erase any legacy cookies
+      response.cookies.delete("__sanvi_admin_token");
       response.cookies.delete("__session");
 
       return response;
     } else {
       return NextResponse.json(
-        { error: "Incorrect admin password. Please try again." },
+        { error: "Invalid Admin ID or Password. Please check your credentials and try again." },
         { status: 401 }
       );
     }

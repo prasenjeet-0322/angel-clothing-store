@@ -53,16 +53,16 @@ export default async function HomePage() {
         whatsappNumber={settings.whatsapp_number}
         storeName={settings.store_name}
         images={[
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.40.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.33.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.30.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.37.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.48.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.51.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.35.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.42.jpeg",
-          "/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.53.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.27.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.28%20(1).jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.31.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.34.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.36%20(1).jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.37.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.42.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.06.jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.17.08%20(2).jpeg",
+          "/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.41%20(2).jpeg",
         ]}
       />
 
@@ -145,7 +145,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
               <Image
-                src="/product-images/WhatsApp%20Image%202026-10-04%20at%2008.54.45.jpeg"
+                src="/product-images/WhatsApp%20Image%202026-11-14%20at%2020.16.28%20(1).jpeg"
                 alt="Pure Cotton Collection Editorial"
                 fill
                 className="object-cover"
@@ -160,7 +160,7 @@ export default async function HomePage() {
                 Every Thread Tells a Story of Royalty
               </h2>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
-                At demostore, we believe that true elegance lies in details that cannot be rushed. From master weavers working on antique wooden handlooms to intricate hand-embroidery done stitch by stitch, our garments celebrate the rich textile heritage of India.
+                At Angel clothing store, we believe that true elegance lies in details that cannot be rushed. From master weavers working on antique wooden handlooms to intricate hand-embroidery done stitch by stitch, our garments celebrate the rich textile heritage of India.
               </p>
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-3 text-xs text-stone-700">
