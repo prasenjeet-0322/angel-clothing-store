@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Package,
@@ -11,6 +10,7 @@ import {
   ExternalLink,
   LogOut,
   Sparkles,
+  ShoppingBag,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -32,6 +32,12 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
   };
 
   const navItems = [
+    {
+      name: "Orders & Payments",
+      href: "/admin/orders",
+      icon: ShoppingBag,
+      exact: false,
+    },
     {
       name: "Products",
       href: "/admin",
@@ -64,14 +70,8 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
       {/* Brand Header */}
       <div className="p-6 border-b border-stone-800">
         <div className="flex items-center gap-3">
-          <div className="relative w-9 h-9 rounded-full overflow-hidden border border-stone-700 shrink-0">
-            <Image
-              src="/logo.png"
-              alt="Logo"
-              fill
-              sizes="36px"
-              className="object-cover"
-            />
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#8B5A2B] to-[#5C3B1A] flex items-center justify-center text-white shadow-sm shrink-0 border border-amber-600/30">
+            <Sparkles className="w-4 h-4 text-amber-200" />
           </div>
           <span className="font-serif text-lg tracking-wider font-semibold text-white">Angel Clothing</span>
           <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-stone-800 text-stone-400 ml-auto border border-stone-700">

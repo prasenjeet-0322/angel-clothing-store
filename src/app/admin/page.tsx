@@ -139,7 +139,7 @@ export default function AdminProductsDashboard() {
   return (
     <div className="space-y-6">
       {/* Metrics */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-stone-200/80 rounded-2xl p-4 shadow-sm">
           <p className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
             Total Uploads
@@ -164,6 +164,20 @@ export default function AdminProductsDashboard() {
             {featuredCount}
           </p>
         </div>
+        <Link
+          href="/admin/orders"
+          className="bg-amber-50/60 hover:bg-amber-100/70 border border-amber-200/90 rounded-2xl p-4 shadow-sm transition flex flex-col justify-between group"
+        >
+          <div className="flex items-center justify-between">
+            <p className="text-xs uppercase tracking-wider text-amber-800 font-semibold">
+              Orders &amp; Payments
+            </p>
+            <ExternalLink className="w-3.5 h-3.5 text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </div>
+          <p className="text-xs text-amber-900 font-medium mt-2">
+            View QR Receipts &rarr;
+          </p>
+        </Link>
       </div>
 
       {/* Control Bar: Search & Upload Button */}

@@ -63,3 +63,35 @@ export type ProductFormData = {
   is_active: boolean;
   images: ProductImageItem[];
 };
+
+export type OrderStatus =
+  | "pending_verification"
+  | "confirmed"
+  | "dispatched"
+  | "delivered"
+  | "cancelled";
+
+export interface Order {
+  id: string;
+  customer_name: string;
+  customer_phone: string;
+  customer_address: string;
+  customer_pincode?: string;
+  customer_size?: string;
+  customer_notes?: string;
+  product_id: string;
+  product_name: string;
+  product_slug: string;
+  product_image: string;
+  quantity: number;
+  total_amount: number;
+  deal_applied?: string;
+  payment_method: "UPI_QR";
+  payment_screenshot_url: string;
+  transaction_id?: string;
+  status: OrderStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export type OrderFormData = Omit<Order, "id" | "created_at" | "updated_at">;

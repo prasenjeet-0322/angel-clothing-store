@@ -13,10 +13,12 @@ import {
   Sparkles,
   Scissors,
   CheckCircle2,
+  QrCode,
 } from "lucide-react";
 import { Product, SiteSettings } from "@/types/database";
 import { useToast } from "@/components/ui/toast";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { CheckoutModal } from "@/components/product/CheckoutModal";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -33,6 +35,7 @@ export function ProductDetailView({
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [productPageUrl, setProductPageUrl] = useState("");
 
   const images =
@@ -441,14 +444,25 @@ export function ProductDetailView({
             {/* Primary Order Action Button */}
             <div className="pt-2 space-y-2.5">
               {product.in_stock ? (
-                <button
-                  type="button"
-                  onClick={handleWhatsAppOrder}
-                  className="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-base tracking-wide shadow-lg shadow-[#25D366]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  <WhatsAppIcon className="w-5 h-5" />
-                  <span>Order on WhatsApp (₹{totalPriceFormatted})</span>
-                </button>
+                <div className="space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsCheckoutOpen(true)}
+                    className="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-gradient-to-r from-[#8B5A2B] to-[#6d4621] hover:from-[#784d24] hover:to-[#573719] text-white font-semibold text-base tracking-wide shadow-lg shadow-[#8B5A2B]/20 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                  >
+                    <QrCode className="w-5 h-5 text-amber-200" />
+                    <span>Buy Now &amp; Pay via QR (₹{totalPriceFormatted})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppOrder}
+                    className="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold text-sm tracking-wide shadow-md shadow-[#25D366]/20 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                  >
+                    <WhatsAppIcon className="w-5 h-5" />
+                    <span>Order on WhatsApp (₹{totalPriceFormatted})</span>
+                  </button>
+                </div>
               ) : (
                 <button
                   type="button"
@@ -460,7 +474,7 @@ export function ProductDetailView({
               )}
 
               <p className="text-[11px] text-center text-stone-500 font-medium">
-                ⚠️ <strong>COD Not Available</strong> • Prepaid orders only (UPI / Bank transfer confirmed on WhatsApp).
+                ⚠️ <strong>COD Not Available</strong> • Prepaid orders only (Scan QR &amp; upload receipt or confirm on WhatsApp).
               </p>
             </div>
           </div>
@@ -550,6 +564,21 @@ export function ProductDetailView({
           </div>
         </section>
       )}
+
+      {/* Checkout Modal */}
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        product={product}
+        quantity={quantity}
+        totalAmount={pricing.total}
+        dealApplied={
+          pricing.hasComboOffer
+            ? `Buy 2 @ ₹1,799 + 1 FREE (${pricing.totalItemsReceived} dresses total)`
+            : undefined
+        }
+        settings={settings}
+      />
     </div>
   );
 }

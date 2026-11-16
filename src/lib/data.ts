@@ -1,4 +1,4 @@
-import { Category, Product, SiteSettings, ProductFormData } from "@/types/database";
+import { Category, Product, SiteSettings, ProductFormData, Order, OrderStatus, OrderFormData } from "@/types/database";
 import { initialCategories, initialProducts, initialSiteSettings } from "./mock-data";
 import { adminDb, isFirebaseAdminConfigured } from "./firebase/admin";
 import type { QueryDocumentSnapshot, Query } from "firebase-admin/firestore";
@@ -7,6 +7,7 @@ import type { QueryDocumentSnapshot, Query } from "firebase-admin/firestore";
 let localProducts: Product[] = [...initialProducts];
 let localCategories: Category[] = [...initialCategories];
 let localSettings: SiteSettings = { ...initialSiteSettings };
+let localOrders: Order[] = [];
 
 /* ==============================================================================
    CATEGORIES
@@ -437,4 +438,114 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
     ...updateData,
   };
   return localSettings;
+}
+
+/* ==============================================================================
+   ORDERS & PAYMENT SCREENSHOTS
+   ============================================================================== */
+
+export async function getOrders(): Promise<Order[]> {
+  if (isFirebaseAdminConfigured()) {
+    try {
+      const snapshot = await adminDb
+        .collection("orders")
+        .orderBy("created_at", "desc")
+        .get();
+
+      if (!snapshot.empty) {
+        return snapshot.docs.map((doc: QueryDocumentSnapshot) => ({
+          id: doc.id,
+          ...doc.data(),
+        })) as Order[];
+      }
+      return [];
+    } catch (err) {
+      console.warn("Firestore getOrders fallback to memory:", err);
+    }
+  }
+  return [...localOrders].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}
+
+export async function getOrderById(id: string): Promise<Order | null> {
+  if (isFirebaseAdminConfigured()) {
+    try {
+      const doc = await adminDb.collection("orders").doc(id).get();
+      if (doc.exists) {
+        return { id: doc.id, ...doc.data() } as Order;
+      }
+    } catch (err) {
+      console.warn("Firestore getOrderById fallback to memory:", err);
+    }
+  }
+  const order = localOrders.find((o) => o.id === id);
+  return order || null;
+}
+
+export async function createOrder(data: OrderFormData): Promise<Order> {
+  const randSuffix = Math.floor(1000 + Math.random() * 9000);
+  const orderId = `ORD-${randSuffix}`;
+  const now = new Date().toISOString();
+
+  const newOrder: Order = {
+    ...data,
+    id: orderId,
+    status: data.status || "pending_verification",
+    payment_method: "UPI_QR",
+    created_at: now,
+    updated_at: now,
+  };
+
+  if (isFirebaseAdminConfigured()) {
+    try {
+      await adminDb.collection("orders").doc(orderId).set(newOrder);
+      return newOrder;
+    } catch (err) {
+      console.warn("Firestore createOrder fallback to memory:", err);
+    }
+  }
+
+  localOrders.unshift(newOrder);
+  return newOrder;
+}
+
+export async function updateOrderStatus(id: string, status: OrderStatus): Promise<Order> {
+  const now = new Date().toISOString();
+
+  if (isFirebaseAdminConfigured()) {
+    try {
+      await adminDb.collection("orders").doc(id).update({
+        status,
+        updated_at: now,
+      });
+      const updated = await adminDb.collection("orders").doc(id).get();
+      return { id: updated.id, ...updated.data() } as Order;
+    } catch (err) {
+      console.warn("Firestore updateOrderStatus fallback to memory:", err);
+    }
+  }
+
+  const idx = localOrders.findIndex((o) => o.id === id);
+  if (idx !== -1) {
+    localOrders[idx] = {
+      ...localOrders[idx],
+      status,
+      updated_at: now,
+    };
+    return localOrders[idx];
+  }
+  throw new Error("Order not found");
+}
+
+export async function deleteOrder(id: string): Promise<void> {
+  if (isFirebaseAdminConfigured()) {
+    try {
+      await adminDb.collection("orders").doc(id).delete();
+      return;
+    } catch (err) {
+      console.warn("Firestore deleteOrder fallback to memory:", err);
+    }
+  }
+  localOrders = localOrders.filter((o) => o.id !== id);
 }
