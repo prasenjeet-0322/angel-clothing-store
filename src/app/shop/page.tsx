@@ -39,18 +39,6 @@ export default async function ShopPage() {
           </p>
         </div>
 
-        {/* Special Offer Highlight Banner */}
-        <div className="mb-10 max-w-xl mx-auto bg-amber-50/90 border border-amber-300 rounded-2xl p-4 text-center shadow-xs">
-          <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] uppercase font-bold tracking-wider inline-block mb-1.5">
-            Boutique Offer
-          </span>
-          <p className="text-base font-serif font-bold text-stone-950">
-            1 Dress @ ₹1,100 • Buy 2 at ₹1,799 &amp; Get 1 FREE!
-          </p>
-          <p className="text-xs text-stone-600 mt-1">
-            Add 2 dresses on the product page and price automatically switches to <strong>₹1,799</strong> with your 3rd dress free!
-          </p>
-        </div>
 
         {/* Interactive Catalog with Search, Sort & Filters */}
         <Suspense fallback={<ShopSkeleton />}>
