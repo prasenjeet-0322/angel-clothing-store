@@ -144,7 +144,7 @@ export async function getProducts(options?: {
           ...doc.data(),
         })) as Product[];
 
-        // Check if Firestore contains old legacy products from the previous store
+        // Check if Firestore contains old legacy products from the previous store or missing catalog dresses
         const hasLegacyProducts = products.some(
           (p) =>
             p.id.startsWith("pure-cotton-") ||
@@ -152,19 +152,34 @@ export async function getProducts(options?: {
             p.name.includes("Pure Cotton Suit")
         );
         const hasAngelProducts = products.some((p) => p.id.startsWith("angel-"));
+        const isMissingInitialProducts = initialProducts.some(
+          (ip) => !products.some((p) => p.id === ip.id)
+        );
 
-        if (hasLegacyProducts || !hasAngelProducts) {
-          console.log("Detected outdated Firestore products. Auto-migrating to authentic Angel products...");
+        if (hasLegacyProducts || !hasAngelProducts || isMissingInitialProducts) {
+          console.log("Detected outdated or incomplete Firestore products. Auto-syncing authentic Angel products...");
           try {
-            // Delete legacy products from Firestore
-            for (const doc of snapshot.docs) {
-              await doc.ref.delete();
+            // Delete legacy products from Firestore if any
+            if (hasLegacyProducts) {
+              for (const doc of snapshot.docs) {
+                const data = doc.data();
+                if (
+                  doc.id.startsWith("pure-cotton-") ||
+                  (data.name && (data.name.includes("Pure Cotton Collection") || data.name.includes("Pure Cotton Suit")))
+                ) {
+                  await doc.ref.delete();
+                }
+              }
             }
-            // Seed new authentic products
+            // Seed / update initial products to Firestore
             for (const p of initialProducts) {
-              await adminDb.collection("products").doc(p.id).set(p);
+              await adminDb.collection("products").doc(p.id).set(p, { merge: true });
             }
-            products = [...initialProducts];
+            const freshSnapshot = await query.get();
+            products = freshSnapshot.docs.map((doc: QueryDocumentSnapshot) => ({
+              id: doc.id,
+              ...doc.data(),
+            })) as Product[];
           } catch (migrateErr) {
             console.warn("Firestore auto-migrate fallback to initialProducts:", migrateErr);
             products = [...initialProducts];
