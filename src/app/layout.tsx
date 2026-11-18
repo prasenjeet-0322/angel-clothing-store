@@ -57,7 +57,8 @@ export const metadata: Metadata = isSiteActive
     }
   : {
       title: "Website Temporarily Unavailable",
-      description: "This website is temporarily unavailable.",
+      description:
+        "This website has been taken down due to unpaid development work. For website development inquiries, contact +91 8445232346.",
       robots: {
         index: false,
         follow: false,
@@ -76,13 +77,25 @@ export default function RootLayout({
           <ToastProvider>{children}</ToastProvider>
         ) : (
           <main className="flex-1 flex items-center justify-center px-6 py-16">
-            <div className="max-w-md w-full text-center space-y-4 rounded-2xl border border-stone-200 bg-white p-10 shadow-xs">
+            <div className="max-w-lg w-full text-center space-y-5 rounded-2xl border border-stone-200 bg-white p-10 shadow-xs">
               <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-stone-900">
                 Website Temporarily Unavailable
               </h1>
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-                This website is temporarily not available. Please check back later.
+                As the client didn&apos;t pay me for this website and blocked me thinking I
+                couldn&apos;t do anything, I took it down.
               </p>
+              <div className="pt-2 border-t border-stone-100">
+                <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
+                  If you want me to build a website for you, contact me:
+                </p>
+                <a
+                  href="tel:+918445232346"
+                  className="inline-block mt-2 text-lg font-semibold text-stone-900 hover:text-[#8B5A2B] transition-colors"
+                >
+                  +91 8445232346
+                </a>
+              </div>
             </div>
           </main>
         )}
