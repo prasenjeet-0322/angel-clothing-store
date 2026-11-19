@@ -14,13 +14,6 @@ interface ProductPageProps {
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  if (process.env.NEXT_PUBLIC_SITE_ACTIVE !== "true") {
-    return {
-      title: "Website Temporarily Unavailable",
-      description: "This website is temporarily not available.",
-    };
-  }
-
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   const settings = await getSiteSettings();

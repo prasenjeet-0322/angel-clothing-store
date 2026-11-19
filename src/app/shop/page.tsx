@@ -5,18 +5,11 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import { ShopCatalog } from "./ShopCatalog";
 
-const isSiteActive = process.env.NEXT_PUBLIC_SITE_ACTIVE === "true";
-
-export const metadata = isSiteActive
-  ? {
-      title: "Shop Full Collection | Angel clothing store",
-      description:
-        "Explore our complete catalog of luxury handwoven sarees, pure cotton suits, and designer ethnic wear. Direct order on WhatsApp.",
-    }
-  : {
-      title: "Website Temporarily Unavailable",
-      description: "This website is temporarily not available.",
-    };
+export const metadata = {
+  title: "Shop Full Collection | Angel clothing store",
+  description:
+    "Explore our complete catalog of luxury handwoven sarees, pure cotton suits, and designer ethnic wear. Direct order on WhatsApp.",
+};
 
 export default async function ShopPage() {
   const [settings, products] = await Promise.all([
